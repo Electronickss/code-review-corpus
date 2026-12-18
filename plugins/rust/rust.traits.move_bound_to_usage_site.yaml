@@ -1,0 +1,28 @@
+key: rust.traits.move_bound_to_usage_site
+language: rust
+category: traits
+title: Move a bound to the operation that needs it instead of the whole trait
+severity: high
+what_to_look_for:
+- A supertrait bound is added to preserve compatibility with old code.
+signals:
+- '`trait OnConflictTarget: Queryable`'
+- bound on a trait when only one method needs it
+why_it_matters: Strengthening a trait is a backward-incompatible change for all implementors.
+how_they_fixed_it: Remove the supertrait and add the bound only on the methods that require it.
+evidence:
+- project: diesel-rs/diesel
+  pr: 1884
+  url: https://github.com/diesel-rs/diesel/pull/1884
+  path: diesel/src/upsert/on_conflict_extension.rs
+  reviewer_comment: That's a backward incompatible breaking change, we cannot do this. I guess the best
+    solution here is to remove `Queryable` as supertrait of `OnConflictTarget` and then just add a additional
+    `Queryable` bound where needed.
+  outcome: ''
+  line: 169
+tags:
+- semver
+- supertrait
+- bounds
+applies_to:
+- rust

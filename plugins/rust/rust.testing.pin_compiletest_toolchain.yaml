@@ -1,0 +1,27 @@
+key: rust.testing.pin_compiletest_toolchain
+language: rust
+category: testing
+title: Pin the toolchain for UI/compile-fail tests
+severity: medium
+what_to_look_for:
+- '`.stderr` expectations are checked on nightly/stable without a pinned version.'
+signals:
+- '`diesel_compile_tests/rust-toolchain` unset'
+- compile-fail snapshots changing with rustc
+why_it_matters: rustc diagnostic wording changes break contributor tests unrelated to the PR.
+how_they_fixed_it: Pin a specific toolchain (e.g. 1.51.0) for compile-fail suites.
+evidence:
+- project: diesel-rs/diesel
+  pr: 2626
+  url: https://github.com/diesel-rs/diesel/pull/2626
+  path: diesel_compile_tests/rust-toolchain
+  reviewer_comment: This should default to 1.51.0, as otherwise contributors will see those test fail
+    as soon as someone changes a rustc error message in an future version.
+  outcome: ''
+  line: 1
+tags:
+- compiletest
+- toolchain
+- snapshots
+applies_to:
+- rust

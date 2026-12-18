@@ -1,0 +1,48 @@
+key: rust.allocation.justify_capacity_hint_with_bench
+language: rust
+category: allocation
+title: Do not trade allocations for thread pools without numbers
+severity: medium
+what_to_look_for:
+- A change adds a helper/thread-pool hop purely to avoid an allocation.
+- A `size_hint`/capacity optimization is proposed without measurements.
+signals:
+- new dependency on a thread pool for a small allocation win
+- perf claim with no benchmark attached
+why_it_matters: Thread creation and synchronization can cost more than the allocations being removed.
+  Reviewers ask for data, not intuition.
+how_they_fixed_it: Add small-file and large-file benchmarks; keep the simpler version until numbers justify
+  the complexity.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read_uring.rs
+  reviewer_comment: The purpose of `size_hint` is to improve performance by avoiding memory allocation.
+    However, it involves thread pool mechanisms—which may not be more efficient than multiple memory allocations
+    due to the overhead of creating/terminating threads and inter-thread synchronization operations. We
+    need performance data to demonstrate that this approach is faster
+  outcome: ''
+  line: 26
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read_uring.rs
+  reviewer_comment: Just two simple benchmarks are enough. One is for small file, another one is for large
+    file.
+  outcome: ''
+  line: 26
+- project: serde-rs/serde
+  pr: 736
+  url: https://github.com/serde-rs/serde/pull/736
+  path: serde/src/ser/mod.rs
+  reviewer_comment: well... we could replace it with `collect_seq`, but I wonder if that optimizes the
+    same way. Without benchmarks that's not a change we should do.
+  outcome: ''
+  line: 614
+tags:
+- benchmark
+- capacity
+- thread-pool
+applies_to:
+- rust

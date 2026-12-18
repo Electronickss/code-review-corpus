@@ -1,0 +1,28 @@
+key: rust.async.no_executor_leak_in_api
+language: rust
+category: async
+title: Do not leak executor/thread management into the public API
+severity: medium
+what_to_look_for:
+- A public type requires users to spawn/manage a worker thread.
+signals:
+- builder that returns a thread handle
+- ThreadFactory parameter in a logging appender
+why_it_matters: Lifetime management of threads is an implementation detail users get wrong (panics, names,
+  shutdown).
+how_they_fixed_it: Own the worker internally; provide a guard for flush-on-drop instead.
+evidence:
+- project: tokio-rs/tracing
+  pr: 673
+  url: https://github.com/tokio-rs/tracing/pull/673
+  path: tracing-appender/src/file_appender.rs
+  reviewer_comment: I am not convinced users should by required to manage the lifetime of threads - that
+    just leaks implementation details.
+  outcome: ''
+  line: 52
+tags:
+- executor
+- api
+- thread
+applies_to:
+- rust

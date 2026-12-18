@@ -1,0 +1,29 @@
+key: rust.perf.bound_memory_by_backpressure
+language: rust
+category: performance
+title: Bound in-memory buffering when producers can outpace consumers
+severity: high
+what_to_look_for:
+- A streaming parser accumulates all parts into memory.
+- The only limit is a total request size.
+signals:
+- multipart form buffered while upload is slow
+- unbounded channel
+why_it_matters: A slow downstream turns memory usage into a function of input rate, enabling OOM.
+how_they_fixed_it: Apply backpressure or per-part limits so memory is bounded independently of total size.
+evidence:
+- project: actix/actix-web
+  pr: 2883
+  url: https://github.com/actix/actix-web/pull/2883
+  path: actix-multipart/src/form/mod.rs
+  reviewer_comment: does this mean your server memory usage is only bounded by the overall form limit,
+    e.g. if `send_these_bytes_somewhere` / your object storage backend is running quite slowly, whilst
+    the multipart upload is very fast, then nearly all of the contents could be be read into memory
+  outcome: ''
+  line: 400
+tags:
+- memory
+- backpressure
+- streaming
+applies_to:
+- rust

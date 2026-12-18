@@ -1,0 +1,28 @@
+key: rust.api.remove_unnecessary_public_generic
+language: rust
+category: api_design
+title: Remove a public type parameter that can be expressed as a bound
+severity: medium
+what_to_look_for:
+- A public function has a generic parameter used only once.
+- The same constraint can be written on an associated type.
+signals:
+- '`fn f<I, IT>(...)` where `IT = I::IntoIter`'
+- phantom generic in public signature
+why_it_matters: Extra public generics leak into turbofish calls and constrain callers for no benefit.
+how_they_fixed_it: 'Move the constraint to the associated type (`I::IntoIter: DoubleEndedIterator + Send`).'
+evidence:
+- project: rayon-rs/rayon
+  pr: 836
+  url: https://github.com/rayon-rs/rayon/pull/836
+  path: src/iter/walk_tree.rs
+  reviewer_comment: 'I think we can remove `IT` as a public API parameter by constraining `I::IntoIter:
+    Double...` instead. Should we also require `I::IntoIter: Send`?'
+  outcome: ''
+  line: 218
+tags:
+- generics
+- api
+- bounds
+applies_to:
+- rust

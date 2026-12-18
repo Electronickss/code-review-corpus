@@ -1,0 +1,28 @@
+key: rust.errors.must_use_on_fallible_result
+language: rust
+category: error_handling
+title: Mark error-signalling return values `#[must_use]`
+severity: low
+what_to_look_for:
+- A function returns a value whose only purpose is to signal an error.
+- Callers ignore the return value in tests or examples.
+signals:
+- '`pub fn check(...) -> bool` used as a statement'
+- silent boolean error flag
+why_it_matters: Ignoring the result silently drops the error.
+how_they_fixed_it: Add `#[must_use]` or return a `Result` so ignoring it is a warning.
+evidence:
+- project: rust-lang/rust
+  pr: 69864
+  url: https://github.com/rust-lang/rust/pull/69864
+  path: src/libstd/sys/unix/ext/net.rs
+  reviewer_comment: Since the return value indicates an error condition perhaps the function should be
+    marked `#[must_use]`.
+  outcome: ''
+  line: 515
+tags:
+- must-use
+- api
+- error
+applies_to:
+- rust

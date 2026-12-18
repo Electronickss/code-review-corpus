@@ -1,0 +1,35 @@
+key: rust.naming.specific_symbol_name
+language: rust
+category: naming
+title: Internal symbols need specific names to avoid collisions
+severity: medium
+what_to_look_for:
+- A new exported/global symbol has a generic name.
+- A function name describes the mechanism, not the operation.
+signals:
+- '`__rust_cleanup`'
+- '`debug_new_value_to_local` used for a reference'
+why_it_matters: Generic names in a standard library or ABI can collide and misdescribe behavior in diagnostics.
+how_they_fixed_it: Prefix with the domain (`__rust_panic_cleanup`) and name by the actual operation.
+evidence:
+- project: rust-lang/rust
+  pr: 67502
+  url: https://github.com/rust-lang/rust/pull/67502
+  path: src/libstd/panicking.rs
+  reviewer_comment: I think `__rust_cleanup` might be too generic for a symbol name. Maybe consider `__rust_panic_cleanup`
+    instead?
+  outcome: ''
+  line: 71
+- project: rust-lang/rust
+  pr: 142771
+  url: https://github.com/rust-lang/rust/pull/142771
+  path: compiler/rustc_codegen_ssa/src/mir/statement.rs
+  reviewer_comment: The function name should be `debug_new_ref_to_local` , not `debug_new_value_to_local`.
+  outcome: ''
+  line: 145
+tags:
+- naming
+- symbol
+- compiler
+applies_to:
+- rust

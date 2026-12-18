@@ -1,0 +1,51 @@
+key: rust.io.read_until_eof_in_loop
+language: rust
+category: io
+title: Reads must loop until EOF; one call is not guaranteed to fill the buffer
+severity: critical
+what_to_look_for:
+- A single `read` is assumed to return all requested bytes.
+- A metadata size is used as the exact number of bytes to read.
+signals:
+- '`read(&mut buf)` once and compare with `metadata.len()`'
+- short read treated as complete
+why_it_matters: Regular and special files (pipes, `/proc`, sockets) routinely return short reads or 0;
+  the code silently truncates or loops forever.
+how_they_fixed_it: Loop until a zero-length read (EOF), retry `Interrupted`, and use `metadata.len()`
+  only as a capacity hint.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read.rs
+  reviewer_comment: Like `fs::write`, you have to call it in a loop. It's not guaranteed to give you all
+    of the data in a single read.
+  outcome: ''
+  line: 94
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read.rs
+  reviewer_comment: it's possible for another process to append data to the same file concurrently, so
+    we can't assume that the final `read_size` equals the `size` reported by `fs.metadata()` earlier.
+  outcome: ''
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read.rs
+  reviewer_comment: Yeah, you have to keep reading until you get a length of size zero from the read operation.
+  outcome: ''
+  line: 97
+fix_pattern:
+  before: 'let size = file.metadata().await?.len() as usize;
+
+    file.read(&mut buf).await?;'
+  after: "let size = file.metadata().await?.len() as usize;\nlet mut buf = Vec::with_capacity(size);\n\
+    loop {\n    let n = file.read_buf(&mut buf).await?;\n    if n == 0 { break; }\n}"
+tags:
+- read
+- eof
+- short-read
+- uring
+applies_to:
+- rust

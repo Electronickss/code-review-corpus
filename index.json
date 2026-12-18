@@ -1,0 +1,692 @@
+{
+  "count": 66,
+  "languages": {
+    "rust": {
+      "count": 66,
+      "categories": {
+        "allocation": 6,
+        "api_design": 6,
+        "async": 5,
+        "concurrency": 6,
+        "dependencies": 4,
+        "documentation": 5,
+        "error_handling": 5,
+        "io": 4,
+        "naming": 5,
+        "performance": 3,
+        "platform": 2,
+        "testing": 6,
+        "traits": 4,
+        "unsafe": 5
+      }
+    }
+  },
+  "categories": {
+    "allocation": {
+      "count": 6,
+      "keys": [
+        "rust.allocation.borrow_instead_of_clone",
+        "rust.allocation.extend_iterator_directly",
+        "rust.allocation.justify_capacity_hint_with_bench",
+        "rust.allocation.no_alloc_in_panic_path",
+        "rust.allocation.return_borrowed_cow",
+        "rust.allocation.reuse_existing_buffer"
+      ]
+    },
+    "api_design": {
+      "count": 6,
+      "keys": [
+        "rust.api.borrowed_return_hides_internal_type",
+        "rust.api.deprecate_with_reexport",
+        "rust.api.do_not_couple_error_types",
+        "rust.api.non_exhaustive_for_public_enum",
+        "rust.api.remove_unnecessary_public_generic",
+        "rust.api.wait_returns_value_directly"
+      ]
+    },
+    "async": {
+      "count": 5,
+      "keys": [
+        "rust.async.ensure_tokio_context",
+        "rust.async.no_executor_leak_in_api",
+        "rust.async.no_sync_fs_on_ui_thread",
+        "rust.async.poll_before_returning_ready",
+        "rust.async.spawn_blocking_for_blocking_io"
+      ]
+    },
+    "concurrency": {
+      "count": 6,
+      "keys": [
+        "rust.concurrency.loom_model_for_shared_state",
+        "rust.concurrency.mutex_over_atomic_spinloop",
+        "rust.concurrency.publish_state_after_value",
+        "rust.concurrency.recheck_flag_under_lock",
+        "rust.concurrency.release_lock_before_callback",
+        "rust.concurrency.wait_needs_close_semantics"
+      ]
+    },
+    "dependencies": {
+      "count": 4,
+      "keys": [
+        "rust.deps.deprecate_feature_not_method",
+        "rust.deps.exact_version_for_coupled_crates",
+        "rust.deps.generic_crate_stays_generic",
+        "rust.deps.implicit_optional_feature"
+      ]
+    },
+    "documentation": {
+      "count": 5,
+      "keys": [
+        "rust.docs.document_panic_contract",
+        "rust.docs.explain_new_crate_purpose",
+        "rust.docs.high_level_comment_for_critical_block",
+        "rust.docs.safety_comment_only_about_safety",
+        "rust.docs.user_facing_error_message"
+      ]
+    },
+    "error_handling": {
+      "count": 5,
+      "keys": [
+        "rust.errors.match_over_is_none_unwrap",
+        "rust.errors.must_use_on_fallible_result",
+        "rust.errors.no_panicking_conversion_on_valid_data",
+        "rust.errors.return_error_for_unexpected_input",
+        "rust.errors.unreachable_for_impossible_state"
+      ]
+    },
+    "io": {
+      "count": 4,
+      "keys": [
+        "rust.io.deduplicate_retry_logic",
+        "rust.io.read_until_eof_in_loop",
+        "rust.io.splitn_for_delimited_values",
+        "rust.io.transfer_buffer_ownership_to_op"
+      ]
+    },
+    "naming": {
+      "count": 5,
+      "keys": [
+        "rust.naming.internal_env_prefix",
+        "rust.naming.leading_underscore_means_unused",
+        "rust.naming.name_indicates_ownership",
+        "rust.naming.rename_opaque_domain_term",
+        "rust.naming.specific_symbol_name"
+      ]
+    },
+    "performance": {
+      "count": 3,
+      "keys": [
+        "rust.perf.benchmark_before_claiming_speedup",
+        "rust.perf.bound_memory_by_backpressure",
+        "rust.perf.no_hardcoded_cpu_count"
+      ]
+    },
+    "platform": {
+      "count": 2,
+      "keys": [
+        "rust.platform.cfg_target_not_runtime",
+        "rust.platform.test_on_actual_target"
+      ]
+    },
+    "testing": {
+      "count": 6,
+      "keys": [
+        "rust.testing.do_not_assert_fix_order",
+        "rust.testing.isolate_host_git_config",
+        "rust.testing.loom_model_for_races",
+        "rust.testing.pin_compiletest_toolchain",
+        "rust.testing.regression_test_from_issue",
+        "rust.testing.test_panic_handler_path"
+      ]
+    },
+    "traits": {
+      "count": 4,
+      "keys": [
+        "rust.traits.constrain_iterator_not_expose_param",
+        "rust.traits.dont_restate_derived_bounds",
+        "rust.traits.move_bound_to_usage_site",
+        "rust.traits.prefer_dyn_trait_to_generic"
+      ]
+    },
+    "unsafe": {
+      "count": 5,
+      "keys": [
+        "rust.unsafe.minimize_unsafe_boundary",
+        "rust.unsafe.no_unsafe_for_microoptimization",
+        "rust.unsafe.repr_c_is_not_a_safety_proof",
+        "rust.unsafe.safe_default_unsafe_opt_in",
+        "rust.unsafe.second_reviewer_for_unsafe"
+      ]
+    }
+  },
+  "plugins": [
+    {
+      "key": "rust.allocation.borrow_instead_of_clone",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "low",
+      "title": "Question clones that are only passed by reference",
+      "file": "plugins/rust/rust.allocation.borrow_instead_of_clone.yaml"
+    },
+    {
+      "key": "rust.allocation.extend_iterator_directly",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "low",
+      "title": "Do not collect an iterator just to feed `extend`",
+      "file": "plugins/rust/rust.allocation.extend_iterator_directly.yaml"
+    },
+    {
+      "key": "rust.allocation.justify_capacity_hint_with_bench",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "medium",
+      "title": "Do not trade allocations for thread pools without numbers",
+      "file": "plugins/rust/rust.allocation.justify_capacity_hint_with_bench.yaml"
+    },
+    {
+      "key": "rust.allocation.no_alloc_in_panic_path",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "medium",
+      "title": "Keep panic/abort paths allocation-free",
+      "file": "plugins/rust/rust.allocation.no_alloc_in_panic_path.yaml"
+    },
+    {
+      "key": "rust.allocation.return_borrowed_cow",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "low",
+      "title": "If every branch returns `Cow::Borrowed`, return the borrow",
+      "file": "plugins/rust/rust.allocation.return_borrowed_cow.yaml"
+    },
+    {
+      "key": "rust.allocation.reuse_existing_buffer",
+      "language": "rust",
+      "category": "allocation",
+      "severity": "medium",
+      "title": "Reuse the buffer you already own instead of collecting a new one",
+      "file": "plugins/rust/rust.allocation.reuse_existing_buffer.yaml"
+    },
+    {
+      "key": "rust.api.borrowed_return_hides_internal_type",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Return `&str` instead of exposing an internal string-like type",
+      "file": "plugins/rust/rust.api.borrowed_return_hides_internal_type.yaml"
+    },
+    {
+      "key": "rust.api.deprecate_with_reexport",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Deprecate with a re-export instead of deleting a public path",
+      "file": "plugins/rust/rust.api.deprecate_with_reexport.yaml"
+    },
+    {
+      "key": "rust.api.do_not_couple_error_types",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "high",
+      "title": "Do not reuse another crate's error type for a new public API",
+      "file": "plugins/rust/rust.api.do_not_couple_error_types.yaml"
+    },
+    {
+      "key": "rust.api.non_exhaustive_for_public_enum",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Add `#[non_exhaustive]` when a public enum will grow",
+      "file": "plugins/rust/rust.api.non_exhaustive_for_public_enum.yaml"
+    },
+    {
+      "key": "rust.api.remove_unnecessary_public_generic",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Remove a public type parameter that can be expressed as a bound",
+      "file": "plugins/rust/rust.api.remove_unnecessary_public_generic.yaml"
+    },
+    {
+      "key": "rust.api.wait_returns_value_directly",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "An await-then-get API should return the value from the await",
+      "file": "plugins/rust/rust.api.wait_returns_value_directly.yaml"
+    },
+    {
+      "key": "rust.async.ensure_tokio_context",
+      "language": "rust",
+      "category": "async",
+      "severity": "high",
+      "title": "An async call chain must be awaited inside a runtime context",
+      "file": "plugins/rust/rust.async.ensure_tokio_context.yaml"
+    },
+    {
+      "key": "rust.async.no_executor_leak_in_api",
+      "language": "rust",
+      "category": "async",
+      "severity": "medium",
+      "title": "Do not leak executor/thread management into the public API",
+      "file": "plugins/rust/rust.async.no_executor_leak_in_api.yaml"
+    },
+    {
+      "key": "rust.async.no_sync_fs_on_ui_thread",
+      "language": "rust",
+      "category": "async",
+      "severity": "critical",
+      "title": "Never do synchronous filesystem work on the UI/render thread",
+      "file": "plugins/rust/rust.async.no_sync_fs_on_ui_thread.yaml"
+    },
+    {
+      "key": "rust.async.poll_before_returning_ready",
+      "language": "rust",
+      "category": "async",
+      "severity": "high",
+      "title": "Poll again before returning `Ready` with an empty buffer",
+      "file": "plugins/rust/rust.async.poll_before_returning_ready.yaml"
+    },
+    {
+      "key": "rust.async.spawn_blocking_for_blocking_io",
+      "language": "rust",
+      "category": "async",
+      "severity": "medium",
+      "title": "Move blocking work off the async executor explicitly",
+      "file": "plugins/rust/rust.async.spawn_blocking_for_blocking_io.yaml"
+    },
+    {
+      "key": "rust.concurrency.loom_model_for_shared_state",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "high",
+      "title": "Model concurrent state with loom, not ordinary unit tests",
+      "file": "plugins/rust/rust.concurrency.loom_model_for_shared_state.yaml"
+    },
+    {
+      "key": "rust.concurrency.mutex_over_atomic_spinloop",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "high",
+      "title": "Prefer a mutex to a hand-rolled atomic spin loop",
+      "file": "plugins/rust/rust.concurrency.mutex_over_atomic_spinloop.yaml"
+    },
+    {
+      "key": "rust.concurrency.publish_state_after_value",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "critical",
+      "title": "Write the payload before publishing the state flag",
+      "file": "plugins/rust/rust.concurrency.publish_state_after_value.yaml"
+    },
+    {
+      "key": "rust.concurrency.recheck_flag_under_lock",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "critical",
+      "title": "Check the shutdown/closed flag after acquiring the lock, not before",
+      "file": "plugins/rust/rust.concurrency.recheck_flag_under_lock.yaml"
+    },
+    {
+      "key": "rust.concurrency.release_lock_before_callback",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "high",
+      "title": "Do not hold a mutex while running user code or callbacks",
+      "file": "plugins/rust/rust.concurrency.release_lock_before_callback.yaml"
+    },
+    {
+      "key": "rust.concurrency.wait_needs_close_semantics",
+      "language": "rust",
+      "category": "concurrency",
+      "severity": "high",
+      "title": "A wait primitive must be able to observe 'closed', not only 'permit acquired'",
+      "file": "plugins/rust/rust.concurrency.wait_needs_close_semantics.yaml"
+    },
+    {
+      "key": "rust.deps.deprecate_feature_not_method",
+      "language": "rust",
+      "category": "dependencies",
+      "severity": "low",
+      "title": "When dropping deprecated APIs, disable the feature that enables them",
+      "file": "plugins/rust/rust.deps.deprecate_feature_not_method.yaml"
+    },
+    {
+      "key": "rust.deps.exact_version_for_coupled_crates",
+      "language": "rust",
+      "category": "dependencies",
+      "severity": "high",
+      "title": "Pin exact versions for crates that must share helper types",
+      "file": "plugins/rust/rust.deps.exact_version_for_coupled_crates.yaml"
+    },
+    {
+      "key": "rust.deps.generic_crate_stays_generic",
+      "language": "rust",
+      "category": "dependencies",
+      "severity": "medium",
+      "title": "Do not add a provider-specific dependency to a generic crate",
+      "file": "plugins/rust/rust.deps.generic_crate_stays_generic.yaml"
+    },
+    {
+      "key": "rust.deps.implicit_optional_feature",
+      "language": "rust",
+      "category": "dependencies",
+      "severity": "low",
+      "title": "Use `dep:` to avoid an implicit same-name feature",
+      "file": "plugins/rust/rust.deps.implicit_optional_feature.yaml"
+    },
+    {
+      "key": "rust.docs.document_panic_contract",
+      "language": "rust",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "Document panics, cancellation, and leak behavior in public API docs",
+      "file": "plugins/rust/rust.docs.document_panic_contract.yaml"
+    },
+    {
+      "key": "rust.docs.explain_new_crate_purpose",
+      "language": "rust",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "A new crate's docs must explain why it exists next to the similar crate",
+      "file": "plugins/rust/rust.docs.explain_new_crate_purpose.yaml"
+    },
+    {
+      "key": "rust.docs.high_level_comment_for_critical_block",
+      "language": "rust",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "Add a high-level comment before critical, hard-to-follow logic",
+      "file": "plugins/rust/rust.docs.high_level_comment_for_critical_block.yaml"
+    },
+    {
+      "key": "rust.docs.safety_comment_only_about_safety",
+      "language": "rust",
+      "category": "documentation",
+      "severity": "high",
+      "title": "A SAFETY comment must justify the invariant, not discuss design choices",
+      "file": "plugins/rust/rust.docs.safety_comment_only_about_safety.yaml"
+    },
+    {
+      "key": "rust.docs.user_facing_error_message",
+      "language": "rust",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "Error messages seen by users must explain the cause and next step",
+      "file": "plugins/rust/rust.docs.user_facing_error_message.yaml"
+    },
+    {
+      "key": "rust.errors.match_over_is_none_unwrap",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "low",
+      "title": "Replace `is_none()` + `unwrap()` with a match",
+      "file": "plugins/rust/rust.errors.match_over_is_none_unwrap.yaml"
+    },
+    {
+      "key": "rust.errors.must_use_on_fallible_result",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "low",
+      "title": "Mark error-signalling return values `#[must_use]`",
+      "file": "plugins/rust/rust.errors.must_use_on_fallible_result.yaml"
+    },
+    {
+      "key": "rust.errors.no_panicking_conversion_on_valid_data",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "high",
+      "title": "Do not use a panicking accessor when the bytes are known valid",
+      "file": "plugins/rust/rust.errors.no_panicking_conversion_on_valid_data.yaml"
+    },
+    {
+      "key": "rust.errors.return_error_for_unexpected_input",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "high",
+      "title": "Unexpected external input should be an error, not a panic",
+      "file": "plugins/rust/rust.errors.return_error_for_unexpected_input.yaml"
+    },
+    {
+      "key": "rust.errors.unreachable_for_impossible_state",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "medium",
+      "title": "Use an impossible-state enum plus `unreachable!`, not a generic `panic!`",
+      "file": "plugins/rust/rust.errors.unreachable_for_impossible_state.yaml"
+    },
+    {
+      "key": "rust.io.deduplicate_retry_logic",
+      "language": "rust",
+      "category": "io",
+      "severity": "low",
+      "title": "Extract duplicated interrupted-error retry loops into one helper",
+      "file": "plugins/rust/rust.io.deduplicate_retry_logic.yaml"
+    },
+    {
+      "key": "rust.io.read_until_eof_in_loop",
+      "language": "rust",
+      "category": "io",
+      "severity": "critical",
+      "title": "Reads must loop until EOF; one call is not guaranteed to fill the buffer",
+      "file": "plugins/rust/rust.io.read_until_eof_in_loop.yaml"
+    },
+    {
+      "key": "rust.io.splitn_for_delimited_values",
+      "language": "rust",
+      "category": "io",
+      "severity": "medium",
+      "title": "Parsing delimited headers should use `splitn(2)`",
+      "file": "plugins/rust/rust.io.splitn_for_delimited_values.yaml"
+    },
+    {
+      "key": "rust.io.transfer_buffer_ownership_to_op",
+      "language": "rust",
+      "category": "io",
+      "severity": "high",
+      "title": "io_uring-style reads need owned buffers, not `&mut Vec`",
+      "file": "plugins/rust/rust.io.transfer_buffer_ownership_to_op.yaml"
+    },
+    {
+      "key": "rust.naming.internal_env_prefix",
+      "language": "rust",
+      "category": "naming",
+      "severity": "low",
+      "title": "Private test env vars should be visibly internal",
+      "file": "plugins/rust/rust.naming.internal_env_prefix.yaml"
+    },
+    {
+      "key": "rust.naming.leading_underscore_means_unused",
+      "language": "rust",
+      "category": "naming",
+      "severity": "low",
+      "title": "Do not use leading underscores for variables that are used",
+      "file": "plugins/rust/rust.naming.leading_underscore_means_unused.yaml"
+    },
+    {
+      "key": "rust.naming.name_indicates_ownership",
+      "language": "rust",
+      "category": "naming",
+      "severity": "medium",
+      "title": "Names of handle-like types should say who owns the value",
+      "file": "plugins/rust/rust.naming.name_indicates_ownership.yaml"
+    },
+    {
+      "key": "rust.naming.rename_opaque_domain_term",
+      "language": "rust",
+      "category": "naming",
+      "severity": "low",
+      "title": "Rename identifiers whose domain term is unexplained",
+      "file": "plugins/rust/rust.naming.rename_opaque_domain_term.yaml"
+    },
+    {
+      "key": "rust.naming.specific_symbol_name",
+      "language": "rust",
+      "category": "naming",
+      "severity": "medium",
+      "title": "Internal symbols need specific names to avoid collisions",
+      "file": "plugins/rust/rust.naming.specific_symbol_name.yaml"
+    },
+    {
+      "key": "rust.perf.benchmark_before_claiming_speedup",
+      "language": "rust",
+      "category": "performance",
+      "severity": "medium",
+      "title": "Require benchmarks for performance-motivated changes",
+      "file": "plugins/rust/rust.perf.benchmark_before_claiming_speedup.yaml"
+    },
+    {
+      "key": "rust.perf.bound_memory_by_backpressure",
+      "language": "rust",
+      "category": "performance",
+      "severity": "high",
+      "title": "Bound in-memory buffering when producers can outpace consumers",
+      "file": "plugins/rust/rust.perf.bound_memory_by_backpressure.yaml"
+    },
+    {
+      "key": "rust.perf.no_hardcoded_cpu_count",
+      "language": "rust",
+      "category": "performance",
+      "severity": "medium",
+      "title": "Derive concurrency defaults from `num_cpus`, not the benchmark machine",
+      "file": "plugins/rust/rust.perf.no_hardcoded_cpu_count.yaml"
+    },
+    {
+      "key": "rust.platform.cfg_target_not_runtime",
+      "language": "rust",
+      "category": "platform",
+      "severity": "medium",
+      "title": "Gate on `cfg(target_*)` for platform behavior, not runtime checks",
+      "file": "plugins/rust/rust.platform.cfg_target_not_runtime.yaml"
+    },
+    {
+      "key": "rust.platform.test_on_actual_target",
+      "language": "rust",
+      "category": "platform",
+      "severity": "medium",
+      "title": "Do not ignore a test on WASM/WASI without investigating",
+      "file": "plugins/rust/rust.platform.test_on_actual_target.yaml"
+    },
+    {
+      "key": "rust.testing.do_not_assert_fix_order",
+      "language": "rust",
+      "category": "testing",
+      "severity": "low",
+      "title": "Helper should check fix presence, not fix ordering",
+      "file": "plugins/rust/rust.testing.do_not_assert_fix_order.yaml"
+    },
+    {
+      "key": "rust.testing.isolate_host_git_config",
+      "language": "rust",
+      "category": "testing",
+      "severity": "high",
+      "title": "Tests must not read the developer's global/system config",
+      "file": "plugins/rust/rust.testing.isolate_host_git_config.yaml"
+    },
+    {
+      "key": "rust.testing.loom_model_for_races",
+      "language": "rust",
+      "category": "testing",
+      "severity": "high",
+      "title": "Use loom `model` tests for new concurrent data structures",
+      "file": "plugins/rust/rust.testing.loom_model_for_races.yaml"
+    },
+    {
+      "key": "rust.testing.pin_compiletest_toolchain",
+      "language": "rust",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Pin the toolchain for UI/compile-fail tests",
+      "file": "plugins/rust/rust.testing.pin_compiletest_toolchain.yaml"
+    },
+    {
+      "key": "rust.testing.regression_test_from_issue",
+      "language": "rust",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Add a test case copied from the bug report, not a synthetic one",
+      "file": "plugins/rust/rust.testing.regression_test_from_issue.yaml"
+    },
+    {
+      "key": "rust.testing.test_panic_handler_path",
+      "language": "rust",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Test the panic-handler path, not just the happy path",
+      "file": "plugins/rust/rust.testing.test_panic_handler_path.yaml"
+    },
+    {
+      "key": "rust.traits.constrain_iterator_not_expose_param",
+      "language": "rust",
+      "category": "traits",
+      "severity": "medium",
+      "title": "Express iterator requirements as `IntoIter` bounds",
+      "file": "plugins/rust/rust.traits.constrain_iterator_not_expose_param.yaml"
+    },
+    {
+      "key": "rust.traits.dont_restate_derived_bounds",
+      "language": "rust",
+      "category": "traits",
+      "severity": "low",
+      "title": "Do not add trait bounds that `derive` already supplies",
+      "file": "plugins/rust/rust.traits.dont_restate_derived_bounds.yaml"
+    },
+    {
+      "key": "rust.traits.move_bound_to_usage_site",
+      "language": "rust",
+      "category": "traits",
+      "severity": "high",
+      "title": "Move a bound to the operation that needs it instead of the whole trait",
+      "file": "plugins/rust/rust.traits.move_bound_to_usage_site.yaml"
+    },
+    {
+      "key": "rust.traits.prefer_dyn_trait_to_generic",
+      "language": "rust",
+      "category": "traits",
+      "severity": "medium",
+      "title": "Replace a pervasive generic parameter with `&dyn Trait` when it adds no value",
+      "file": "plugins/rust/rust.traits.prefer_dyn_trait_to_generic.yaml"
+    },
+    {
+      "key": "rust.unsafe.minimize_unsafe_boundary",
+      "language": "rust",
+      "category": "unsafe",
+      "severity": "high",
+      "title": "Mark only the functions whose callers must uphold an invariant as `unsafe`",
+      "file": "plugins/rust/rust.unsafe.minimize_unsafe_boundary.yaml"
+    },
+    {
+      "key": "rust.unsafe.no_unsafe_for_microoptimization",
+      "language": "rust",
+      "category": "unsafe",
+      "severity": "high",
+      "title": "Reject unsafe micro-optimizations when the bottleneck is elsewhere",
+      "file": "plugins/rust/rust.unsafe.no_unsafe_for_microoptimization.yaml"
+    },
+    {
+      "key": "rust.unsafe.repr_c_is_not_a_safety_proof",
+      "language": "rust",
+      "category": "unsafe",
+      "severity": "critical",
+      "title": "`#[repr(C)]` does not make an FFI type conversion sound",
+      "file": "plugins/rust/rust.unsafe.repr_c_is_not_a_safety_proof.yaml"
+    },
+    {
+      "key": "rust.unsafe.safe_default_unsafe_opt_in",
+      "language": "rust",
+      "category": "unsafe",
+      "severity": "medium",
+      "title": "Ship a safe implementation by default; gate the unsafe fast path",
+      "file": "plugins/rust/rust.unsafe.safe_default_unsafe_opt_in.yaml"
+    },
+    {
+      "key": "rust.unsafe.second_reviewer_for_unsafe",
+      "language": "rust",
+      "category": "unsafe",
+      "severity": "high",
+      "title": "Unsafe code gets a second reviewer or a sanitizer run",
+      "file": "plugins/rust/rust.unsafe.second_reviewer_for_unsafe.yaml"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+key: rust.errors.return_error_for_unexpected_input
+language: rust
+category: error_handling
+title: Unexpected external input should be an error, not a panic
+severity: high
+what_to_look_for:
+- '`panic!`/`unimplemented!()` reachable from malformed external data or user callbacks.'
+signals:
+- panic in a parser branch for an unknown tag
+- unreachable on a protocol value
+why_it_matters: A remote peer or user can crash the process; returning `Err` lets the caller recover and
+  continue.
+how_they_fixed_it: Thread a `Result` through the caller. Rust std reviewers explicitly required an error
+  to be propagated for unknown cmsg types.
+evidence:
+- project: rust-lang/rust
+  pr: 69864
+  url: https://github.com/rust-lang/rust/pull/69864
+  path: library/std/src/sys/unix/ext/net/ancillary.rs
+  reviewer_comment: This shouldn't panic on an unknown cmsg type; it should return an error to its caller,
+    and the caller should pass that error through to the user.
+  outcome: ''
+  line: 272
+- project: tokio-rs/tracing
+  pr: 673
+  url: https://github.com/tokio-rs/tracing/pull/673
+  path: tracing-appender/src/file_appender.rs
+  reviewer_comment: This should probably silently return `Ok(())` instead of being `unimplemented!()`
+    --- we don't want to panic if a user-provided formatting function decides to flush the writer!
+  outcome: ''
+  line: 96
+tags:
+- panic
+- error-propagation
+- ffi
+- parser
+applies_to:
+- rust

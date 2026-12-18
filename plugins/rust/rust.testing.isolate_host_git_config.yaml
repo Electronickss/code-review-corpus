@@ -1,0 +1,31 @@
+key: rust.testing.isolate_host_git_config
+language: rust
+category: testing
+title: Tests must not read the developer's global/system config
+severity: high
+what_to_look_for:
+- A test invokes a tool that reads `~/.gitconfig` or other machine state.
+- A fixture isolates only its own subprocesses while the app reads global config.
+signals:
+- global `diff.default.textconv` changes test output
+- flaky test only on one machine
+why_it_matters: Machine-specific config makes tests non-hermetic and fails in CI or on other developers'
+  machines.
+how_they_fixed_it: Unset/override global config for the test, following the project's existing `disable_*_config`
+  helper.
+evidence:
+- project: zed-industries/zed
+  pr: 66953
+  url: https://github.com/zed-industries/zed/pull/66953
+  path: crates/project/tests/integration/project_tests.rs
+  reviewer_comment: These tests should clear the global and system Git config for the blame under test,
+    as `disable_git_global_config` does ... `git_cmd` isolates only the fixture commands, while Zed's
+    own `git` calls read the machine's config.
+  outcome: ''
+  line: 17086
+tags:
+- hermeticity
+- git
+- flaky
+applies_to:
+- rust

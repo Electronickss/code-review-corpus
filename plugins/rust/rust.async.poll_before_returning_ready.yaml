@@ -1,0 +1,32 @@
+key: rust.async.poll_before_returning_ready
+language: rust
+category: async
+title: Poll again before returning `Ready` with an empty buffer
+severity: high
+what_to_look_for:
+- An I/O read returns `Ok(())` after an empty/zero-length read.
+- End-stream state is checked but not re-polled.
+signals:
+- '`if buf.is_empty() { return Ready(Ok(())) }`'
+- premature EOF handling
+why_it_matters: Callers can observe a successful read that produced no bytes, which looks like EOF or
+  a hung stream.
+how_they_fixed_it: Re-poll when `is_end_stream()` is false; only return ready when the stream truly ended
+  or bytes were written.
+evidence:
+- project: hyperium/hyper
+  pr: 2523
+  url: https://github.com/hyperium/hyper/pull/2523
+  path: src/proto/h2/mod.rs
+  reviewer_comment: I guess that if we receive an empty buffer and `self.recv_stream.is_end_stream()`
+    is false, then we should probably poll again to be sure we don't prematurely return `Ok(())` without
+    putting anything in `read_buf`.
+  outcome: ''
+  line: 317
+tags:
+- poll
+- h2
+- read
+- eof
+applies_to:
+- rust

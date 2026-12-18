@@ -1,0 +1,32 @@
+key: rust.concurrency.wait_needs_close_semantics
+language: rust
+category: concurrency
+title: A wait primitive must be able to observe 'closed', not only 'permit acquired'
+severity: high
+what_to_look_for:
+- A `Semaphore`/channel is proposed to implement a oneshot wait.
+- The wait path cannot distinguish 'value set' from 'producer gone'.
+signals:
+- '`acquire().await` with no close signal'
+- waiter that can block forever
+why_it_matters: Using a primitive whose only wake condition is permit acquisition leaves no way to unblock
+  waiters on the terminal state.
+how_they_fixed_it: Use a mutex +Notify, or a primitive with explicit `close`. Tokio rejected Semaphore
+  here and settled on a mutex because it gave the required close semantics.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: After looking more into this, I don't think the `Semaphore` is the way to go. It doesn't
+    have a mechanism to wait until the semaphore is closed, but that's what `wait` needs. Instead, I suggest
+    adding a mutex and having `set` just lock the mutex.
+  outcome: ''
+  line: 281
+tags:
+- semaphore
+- close
+- wait
+- oneshot
+applies_to:
+- rust

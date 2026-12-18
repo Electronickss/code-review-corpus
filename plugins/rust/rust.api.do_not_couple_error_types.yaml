@@ -1,0 +1,39 @@
+key: rust.api.do_not_couple_error_types
+language: rust
+category: api_design
+title: Do not reuse another crate's error type for a new public API
+severity: high
+what_to_look_for:
+- A new public type returns the `Error` of a different crate/type.
+- Two crates share a sealed/private error type.
+signals:
+- '`SetOnce` returning `OnceCell::Error`'
+- private module shared across crates
+why_it_matters: Coupling error types means a compatible change in one crate is a breaking change in the
+  other, and constrains future versions.
+how_they_fixed_it: Define a dedicated error type, or avoid exposing an error at all when the operation
+  is infallible.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: I'm a little bit uncomfortable to use the `OnceCell`'s error type for another different
+    type ... It is possible to make a compatible change to one type, but its a breaking change for another
+    type due to coupled Error type.
+  outcome: ''
+  line: 295
+- project: serde-rs/serde
+  pr: 2608
+  url: https://github.com/serde-rs/serde/pull/2608
+  path: serde_core/src/lib.rs
+  reviewer_comment: My concern about having `private` in `serde_core` is that it requires continued strict
+    coupling between `serde_core` and `serde_derive`.
+  outcome: ''
+  line: 231
+tags:
+- semver
+- error-type
+- coupling
+applies_to:
+- rust

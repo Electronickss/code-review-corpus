@@ -1,0 +1,40 @@
+key: rust.concurrency.publish_state_after_value
+language: rust
+category: concurrency
+title: Write the payload before publishing the state flag
+severity: critical
+what_to_look_for:
+- An atomic flag is set before the value it guards is written.
+- A two-state EMPTY/DONE flag guards a non-atomic payload.
+signals:
+- '`flag.store(true, Release); value = x;`'
+- reader sees DONE but reads uninitialized/stale data
+why_it_matters: Other threads can observe DONE before the value is present, so readers can race with the
+  write or see torn data.
+how_they_fixed_it: 'Use a three-state EMPTY -> SETTING -> DONE protocol: claim with compare_exchange,
+  write, then publish with Release.'
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: 'You are writing the value *after* changing the atomic, so other threads can see the
+    atomic holding the value `true` before the value is written. You will need an `AtomicU8` with three
+    states: EMPTY, SETTING, DONE.'
+  outcome: ''
+  line: 293
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: Please set the value first, and then write to the atomic. Also, using `store` is sufficient.
+    With the mutex, we no longer need `swap`.
+  outcome: ''
+  line: 306
+tags:
+- memory-ordering
+- atomic
+- publish
+- set-once
+applies_to:
+- rust

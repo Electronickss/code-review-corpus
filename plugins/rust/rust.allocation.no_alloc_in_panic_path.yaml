@@ -1,0 +1,28 @@
+key: rust.allocation.no_alloc_in_panic_path
+language: rust
+category: allocation
+title: Keep panic/abort paths allocation-free
+severity: medium
+what_to_look_for:
+- Formatting, `format!`, or `Vec` construction inside panic/abort/backtrace handling.
+signals:
+- allocation in `Drop` during unwind
+- backtrace printing that builds strings
+why_it_matters: Panic paths run in constrained contexts (OOM, abort, limited stack) where touching the
+  allocator can fail or recurse.
+how_they_fixed_it: Use a closure or precomputed static data so the panic path does no allocation. Rust's
+  std maintainers treat this as a hard rule.
+evidence:
+- project: rust-lang/rust
+  pr: 38165
+  url: https://github.com/rust-lang/rust/pull/38165
+  path: src/libstd/sys/windows/backtrace/printing/msvc.rs
+  reviewer_comment: We should strive to avoid allocations in backtraces because they're often generated
+    in limited context situations (panics, aborts, etc), where touching as little as possible is advantageous.
+  outcome: ''
+tags:
+- panic
+- backtrace
+- std
+applies_to:
+- rust

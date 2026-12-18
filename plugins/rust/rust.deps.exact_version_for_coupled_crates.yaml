@@ -1,0 +1,30 @@
+key: rust.deps.exact_version_for_coupled_crates
+language: rust
+category: dependencies
+title: Pin exact versions for crates that must share helper types
+severity: high
+what_to_look_for:
+- Two workspace crates exchange private helper types and use caret requirements.
+- A derive crate and runtime crate can resolve to mismatched versions.
+signals:
+- '`serde = "1.0"` plus `serde_derive = "1.0"`'
+- mismatched private helper types
+why_it_matters: Cargo may mix a new derive with an old core (or vice versa), producing confusing compile
+  errors.
+how_they_fixed_it: Use `=1.0.Z` for the coupled pair so they cannot diverge.
+evidence:
+- project: serde-rs/serde
+  pr: 2608
+  url: https://github.com/serde-rs/serde/pull/2608
+  path: serde/Cargo.toml
+  reviewer_comment: This needs a "=1.0.Z" constraint because otherwise the serde_derive constraint below
+    on line 40 is ineffective. A version of serde_derive could get mixed with a nonmatching version of
+    serde_core that contains the wrong helper types.
+  outcome: ''
+  line: 18
+tags:
+- cargo
+- version
+- coupling
+applies_to:
+- rust

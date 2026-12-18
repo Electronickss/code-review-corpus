@@ -1,0 +1,29 @@
+key: rust.api.borrowed_return_hides_internal_type
+language: rust
+category: api_design
+title: Return `&str` instead of exposing an internal string-like type
+severity: medium
+what_to_look_for:
+- A getter returns a concrete internal type (`HeaderValue`, custom newtype).
+- The value is only ever read.
+signals:
+- '`-> Option<&HeaderValue>` for a display string'
+- public type from a private module
+why_it_matters: Returning the internal type leaks implementation detail and forces a breaking change if
+  the representation changes.
+how_they_fixed_it: Return `Option<&str>`; this also avoids leaking the type into the API.
+evidence:
+- project: hyperium/hyper
+  pr: 1044
+  url: https://github.com/hyperium/hyper/pull/1044
+  path: src/header/common/link.rs
+  reviewer_comment: maybe we want to return `Option<&str>` instead. A plus to doing that is that it doesn't
+    leak the internal type, so if we later changed `title` to hold a `Cow<'static, str>` or something,
+    the API wouldn't need to change.
+  outcome: ''
+tags:
+- api
+- encapsulation
+- borrow
+applies_to:
+- rust

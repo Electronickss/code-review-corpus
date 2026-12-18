@@ -1,0 +1,28 @@
+key: rust.perf.no_hardcoded_cpu_count
+language: rust
+category: performance
+title: Derive concurrency defaults from `num_cpus`, not the benchmark machine
+severity: medium
+what_to_look_for:
+- A constant is chosen from one machine's core count.
+- A default is tied to a specific CPU in a comment.
+signals:
+- '`16` because the author used a Xeon Gold 6133'
+- fixed shard count
+why_it_matters: The value will be wrong on nearly every other machine and makes results irreproducible.
+how_they_fixed_it: Compute from `num_cpus()` with a documented cap (e.g. `1 << 16`).
+evidence:
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/scheduler/multi_thread/worker.rs
+  reviewer_comment: how was 16 chosen as the value for this? i see that you ran the benchmarks on a Xeon
+    Gold 6133, which has 16 CPU cores...would it be more correct to determine this value based on `num_cpus`
+  outcome: ''
+  line: 290
+tags:
+- num-cpus
+- defaults
+- portability
+applies_to:
+- rust

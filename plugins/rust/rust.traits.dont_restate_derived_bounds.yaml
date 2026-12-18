@@ -1,0 +1,27 @@
+key: rust.traits.dont_restate_derived_bounds
+language: rust
+category: traits
+title: Do not add trait bounds that `derive` already supplies
+severity: low
+what_to_look_for:
+- '`impl Debug for Foo<T>` has `where T: Debug` even though `#[derive(Debug)]` would add it.'
+signals:
+- '`F: Debug` on a derived-Debug struct'
+- manual bound duplicating a derived impl
+why_it_matters: Duplicate bounds constrain more code than necessary and contradict API guidelines.
+how_they_fixed_it: Remove the explicit bound and let the derive add it conditionally.
+evidence:
+- project: tokio-rs/tracing
+  pr: 673
+  url: https://github.com/tokio-rs/tracing/pull/673
+  path: tracing-appender/src/inner.rs
+  reviewer_comment: 'since this type derives `Debug`, we shouldn''t have to bound `F: Debug`. The derived
+    implementation of `Debug` will only be implemented when `F: Debug`.'
+  outcome: ''
+  line: 31
+tags:
+- derive
+- bounds
+- api-guidelines
+applies_to:
+- rust

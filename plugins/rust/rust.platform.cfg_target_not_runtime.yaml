@@ -1,0 +1,30 @@
+key: rust.platform.cfg_target_not_runtime
+language: rust
+category: platform
+title: Gate on `cfg(target_*)` for platform behavior, not runtime checks
+severity: medium
+what_to_look_for:
+- A WASM/WASI-specific behavior is selected at runtime.
+- Target annotations are written as strings in many files.
+signals:
+- '`"wasm32"` string comparisons'
+- runtime branch for a compile-time property
+why_it_matters: Runtime checks cannot remove unsupported code and typo'd target strings silently disable
+  support.
+how_they_fixed_it: Use `#[cfg(target_arch = "wasm32")]` and collect the annotations in a macro to avoid
+  typos.
+evidence:
+- project: tokio-rs/tokio
+  pr: 4716
+  url: https://github.com/tokio-rs/tokio/pull/4716
+  path: tokio/src/net/mod.rs
+  reviewer_comment: I would consider making these annotations a macro. The reason being, it is easy to
+    typo `"wasm32"` and not notice it.
+  outcome: ''
+  line: 36
+tags:
+- wasm
+- cfg
+- macro
+applies_to:
+- rust

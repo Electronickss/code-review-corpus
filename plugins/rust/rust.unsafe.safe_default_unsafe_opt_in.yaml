@@ -1,0 +1,28 @@
+key: rust.unsafe.safe_default_unsafe_opt_in
+language: rust
+category: unsafe
+title: Ship a safe implementation by default; gate the unsafe fast path
+severity: medium
+what_to_look_for:
+- An unsafe zero-allocation trick is proposed as the only implementation.
+signals:
+- manual vtable/transmute in an error type
+- unsafe stack allocation by default
+why_it_matters: Most users do not need the last allocation saved, and an unsound default affects everyone.
+how_they_fixed_it: Default to the safe `Box`-based version and expose the unsafe variant behind a feature
+  flag.
+evidence:
+- project: tokio-rs/tracing
+  pr: 574
+  url: https://github.com/tokio-rs/tracing/pull/574
+  path: tracing-error/src/lib.rs
+  reviewer_comment: I think eventually, we should have a safe impl that uses a `Box`, and enable that
+    by default, and allow users to opt in to the unsafe non-allocating implementation with a feature flag?
+  outcome: ''
+  line: 125
+tags:
+- feature-flag
+- default-safe
+- allocation
+applies_to:
+- rust

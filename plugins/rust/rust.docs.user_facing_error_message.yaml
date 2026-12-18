@@ -1,0 +1,37 @@
+key: rust.docs.user_facing_error_message
+language: rust
+category: documentation
+title: Error messages seen by users must explain the cause and next step
+severity: medium
+what_to_look_for:
+- An error/diagnostic is written for maintainers ('something went wrong').
+signals:
+- DB driver error with no issue link
+- warning text that says only 'ignore'
+why_it_matters: Users cannot act on vague messages and will open support requests.
+how_they_fixed_it: State what the system expected, what it saw, and where to report it. Cargo also requires
+  upgraded warnings to stop saying 'ignore'.
+evidence:
+- project: diesel-rs/diesel
+  pr: 2182
+  url: https://github.com/diesel-rs/diesel/pull/2182
+  path: diesel/src/mysql/connection/stmt/iterator.rs
+  reviewer_comment: Since this would be seen by our users and not us, can we give a better message here?
+    (e.g. "The MySQL documentation states this field should always be UTF-8. If you're seeing this, something
+    has gone horribly wrong. Please open an issue at ...")
+  outcome: ''
+  line: 77
+- project: rust-lang/cargo
+  pr: 9992
+  url: https://github.com/rust-lang/cargo/pull/9992
+  path: src/cargo/util/toml/mod.rs
+  reviewer_comment: Now that this is an error rather than a warning, it should not just say "ignore".
+    I would expect something like `artifact = ...` requires `-Z bindeps`.
+  outcome: ''
+  line: 1969
+tags:
+- errors
+- ux
+- diagnostics
+applies_to:
+- rust

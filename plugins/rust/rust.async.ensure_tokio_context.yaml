@@ -1,0 +1,39 @@
+key: rust.async.ensure_tokio_context
+language: rust
+category: async
+title: An async call chain must be awaited inside a runtime context
+severity: high
+what_to_look_for:
+- A `Future` is awaited from sync code or outside the runtime.
+- Nested `Result<Result<...>>` hides an extra async layer.
+signals:
+- '''no reactor running'' panic'
+- double Result in a future output
+why_it_matters: The panic occurs deep in the stack and the extra Result makes the error path impossible
+  to reason about.
+how_they_fixed_it: Flatten the future chain and ensure the top-level await runs in the runtime (or spawn
+  explicitly).
+evidence:
+- project: zed-industries/zed
+  pr: 21092
+  url: https://github.com/zed-industries/zed/pull/21092
+  path: crates/aws_http_client/src/aws_client.rs
+  reviewer_comment: This is causing the tokio panic because the final await on the entire chain is called
+    without a tokio context. Would love help.
+  outcome: ''
+  line: 40
+- project: zed-industries/zed
+  pr: 21092
+  url: https://github.com/zed-industries/zed/pull/21092
+  path: crates/language_models/src/provider/bedrock.rs
+  reviewer_comment: 'Why does this resolve to: `Pin<Box<Future<Result<Result<BoxStream<...>>>>>` I expect
+    one of the inner results, however the other just magically shows up with no explanation and no way
+    to get rid of it'
+  outcome: ''
+  line: 336
+tags:
+- tokio
+- context
+- result
+applies_to:
+- rust

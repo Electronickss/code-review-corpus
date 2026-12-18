@@ -1,0 +1,27 @@
+key: rust.testing.loom_model_for_races
+language: rust
+category: testing
+title: Use loom `model` tests for new concurrent data structures
+severity: high
+what_to_look_for:
+- Atomics/locks added without a model test.
+- Existing test only runs a single schedule.
+signals:
+- '`#[test] fn concurrent_...` with threads'
+- no `loom::model` import
+why_it_matters: Races are schedule-dependent and will not be caught reliably by ordinary tests.
+how_they_fixed_it: Add `loom::model` tests and use loom's atomic wrappers in the code under test.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/tests/sync_set_once.rs
+  reviewer_comment: Please use [`loom::model`] for testing.
+  outcome: Converted to loom model.
+  line: 1
+tags:
+- loom
+- concurrency
+- model
+applies_to:
+- rust

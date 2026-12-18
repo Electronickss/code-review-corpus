@@ -1,0 +1,36 @@
+key: rust.deps.deprecate_feature_not_method
+language: rust
+category: dependencies
+title: When dropping deprecated APIs, disable the feature that enables them
+severity: low
+what_to_look_for:
+- A crate still enables a `deprecated` feature through default features.
+- Docs recommend a deprecated path.
+signals:
+- '`default-features = false, features = ["std"]`'
+- recommending `::data` after `::app_data`
+why_it_matters: Deprecated code remains compiled and discoverable; examples teach users the wrong API.
+how_they_fixed_it: Turn off the deprecated feature and update examples to the replacement.
+evidence:
+- project: actix/actix-web
+  pr: 1254
+  url: https://github.com/actix/actix-web/pull/1254
+  path: Cargo.toml
+  reviewer_comment: If you're not using any deprecated features, you can do `time = { version = "0.2.2",
+    default-features = false, features = ["std"] }`.
+  outcome: ''
+  line: 90
+- project: actix/actix-web
+  pr: 2233
+  url: https://github.com/actix/actix-web/pull/2233
+  path: src/extract.rs
+  reviewer_comment: Given that `::data` has been marked as deprecated in favour of `::app_data` in the
+    main branch it probably shouldn't be recommended here as an option.
+  outcome: ''
+  line: 19
+tags:
+- deprecation
+- features
+- docs
+applies_to:
+- rust

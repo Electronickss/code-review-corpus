@@ -1,0 +1,37 @@
+key: rust.errors.unreachable_for_impossible_state
+language: rust
+category: error_handling
+title: Use an impossible-state enum plus `unreachable!`, not a generic `panic!`
+severity: medium
+what_to_look_for:
+- A `panic!` is used for a state that cannot be constructed.
+- An enum has a sentinel variant like `__DontMatchMe`.
+signals:
+- '`panic!("impossible")` in a match default'
+- sentinel enum variant
+why_it_matters: '`unreachable!` documents intent and gives better diagnostics when the invariant is later
+  broken.'
+how_they_fixed_it: Match the sentinel variant with `unreachable!` and keep real errors as `Result`.
+evidence:
+- project: hyperium/hyper
+  pr: 1319
+  url: https://github.com/hyperium/hyper/pull/1319
+  path: src/version.rs
+  reviewer_comment: The `HttpVersion::__DontMatchMe` variant can be used here, so we know it shouldn't
+    ever exist, and then use `unreachable!` instead of `panic!`.
+  outcome: ''
+  line: 92
+- project: tokio-rs/tokio
+  pr: 2273
+  url: https://github.com/tokio-rs/tokio/pull/2273
+  path: tokio/src/task/local.rs
+  reviewer_comment: i'm assuming that if we hit this, it's a bug — if it can be hit as a result of user
+    error, it should probably have a more descriptive panic message...
+  outcome: ''
+  line: 556
+tags:
+- unreachable
+- invariant
+- match
+applies_to:
+- rust

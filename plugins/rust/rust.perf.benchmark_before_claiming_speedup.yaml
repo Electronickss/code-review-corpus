@@ -1,0 +1,35 @@
+key: rust.perf.benchmark_before_claiming_speedup
+language: rust
+category: performance
+title: Require benchmarks for performance-motivated changes
+severity: medium
+what_to_look_for:
+- A refactor is justified by speed without numbers.
+- A reviewer says 'without benchmarks that's not a change we should do'.
+signals:
+- benchmark image attached instead of raw table
+- no before/after numbers
+why_it_matters: Intuition about allocator/thread-pool costs is frequently wrong; measurements decide.
+how_they_fixed_it: Run the project's benchmark suite, report raw numbers (prefer a markdown table over
+  images).
+evidence:
+- project: serde-rs/serde
+  pr: 736
+  url: https://github.com/serde-rs/serde/pull/736
+  path: serde/src/ser/mod.rs
+  reviewer_comment: Without benchmarks that's not a change we should do.
+  outcome: ''
+  line: 614
+- project: rust-lang/cargo
+  pr: 17512
+  url: https://github.com/rust-lang/cargo/pull/17512
+  path: crates/cargo-test-support/src/compare.rs
+  reviewer_comment: Just FYI, you might want to paste raw markdown table instead of images.
+  outcome: ''
+  line: 1
+tags:
+- benchmark
+- evidence
+- performance
+applies_to:
+- rust

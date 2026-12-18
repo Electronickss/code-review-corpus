@@ -1,0 +1,26 @@
+key: rust.traits.prefer_dyn_trait_to_generic
+language: rust
+category: traits
+title: Replace a pervasive generic parameter with `&dyn Trait` when it adds no value
+severity: medium
+what_to_look_for:
+- A database/context trait is a generic parameter threaded through many modules.
+signals:
+- '`fn f<D: HirDatabase>(db: &D)` everywhere'
+- monomorphization of a stable interface
+why_it_matters: Generics bloat compile times and expose a type parameter that callers never choose meaningfully.
+how_they_fixed_it: Use `&dyn HirDatabase` at the API boundary.
+evidence:
+- project: rust-lang/rust-analyzer
+  pr: 16092
+  url: https://github.com/rust-lang/rust-analyzer/pull/16092
+  path: crates/hir/src/term_search/mod.rs
+  reviewer_comment: This should probably just use `&dyn HirDatabase` everywhere instead of a generic parameter
+  outcome: ''
+  line: 216
+tags:
+- dyn
+- generics
+- compile-time
+applies_to:
+- rust

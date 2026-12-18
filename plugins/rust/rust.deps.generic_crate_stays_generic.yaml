@@ -1,0 +1,28 @@
+key: rust.deps.generic_crate_stays_generic
+language: rust
+category: dependencies
+title: Do not add a provider-specific dependency to a generic crate
+severity: medium
+what_to_look_for:
+- A generic HTTP/config crate imports an AWS/S3/CLI-specific crate.
+signals:
+- '`aws-*` in `http_client`'
+- provider type leaking into a generic interface
+why_it_matters: It forces all users to compile the dependency and breaks the crate's stated abstraction.
+how_they_fixed_it: Keep the dependency in the provider crate and pass a trait/interface through the generic
+  layer.
+evidence:
+- project: zed-industries/zed
+  pr: 21092
+  url: https://github.com/zed-industries/zed/pull/21092
+  path: crates/http_client/Cargo.toml
+  reviewer_comment: I don't think we should be depending directly on anything AWS-related in `http_client`,
+    since it's intended to be generic.
+  outcome: ''
+  line: 20
+tags:
+- architecture
+- dependency
+- abstraction
+applies_to:
+- rust

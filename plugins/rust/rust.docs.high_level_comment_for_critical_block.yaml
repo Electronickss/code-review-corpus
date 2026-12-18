@@ -1,0 +1,30 @@
+key: rust.docs.high_level_comment_for_critical_block
+language: rust
+category: documentation
+title: Add a high-level comment before critical, hard-to-follow logic
+severity: medium
+what_to_look_for:
+- A short closure grew into a long, stateful block.
+- Reviewers ask 'what is this doing?'
+signals:
+- features-tracking logic
+- complex unsafe invariant
+why_it_matters: Future maintainers cannot safely modify code whose purpose is implicit.
+how_they_fixed_it: Lead with a paragraph explaining the purpose, then details. Cargo reviewers asked for
+  exactly this.
+evidence:
+- project: rust-lang/cargo
+  pr: 9992
+  url: https://github.com/rust-lang/cargo/pull/9992
+  path: src/cargo/core/resolver/features.rs
+  reviewer_comment: This block of code is really critical to how the `FeaturesFor` tracking works. However,
+    it is kinda long and hard to follow ... Can you sprinkle around some comments to try to make it clear
+    what this is doing? ... perhaps start with a high-level explanation of what its purpose is?
+  outcome: ''
+  line: 794
+tags:
+- comments
+- complexity
+- maintainability
+applies_to:
+- rust

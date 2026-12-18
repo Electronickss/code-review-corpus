@@ -1,0 +1,29 @@
+key: rust.errors.no_panicking_conversion_on_valid_data
+language: rust
+category: error_handling
+title: Do not use a panicking accessor when the bytes are known valid
+severity: high
+what_to_look_for:
+- '`value_string()`/`unwrap()` used on data that was already validated as bytes.'
+signals:
+- '`value_string()` on a valid header value'
+- conversion that can fail only on input you already checked
+why_it_matters: A valid input can still trigger a panic through an unnecessarily strict conversion path,
+  turning a protocol case into a process crash.
+how_they_fixed_it: Use the raw/non-panicking accessor (`header.raw()` in hyper) and construct the owned
+  value once.
+evidence:
+- project: hyperium/hyper
+  pr: 1319
+  url: https://github.com/hyperium/hyper/pull/1319
+  path: src/header/mod.rs
+  reviewer_comment: This should use `header.raw()` instead of `value_string()`. The `value_string` method
+    can panic, even though the raw bytes were a valid header value.
+  outcome: Switched to raw.
+  line: 572
+tags:
+- panic
+- conversion
+- header
+applies_to:
+- rust

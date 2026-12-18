@@ -1,0 +1,37 @@
+key: rust.docs.safety_comment_only_about_safety
+language: rust
+category: documentation
+title: A SAFETY comment must justify the invariant, not discuss design choices
+severity: high
+what_to_look_for:
+- A `// SAFETY:` block explains alternatives, style, or whether the approach is best.
+signals:
+- SAFETY paragraph containing 'we could instead'
+- safety comment that never states why the invariant holds
+why_it_matters: Safety comments are audited as proof of the invariant; mixing in design discussion makes
+  them unreliable and noisy.
+how_they_fixed_it: State only why the unsafe operation is valid. Put design tradeoffs in a normal comment.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: Safety comments must explain why an unsafe operation is ok, and nothing else. In this
+    case, it drops a value, so it should explain why there is a value to drop. It does not need to discuss
+    whether this is the best way of doing something, or whether there are other strategies to do it.
+  outcome: ''
+  line: 124
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read_uring.rs
+  reviewer_comment: This is a cast, not an unsafe operation, so please remove SAFETY:. Also `max_read_size`
+    should be capital letters.
+  outcome: ''
+  line: 86
+tags:
+- unsafe
+- safety-comment
+- documentation
+applies_to:
+- rust

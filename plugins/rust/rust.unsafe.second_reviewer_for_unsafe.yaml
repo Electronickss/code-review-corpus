@@ -1,0 +1,38 @@
+key: rust.unsafe.second_reviewer_for_unsafe
+language: rust
+category: unsafe
+title: Unsafe code gets a second reviewer or a sanitizer run
+severity: high
+what_to_look_for:
+- A PR adds nontrivial pointer arithmetic or lifetime tricks.
+- A reviewer says 'looks fine' without a model/sanitizer.
+signals:
+- raw pointer arithmetic in a DB driver
+- new unsafe linked structure
+why_it_matters: Soundness bugs survive a single pair of eyes; projects with unsafe-heavy code explicitly
+  require another set of eyes.
+how_they_fixed_it: Request a second reviewer from the unsafe-review group and run miri/leak sanitizer
+  where applicable.
+evidence:
+- project: diesel-rs/diesel
+  pr: 2325
+  url: https://github.com/diesel-rs/diesel/pull/2325
+  path: diesel/src/sqlite/connection/raw.rs
+  reviewer_comment: Someone should probably recheck that with one of the rustc devs. ... Also getting
+    a second review on the unsafe code below would be great
+  outcome: ''
+  line: 254
+- project: diesel-rs/diesel
+  pr: 2325
+  url: https://github.com/diesel-rs/diesel/pull/2325
+  path: diesel/src/sqlite/connection/raw.rs
+  reviewer_comment: You can try with the leak sanitizer provided by rustc. Otherwise the unsafe code looks
+    sound for me. I will try to get a second opinion from someone else in the reviewer team
+  outcome: ''
+  line: 295
+tags:
+- review-process
+- sanitizer
+- soundness
+applies_to:
+- rust

@@ -1,0 +1,13 @@
+# Major Rust projects used as review sources
+tokio-rs/tokio
+serde-rs/serde
+rust-lang/rust
+rust-lang/rust-analyzer
+clap-rs/clap
+hyperium/hyper
+actix/actix-web
+diesel-rs/diesel
+rayon-rs/rayon
+tokio-rs/tracing
+zed-industries/zed
+rust-lang/cargo

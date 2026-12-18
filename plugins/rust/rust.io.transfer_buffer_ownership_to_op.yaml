@@ -1,0 +1,28 @@
+key: rust.io.transfer_buffer_ownership_to_op
+language: rust
+category: io
+title: io_uring-style reads need owned buffers, not `&mut Vec`
+severity: high
+what_to_look_for:
+- An async read op stores or uses a borrowed `&mut Vec<u8>`.
+- The operation outlives the borrow.
+signals:
+- '`Read::new(&mut buf)`'
+- op struct holding a reference
+why_it_matters: The kernel/op needs ownership for the duration; a mutable borrow cannot satisfy that lifetime.
+how_they_fixed_it: Move the `Vec` (or `Box<[u8]>`) into the operation and return it with the result.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/io/uring/read.rs
+  reviewer_comment: You must transfer ownership of the buffer to the `Read` operation. Passing a `&mut
+    Vec<u8>` is not enough.
+  outcome: ''
+  line: 11
+tags:
+- io-uring
+- ownership
+- buffer
+applies_to:
+- rust

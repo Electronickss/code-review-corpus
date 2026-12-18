@@ -1,0 +1,37 @@
+key: rust.api.non_exhaustive_for_public_enum
+language: rust
+category: api_design
+title: Add `#[non_exhaustive]` when a public enum will grow
+severity: medium
+what_to_look_for:
+- A public enum lists finite variants that are likely to expand.
+- Downstream code is expected to match on it.
+signals:
+- flag enum used by completion generators
+- public config enum
+why_it_matters: Adding a variant later is a breaking change for exhaustive matches. Reviewers weigh this
+  against consumers that *want* exhaustiveness.
+how_they_fixed_it: Mark `#[non_exhaustive]` (or provide an `_` variant) unless exhaustive matching is
+  a deliberate feature.
+evidence:
+- project: clap-rs/clap
+  pr: 1793
+  url: https://github.com/clap-rs/clap/pull/1793
+  path: src/build/arg/value_hint.rs
+  reviewer_comment: Should I use `#[non_exhaustive]` for this enum to avoid breaking users when we add
+    options? On the other hand, the completion generators probably **want** exhaustive matching. So, dilemma.
+  outcome: ''
+  line: 26
+- project: zed-industries/zed
+  pr: 13433
+  url: https://github.com/zed-industries/zed/pull/13433
+  path: crates/project/src/debugger/breakpoint_store.rs
+  reviewer_comment: How about marking `BreakpointsInFile` as non-exhaustive?
+  outcome: ''
+  line: 34
+tags:
+- semver
+- enum
+- non-exhaustive
+applies_to:
+- rust

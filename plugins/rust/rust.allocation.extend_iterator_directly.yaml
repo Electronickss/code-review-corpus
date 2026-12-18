@@ -1,0 +1,30 @@
+key: rust.allocation.extend_iterator_directly
+language: rust
+category: allocation
+title: Do not collect an iterator just to feed `extend`
+severity: low
+what_to_look_for:
+- '`extend(iter.collect::<Vec<_>>())` or equivalent intermediate collection.'
+signals:
+- collect followed by extend
+- collect whose only consumer is a loop
+why_it_matters: The intermediate `Vec` is pure overhead when `extend` already accepts an iterator.
+how_they_fixed_it: Pass the iterator straight to `extend`.
+evidence:
+- project: clap-rs/clap
+  pr: 2758
+  url: https://github.com/clap-rs/clap/pull/2758
+  path: src/build/arg/mod.rs
+  reviewer_comment: Why are we doing a `collect`? We should be able to pass the iterator directly into
+    `extend` without allocating a `Vec` first
+  outcome: ''
+  line: 1932
+fix_pattern:
+  before: out.extend(items.map(convert).collect::<Vec<_>>());
+  after: out.extend(items.map(convert));
+tags:
+- iterator
+- collect
+- allocation
+applies_to:
+- rust

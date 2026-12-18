@@ -1,0 +1,29 @@
+key: rust.allocation.return_borrowed_cow
+language: rust
+category: allocation
+title: If every branch returns `Cow::Borrowed`, return the borrow
+severity: low
+what_to_look_for:
+- A function returns `Cow` but every arm constructs `Cow::Borrowed`.
+- A wrapper type exists only to satisfy a signature that never needs ownership.
+signals:
+- '`Cow::Borrowed` in all match arms'
+- '`.into()` on an already-borrowed value'
+why_it_matters: The owned variant is dead code; the signature misleads callers about ownership and can
+  force clones downstream.
+how_they_fixed_it: Return `&str`/`&T` directly and let the caller decide about ownership.
+evidence:
+- project: diesel-rs/diesel
+  pr: 2626
+  url: https://github.com/diesel-rs/diesel/pull/2626
+  path: diesel_derives/src/field.rs
+  reviewer_comment: As we return `Cow::Borrowed` for both variants here could we just return the borrowed
+    value instead?
+  outcome: ''
+  line: 84
+tags:
+- cow
+- borrow
+- dead-variant
+applies_to:
+- rust

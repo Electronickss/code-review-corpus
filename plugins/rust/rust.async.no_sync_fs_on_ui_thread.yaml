@@ -1,0 +1,29 @@
+key: rust.async.no_sync_fs_on_ui_thread
+language: rust
+category: async
+title: Never do synchronous filesystem work on the UI/render thread
+severity: critical
+what_to_look_for:
+- '`std::fs` calls or `metadata()` inside a view/update method.'
+signals:
+- image load in a GPUI `render`
+- config read during a frame
+why_it_matters: Blocking I/O stalls the event loop and makes the whole app feel frozen.
+how_they_fixed_it: Move the work into the project/service layer and use the framework's async `Fs` API;
+  store results as fields.
+evidence:
+- project: zed-industries/zed
+  pr: 21675
+  url: https://github.com/zed-industries/zed/pull/21675
+  path: crates/image_viewer/src/image_viewer.rs
+  reviewer_comment: This and the `metadata()` call below should not be here. We don't want to block the
+    UI thread with filesystem access. ... This should also be changed to use our asynchronous `Fs`, instead
+    of the synchronous std APIs.
+  outcome: ''
+  line: 183
+tags:
+- ui
+- blocking
+- async-fs
+applies_to:
+- rust

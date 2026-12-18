@@ -1,0 +1,33 @@
+# Contributors
+
+## Repository contributors
+
+- **Nick (Electronickss)** — repo owner; corpus schema, source selection, curation of the 66 Rust entries, tooling and documentation.
+
+## Source projects
+
+The review practices in this corpus come from public pull-request discussions in these projects. Credit for the original critiques and fixes belongs to their maintainers and reviewers. Each entry links to the exact PR.
+
+| project | reviews mined |
+| --- | --- |
+| [tokio-rs/tokio](https://github.com/tokio-rs/tokio) | runtime, sync, fs/io_uring, naming, safety comments |
+| [serde-rs/serde](https://github.com/serde-rs/serde) | crate splits, private APIs, version coupling, iterators |
+| [rust-lang/rust](https://github.com/rust-lang/rust) | std/libcore API, panic paths, unsafe boundaries |
+| [rust-lang/rust-analyzer](https://github.com/rust-lang/rust-analyzer) | diagnostics tests, lowering, dyn vs generic |
+| [clap-rs/clap](https://github.com/clap-rs/clap) | derive codegen, allocations, non-exhaustive enums |
+| [hyperium/hyper](https://github.com/hyperium/hyper) | header parsing, FFI soundness, poll semantics |
+| [actix/actix-web](https://github.com/actix/actix-web) | extractors, multipart buffering, deprecations |
+| [diesel-rs/diesel](https://github.com/diesel-rs/diesel) | trait compatibility, unsafe review, compile tests |
+| [rayon-rs/rayon](https://github.com/rayon-rs/rayon) | iterator allocation, panic handling, public bounds |
+| [tokio-rs/tracing](https://github.com/tokio-rs/tracing) | subscriber internals, feature flags, worker guards |
+| [zed-industries/zed](https://github.com/zed-industries/zed) | UI-thread blocking, async context, test hermeticity |
+| [rust-lang/cargo](https://github.com/rust-lang/cargo) | feature tracking, diagnostics, env vars |
+
+## Tooling
+
+- [GitHub CLI](https://cli.github.com/) — review comment ingestion via `gh api`.
+- [PyYAML](https://pyyaml.org/) — plugin serialization and validation.
+
+## Add yourself
+
+If you contribute entries, tooling, or a new language: add a line above with what you did, and keep the source-project table updated with the projects you mined. Attribute review comments to their original authors via the PR links in each entry rather than claiming them as your own.

@@ -1,0 +1,35 @@
+key: rust.testing.regression_test_from_issue
+language: rust
+category: testing
+title: Add a test case copied from the bug report, not a synthetic one
+severity: medium
+what_to_look_for:
+- A fix lands with a happy-path test.
+- The issue contains a concrete input that is not represented.
+signals:
+- encoded URL edge case in the issue
+- test named `test_fix`
+why_it_matters: A synthetic test may not exercise the exact failing path and can pass even when the bug
+  remains.
+how_they_fixed_it: Add the reporter's input verbatim as a regression test.
+evidence:
+- project: actix/actix-web
+  pr: 577
+  url: https://github.com/actix/actix-web/pull/577
+  path: src/extractor.rs
+  reviewer_comment: 'Could you maybe add few test cases from the relevant issue like: decoding `file%2F%2Fvar%2Flog%2Fsyslog`'
+  outcome: ''
+  line: 1104
+- project: rust-lang/cargo
+  pr: 9992
+  url: https://github.com/rust-lang/cargo/pull/9992
+  path: tests/testsuite/artifact_dep.rs
+  reviewer_comment: I think this test could be extended a little (and to demonstrate a bug).
+  outcome: ''
+  line: 786
+tags:
+- regression
+- issue-driven
+- test
+applies_to:
+- rust

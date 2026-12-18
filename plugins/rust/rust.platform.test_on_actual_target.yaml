@@ -1,0 +1,38 @@
+key: rust.platform.test_on_actual_target
+language: rust
+category: platform
+title: Do not ignore a test on WASM/WASI without investigating
+severity: medium
+what_to_look_for:
+- A test is gated off on a target with a vague reason.
+- A file-based test prevents coverage on WASM.
+signals:
+- '`#[cfg(not(wasm))]` on a basic test'
+- '`#[ignore]` without an explanation'
+why_it_matters: Ignoring hides real compatibility gaps; the reviewer asks why the test fails rather than
+  accepting the skip.
+how_they_fixed_it: Make the test run on the target if possible; if skipping is required, document the
+  exact cause in the `ignore` label.
+evidence:
+- project: tokio-rs/tokio
+  pr: 4716
+  url: https://github.com/tokio-rs/tokio/pull/4716
+  path: tokio/tests/io_fill_buf.rs
+  reviewer_comment: It's unfortunate that this test is written to use a file. It means that `fill_buf`
+    is not tested on WASM. You don't have to fix this in your PR.
+  outcome: ''
+  line: 4
+- project: tokio-rs/tokio
+  pr: 4716
+  url: https://github.com/tokio-rs/tokio/pull/4716
+  path: tokio-util/tests/time_delay_queue.rs
+  reviewer_comment: ignoring this test is fine, but the ignore label should explain that this is due to
+    catching panics.
+  outcome: ''
+  line: 784
+tags:
+- wasm
+- test
+- cfg
+applies_to:
+- rust

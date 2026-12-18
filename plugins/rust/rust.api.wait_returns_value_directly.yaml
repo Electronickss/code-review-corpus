@@ -1,0 +1,42 @@
+key: rust.api.wait_returns_value_directly
+language: rust
+category: api_design
+title: An await-then-get API should return the value from the await
+severity: medium
+what_to_look_for:
+- One method waits, another method retrieves; the retrieve can return `None`/`Option`.
+- Callers must always call the pair in a fixed order.
+signals:
+- '`await_set(); get().unwrap()` pattern'
+- '`Option` return from a method that is only valid after a wait'
+why_it_matters: The two-step API creates an avoidable `None` state and pushes a runtime panic onto callers.
+how_they_fixed_it: Collapse to `async fn wait(&self) -> &T` and add a separate `try_wait`/`get_wait` if
+  a non-blocking check is needed.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: I would suggest this interface, because it is inconvenient to `await` first and then
+    invoke `SetOnce::get`.
+  outcome: Changed to `async fn wait(&self) -> &T` + `get_wait`.
+  line: 372
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/src/sync/set_once.rs
+  reviewer_comment: '`Option<T>` always create possibilities for runtime panic. It makes not sense to
+    invoke `SetOnce::get` without preceding `SetOnce::wait().await`.'
+  outcome: ''
+  line: 372
+fix_pattern:
+  before: 'set.wait().await;
+
+    let v = set.get().unwrap();'
+  after: let v = set.wait().await;
+tags:
+- async
+- api-ergonomics
+- option
+applies_to:
+- rust

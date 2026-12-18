@@ -1,0 +1,27 @@
+key: rust.errors.match_over_is_none_unwrap
+language: rust
+category: error_handling
+title: Replace `is_none()` + `unwrap()` with a match
+severity: low
+what_to_look_for:
+- An `Option` is checked then unwrapped immediately after.
+signals:
+- '`if x.is_none() { ... } else { x.unwrap() }`'
+why_it_matters: The check-then-unwrap duplicates logic and can be misread; a match makes the two outcomes
+  explicit.
+how_they_fixed_it: Use `match x { Some(v) => ..., None => ... }`.
+evidence:
+- project: serde-rs/serde
+  pr: 1179
+  url: https://github.com/serde-rs/serde/pull/1179
+  path: serde/src/private/de.rs
+  reviewer_comment: not too happy about `is_none` followed by `unwrap`. Can you create a match for this
+    instead?
+  outcome: ''
+  line: 2111
+tags:
+- option
+- unwrap
+- style
+applies_to:
+- rust

@@ -1,0 +1,39 @@
+key: rust.docs.explain_new_crate_purpose
+language: rust
+category: documentation
+title: A new crate's docs must explain why it exists next to the similar crate
+severity: medium
+what_to_look_for:
+- A crate is split out and its rustdoc is copied from the parent.
+signals:
+- '`serde_core` docs identical to `serde`'
+- readme duplicates another crate
+why_it_matters: Users see two apparently identical crates and cannot decide which to depend on.
+how_they_fixed_it: Write purpose-specific docs naming the audience (e.g. derive/format authors) and the
+  tradeoff.
+evidence:
+- project: serde-rs/serde
+  pr: 2608
+  url: https://github.com/serde-rs/serde/pull/2608
+  path: serde_core/src/lib.rs
+  reviewer_comment: Please update the crate-level documentation to convey the intended way to use this
+    crate, and why someone would want to. From reading this documentation, ideally there should be no
+    remaining questions about why this crate (which looks superficially identical to the serde crate)
+    exists
+  outcome: ''
+  line: 1
+- project: serde-rs/serde
+  pr: 2608
+  url: https://github.com/serde-rs/serde/pull/2608
+  path: serde_core/crates-io.md
+  reviewer_comment: I think we should write docs explaining what serde_core is here instead of duplicating
+    serde's docs. Almost everyone will still want to go to serde itself. `serde_core` is for derive authors
+    and format authors.
+  outcome: ''
+  line: 1
+tags:
+- rustdoc
+- crate-split
+- onboarding
+applies_to:
+- rust

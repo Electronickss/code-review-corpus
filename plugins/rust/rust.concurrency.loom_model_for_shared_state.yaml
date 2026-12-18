@@ -1,0 +1,42 @@
+key: rust.concurrency.loom_model_for_shared_state
+language: rust
+category: concurrency
+title: Model concurrent state with loom, not ordinary unit tests
+severity: high
+what_to_look_for:
+- New code uses atomics, `UnsafeCell`, or locks to coordinate threads.
+- A test only exercises one interleaving.
+signals:
+- tests named `*_concurrent` using threads directly
+- TODO about 'should work under races'
+why_it_matters: Ordinary tests cannot explore the interleavings that produce lost wakeups or stale reads.
+how_they_fixed_it: Wrap atomics in `crate::loom::sync` and add a `loom::model` test that explores interleavings.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7418
+  url: https://github.com/tokio-rs/tokio/pull/7418
+  path: tokio/tests/sync_set_once.rs
+  reviewer_comment: Please use [`loom::model`] for testing.
+  outcome: Test converted to loom.
+  line: 1
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/id.rs
+  reviewer_comment: use loom's lazy_static wrapper ... This avoids a problem where tasks created in different
+    threads get the same task id, since thread locals have a separate counter per thread.
+  outcome: ''
+  line: 78
+- project: tokio-rs/tokio
+  pr: 2273
+  url: https://github.com/tokio-rs/tokio/pull/2273
+  path: tokio/src/park/thread.rs
+  reviewer_comment: I moved some "unit" loom tests to full stack loom tests to expand the coverage.
+  outcome: ''
+  line: 133
+tags:
+- loom
+- model-checking
+- atomics
+applies_to:
+- rust

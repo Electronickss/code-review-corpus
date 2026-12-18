@@ -1,0 +1,28 @@
+key: rust.naming.leading_underscore_means_unused
+language: rust
+category: naming
+title: Do not use leading underscores for variables that are used
+severity: low
+what_to_look_for:
+- '`_foo` names on values that are read later.'
+signals:
+- '`_bytes_read`, `_returned_fd` used in the body'
+- underscore-prefixed bindings in tests
+why_it_matters: Leading underscore signals intentionally unused; using it for live values misleads readers
+  and defeats unused warnings.
+how_they_fixed_it: Rename to `bytes_read`, `returned_fd`, etc.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read.rs
+  reviewer_comment: The leading underscores are usually used for `unused` variables. Maybe rename those
+    to `bytes_read` and `returned_fd` ?!
+  outcome: ''
+  line: 100
+tags:
+- naming
+- style
+- lint
+applies_to:
+- rust

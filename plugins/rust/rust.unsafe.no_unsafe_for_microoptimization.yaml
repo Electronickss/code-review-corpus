@@ -1,0 +1,30 @@
+key: rust.unsafe.no_unsafe_for_microoptimization
+language: rust
+category: unsafe
+title: Reject unsafe micro-optimizations when the bottleneck is elsewhere
+severity: high
+what_to_look_for:
+- '`unsafe` is added to avoid a cast or a bounds check.'
+- Perf rationale is not backed by a profile.
+signals:
+- SAFETY comment on a plain cast
+- unsafe loop iteration for a minor saving
+why_it_matters: Unsafe raises the soundness burden for negligible gain; reviewers explicitly push back
+  on this trade.
+how_they_fixed_it: Keep the safe code; profile first. Tokio rejected such a change in the io_uring read
+  path.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read_uring.rs
+  reviewer_comment: It's not worth introducing an unsafe operation here; the major bottleneck of this
+    function is the memory allocator and system calls, not the computation.
+  outcome: ''
+  line: 100
+tags:
+- unsafe
+- performance
+- profile
+applies_to:
+- rust

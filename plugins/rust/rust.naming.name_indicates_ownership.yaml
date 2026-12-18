@@ -1,0 +1,30 @@
+key: rust.naming.name_indicates_ownership
+language: rust
+category: naming
+title: Names of handle-like types should say who owns the value
+severity: medium
+what_to_look_for:
+- A type named `Foo` is actually a reference/handle to a `Foo` owned elsewhere.
+signals:
+- '`Task` passed by shared reference from a remote thread'
+- handle type without Ref/Handle suffix
+why_it_matters: The name implies ownership that the API does not provide, which confuses reasoning about
+  lifetimes and safety.
+how_they_fixed_it: Rename to `FooRef`/`FooHandle` (Tokio punted on this in one PR but recorded the intent).
+evidence:
+- project: tokio-rs/tokio
+  pr: 2273
+  url: https://github.com/tokio-rs/tokio/pull/2273
+  path: tokio/src/task/mod.rs
+  reviewer_comment: Something is weird about this signature. If the release is happening from a remote
+    thread, how can it possibly _own_ the `Task`? ... Doesn't this suggest that it's really more like
+    a `&mut Task`? Otherwise, I think `Task` is poorly named, and should be called something like `TaskRef`
+    or `TaskHandle`
+  outcome: ''
+  line: 316
+tags:
+- naming
+- ownership
+- handle
+applies_to:
+- rust

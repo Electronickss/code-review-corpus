@@ -1,0 +1,53 @@
+key: rust.allocation.borrow_instead_of_clone
+language: rust
+category: allocation
+title: Question clones that are only passed by reference
+severity: low
+what_to_look_for:
+- '`.clone()` on a value that is subsequently used only through `&`.'
+- A `Copy`-able or cheaply borrowable type is cloned to cross a closure boundary.
+signals:
+- '`let x = y.clone()` where all later uses are `&x`'
+- clone inside `move` closures that only read
+why_it_matters: Unnecessary clones hide ownership transfers and add refcount/allocation cost; reviewers
+  use them as a signal that the API boundary is wrong.
+how_they_fixed_it: Borrow at the call site (`ref` patterns in destructuring) or restructure so the value
+  is passed by reference. Actix and Tokio both resolved these by borrowing.
+evidence:
+- project: actix/actix-web
+  pr: 2233
+  url: https://github.com/actix/actix-web/pull/2233
+  path: src/types/form.rs
+  reviewer_comment: This should work without `.clone()`.
+  outcome: Removed the clone.
+  line: 249
+- project: tokio-rs/tokio
+  pr: 308
+  url: https://github.com/tokio-rs/tokio/pull/308
+  path: src/runtime/singlethreaded.rs
+  reviewer_comment: Are the clones necessary? They are only passed by reference to the fns below.
+  outcome: Replaced with destructuring by `ref`.
+  line: 60
+- project: tokio-rs/tokio
+  pr: 308
+  url: https://github.com/tokio-rs/tokio/pull/308
+  path: src/runtime/singlethreaded.rs
+  reviewer_comment: Outside the closure you could borrow all the things you need at once if I'm reading
+    the problem correctly, e.g. `let SingleThreaded { ref reactor_handle, ref timer_handler, .. } = &self;`
+  outcome: ''
+  line: 60
+fix_pattern:
+  before: 'let handle = self.handle.clone();
+
+    let timer = self.timer.clone();
+
+    spawn(move || use_it(&handle, &timer));'
+  after: 'let SingleThreaded { ref handle, ref timer, .. } = *self;
+
+    spawn(|| use_it(handle, timer));'
+tags:
+- clone
+- borrow
+- closure
+applies_to:
+- rust

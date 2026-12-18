@@ -1,0 +1,27 @@
+key: rust.naming.internal_env_prefix
+language: rust
+category: naming
+title: Private test env vars should be visibly internal
+severity: low
+what_to_look_for:
+- An environment variable introduced for tests has a production-looking name.
+signals:
+- '`CARGO_USE_GITOXIDE_INSTEAD_OF_GIT2`'
+- unprefixed feature-switch env var
+why_it_matters: Users may treat it as supported configuration; it also shows up in release builds.
+how_they_fixed_it: Prefix with `__` and consider excluding from release builds.
+evidence:
+- project: rust-lang/cargo
+  pr: 11448
+  url: https://github.com/rust-lang/cargo/pull/11448
+  path: src/cargo/core/features.rs
+  reviewer_comment: 'It should probably be renamed to `__CARGO_USE_GITOXIDE_INSTEAD_OF_GIT2` ... brainstorming
+    thought: should we skip this in release builds?'
+  outcome: ''
+  line: 952
+tags:
+- env-var
+- naming
+- testing
+applies_to:
+- rust

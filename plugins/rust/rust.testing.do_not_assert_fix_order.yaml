@@ -1,0 +1,28 @@
+key: rust.testing.do_not_assert_fix_order
+language: rust
+category: testing
+title: Helper should check fix presence, not fix ordering
+severity: low
+what_to_look_for:
+- A test helper expects the desired fix to be first.
+- Ordering is an implementation detail of the fixer.
+signals:
+- '`check_fix` requires index 0'
+- test fails when a second suggestion is added
+why_it_matters: Order-dependent assertions break when unrelated fixes are added and make tests brittle.
+how_they_fixed_it: Add a separate helper that ignores ordering, or assert with a set/contains check.
+evidence:
+- project: rust-lang/rust-analyzer
+  pr: 16092
+  url: https://github.com/rust-lang/rust-analyzer/pull/16092
+  path: crates/ide-diagnostics/src/tests.rs
+  reviewer_comment: '`check_fix` expects the desired fix to be the first suggested fix ... This doesn''t
+    care about the ordering, the fix just has to be there somewhere. I added this as sepparate method'
+  outcome: ''
+  line: 101
+tags:
+- test-helper
+- brittle
+- ordering
+applies_to:
+- rust

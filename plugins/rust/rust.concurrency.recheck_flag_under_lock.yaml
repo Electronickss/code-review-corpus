@@ -1,0 +1,52 @@
+key: rust.concurrency.recheck_flag_under_lock
+language: rust
+category: concurrency
+title: Check the shutdown/closed flag after acquiring the lock, not before
+severity: critical
+what_to_look_for:
+- A boolean/atomic is checked, then a mutex is acquired, then work is done under the lock.
+- A close operation can complete in the gap between check and lock.
+signals:
+- '`if !closed.load(Acquire) { let guard = mutex.lock(); ... }`'
+- TOCTOU pattern around shutdown
+why_it_matters: The state can change between the load and the lock, leaving an entry that the completed
+  shutdown will never clean up.
+how_they_fixed_it: Move the flag check inside the critical section so check-and-insert are atomic with
+  respect to close.
+evidence:
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: The `OwnedTasks` could be closed between the call to `self.closed.load(Acquire)` and
+    the call to `self.lists[...].lock()`. If that happens, then we push something to the list, but it's
+    never removed because the close operation has already completed.
+  outcome: ''
+  line: 128
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: You must check the `closed` flag _after_ calling `lock()` to fix this.
+  outcome: Moved check inside the lock; reviewer resolved.
+  line: 128
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: Having correctness rely on such things makes it very easy to introduce bugs when changing
+    things.
+  outcome: ''
+  line: 128
+fix_pattern:
+  before: "if !self.closed.load(Acquire) {\n    let guard = self.lists[idx].lock();\n    guard.push(task);\n\
+    }"
+  after: "let guard = self.lists[idx].lock();\nif !self.closed.load(Acquire) {\n    guard.push(task);\n\
+    }"
+tags:
+- race
+- shutdown
+- mutex
+- toctou
+applies_to:
+- rust

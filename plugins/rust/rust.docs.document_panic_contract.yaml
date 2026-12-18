@@ -1,0 +1,37 @@
+key: rust.docs.document_panic_contract
+language: rust
+category: documentation
+title: Document panics, cancellation, and leak behavior in public API docs
+severity: medium
+what_to_look_for:
+- A public API can panic, leak, or spawn a thread and the docs are silent.
+signals:
+- thread pool docs without panic-handler paragraph
+- guard type whose drop flushes logs
+why_it_matters: Callers need to know the failure and lifecycle contract to use the API safely.
+how_they_fixed_it: Add explicit `# Panics` / `# Leaks` sections. Rayon and tracing reviewers both requested
+  this.
+evidence:
+- project: rayon-rs/rayon
+  pr: 271
+  url: https://github.com/rayon-rs/rayon/pull/271
+  path: rayon-core/src/configuration.rs
+  reviewer_comment: 'Let''s expand this doc comment. For example, I would add a paragraph about panics:
+    "If this closure should panic, the panic will be passed to the panic handler. If that handler returns,
+    then startup will continue as normal."'
+  outcome: ''
+  line: 164
+- project: tokio-rs/tracing
+  pr: 673
+  url: https://github.com/tokio-rs/tracing/pull/673
+  path: tracing-appender/src/lib.rs
+  reviewer_comment: we should probably also explain what `WorkerGuard` _is_ , as well as noting that it
+    shouldn't be dropped accidentally
+  outcome: ''
+  line: 33
+tags:
+- rustdoc
+- panics
+- lifecycle
+applies_to:
+- rust

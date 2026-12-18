@@ -1,0 +1,31 @@
+key: rust.traits.constrain_iterator_not_expose_param
+language: rust
+category: traits
+title: Express iterator requirements as `IntoIter` bounds
+severity: medium
+what_to_look_for:
+- A public API takes both a collection and its iterator type.
+- A `Send` requirement is implicit rather than stated.
+signals:
+- '`fn walk<I, IT>(input: I)`'
+- 'future laziness needs `I::IntoIter: Send`'
+why_it_matters: Extra parameters leak into callers; an implicit `Send` assumption will break if the implementation
+  becomes lazy.
+how_they_fixed_it: Constrain `I::IntoIter` directly and add `Send` now if a future lazy design would need
+  it.
+evidence:
+- project: rayon-rs/rayon
+  pr: 836
+  url: https://github.com/rayon-rs/rayon/pull/836
+  path: src/iter/walk_tree.rs
+  reviewer_comment: 'I think we can remove `IT` as a public API parameter by constraining `I::IntoIter:
+    Double...` instead. Should we also require `I::IntoIter: Send`? We consume it immediately now, but
+    might there be a future where we''d want to be more lazy about that?'
+  outcome: ''
+  line: 218
+tags:
+- iterators
+- bounds
+- api
+applies_to:
+- rust

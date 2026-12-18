@@ -1,0 +1,42 @@
+key: rust.concurrency.release_lock_before_callback
+language: rust
+category: concurrency
+title: Do not hold a mutex while running user code or callbacks
+severity: high
+what_to_look_for:
+- A `MutexGuard` is alive across a `shutdown`, `drop`, or user-supplied callback.
+signals:
+- '`while let Some(x) = guard.pop() { x.shutdown() }`'
+- guard held for a whole loop body
+why_it_matters: Long guard lifetimes serialize unrelated work and can deadlock if the callback re-enters
+  the same lock.
+how_they_fixed_it: Pop under the lock into a local, drop the guard, then perform the callback. Use explicit
+  `drop(guard)` or a narrow block.
+evidence:
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: The MutexGuard won't be released until the end of an iteration of the while loop.
+    The `task.shutdown` operation should be performed when we do not hold the lock.
+  outcome: ''
+  line: 170
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: to reduce the scope of the lock, we should first release this lock, and then determine
+    wether it is Some
+  outcome: ''
+  line: 223
+fix_pattern:
+  before: "while let Some(task) = guard.pop_back() {\n    task.shutdown();\n}"
+  after: 'let task = { guard.pop_back() };
+
+    if let Some(task) = task { task.shutdown(); }'
+tags:
+- lock-scope
+- deadlock
+- callback
+applies_to:
+- rust

@@ -1,0 +1,29 @@
+key: rust.concurrency.mutex_over_atomic_spinloop
+language: rust
+category: concurrency
+title: Prefer a mutex to a hand-rolled atomic spin loop
+severity: high
+what_to_look_for:
+- '`while compare_exchange(...).is_err() {}` or `spin_loop()` in a contended path.'
+signals:
+- spin loop guarding a linked list
+- atomic-only synchronization for a multi-field structure
+why_it_matters: Spin loops burn CPU under contention and are hard to reason about; a mutex is usually
+  faster in practice and much clearer.
+how_they_fixed_it: Replace the spin loop with a `Mutex` around the shared structure. Tokio explicitly
+  removed a spinloop for this reason.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7467
+  url: https://github.com/tokio-rs/tokio/pull/7467
+  path: tokio/src/runtime/time/wheel/cancellation_queue.rs
+  reviewer_comment: Spinloops are generally pretty problematic performance-wise. Can we just protect the
+    linked list by a mtuex instead of using atomics?
+  outcome: ''
+  line: 119
+tags:
+- spinloop
+- mutex
+- contention
+applies_to:
+- rust

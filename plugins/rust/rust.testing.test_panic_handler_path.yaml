@@ -1,0 +1,30 @@
+key: rust.testing.test_panic_handler_path
+language: rust
+category: testing
+title: Test the panic-handler path, not just the happy path
+severity: medium
+what_to_look_for:
+- A panic handler/callback is added without a test.
+- Panic propagation is assumed.
+signals:
+- new panic handler hook
+- start/exit that can panic
+why_it_matters: Panic paths are easy to break and often contain the most subtle control flow.
+how_they_fixed_it: Install a handler that increments a counter, force a panic in a worker, and assert
+  cleanup ran.
+evidence:
+- project: rayon-rs/rayon
+  pr: 271
+  url: https://github.com/rayon-rs/rayon/pull/271
+  path: rayon-core/src/test.rs
+  reviewer_comment: Can you add a test for the panic behavior? You can specify a panic handler that increments
+    an integer and returns, and just have a start/exit that panics, so we can validate that everything
+    runs as it should
+  outcome: ''
+  line: 73
+tags:
+- panic
+- handler
+- test
+applies_to:
+- rust

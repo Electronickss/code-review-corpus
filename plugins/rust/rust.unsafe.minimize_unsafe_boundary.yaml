@@ -1,0 +1,44 @@
+key: rust.unsafe.minimize_unsafe_boundary
+language: rust
+category: unsafe
+title: Mark only the functions whose callers must uphold an invariant as `unsafe`
+severity: high
+what_to_look_for:
+- A private helper performs an unsafe operation but is a safe `fn`.
+- An `unsafe` block spans far more code than the invariant it needs.
+signals:
+- '`pub(super) fn` doing raw-pointer work'
+- unsafe block wrapping a whole match
+why_it_matters: Safe functions with unchecked preconditions let arbitrary callers break the invariant
+  inside the module; long unsafe blocks hide which operation is actually dangerous.
+how_they_fixed_it: Make the precondition-carrying helper `unsafe fn` and shrink unsafe blocks to the exact
+  operation.
+evidence:
+- project: tokio-rs/tokio
+  pr: 2273
+  url: https://github.com/tokio-rs/tokio/pull/2273
+  path: tokio/src/task/core.rs
+  reviewer_comment: Since this is `pub(super)`, I think it should still be `unsafe fn`.
+  outcome: ''
+  line: 214
+- project: tokio-rs/tokio
+  pr: 2273
+  url: https://github.com/tokio-rs/tokio/pull/2273
+  path: tokio/src/runtime/thread_pool/queue.rs
+  reviewer_comment: This `unsafe` block probably doesn't need to be this long?
+  outcome: ''
+  line: 502
+- project: rust-lang/rust
+  pr: 69864
+  url: https://github.com/rust-lang/rust/pull/69864
+  path: src/libstd/sys/unix/ext/net.rs
+  reviewer_comment: Is *calling* the function unsafe? Otherwise `unsafe` should be limited to blocks within
+    its body.
+  outcome: ''
+  line: 95
+tags:
+- unsafe-fn
+- boundary
+- invariant
+applies_to:
+- rust

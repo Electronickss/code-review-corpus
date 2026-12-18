@@ -1,0 +1,39 @@
+key: rust.unsafe.repr_c_is_not_a_safety_proof
+language: rust
+category: unsafe
+title: '`#[repr(C)]` does not make an FFI type conversion sound'
+severity: critical
+what_to_look_for:
+- A `#[repr(C)]` newtype is cast to/from its discriminant integer.
+- A C API takes a Rust enum directly.
+signals:
+- casting a repr(C) enum to `c_int`
+- UB in a C-compatible header
+why_it_matters: Layout compatibility is not validity compatibility; constructing an invalid value is UB
+  even when sizes match.
+how_they_fixed_it: Pass plain `c_int` constants across FFI and convert explicitly. Hyper fixed a reported
+  UB this way.
+evidence:
+- project: hyperium/hyper
+  pr: 2278
+  url: https://github.com/hyperium/hyper/pull/2278
+  path: hyper-capi/src/http_types.rs
+  reviewer_comment: Eek, nice catch! I had assumed with a `repr(C)`, it would just pretend to be a `c_int`,
+    but I just double checked the Rust Reference, and it'd still be UB. Fixed by changing to just a constant
+    and asking for `c_int`s from the C side.
+  outcome: ''
+  line: 108
+- project: hyperium/hyper
+  pr: 2278
+  url: https://github.com/hyperium/hyper/pull/2278
+  path: hyper-capi/src/lib.rs
+  reviewer_comment: The construction of this type is unsafe, and should be exposed via an unsafe function
+  outcome: ''
+  line: 25
+tags:
+- ffi
+- repr-c
+- ub
+- capi
+applies_to:
+- rust

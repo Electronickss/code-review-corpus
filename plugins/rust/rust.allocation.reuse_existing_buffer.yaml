@@ -1,0 +1,43 @@
+key: rust.allocation.reuse_existing_buffer
+language: rust
+category: allocation
+title: Reuse the buffer you already own instead of collecting a new one
+severity: medium
+what_to_look_for:
+- A collection is consumed (popped/drained) and then a fresh `Vec` is `collect`ed for the next stage.
+- An iterator is collected only to be immediately split or extended.
+signals:
+- '`.collect()` on a value whose backing storage has just been emptied'
+- '`.into_iter().collect()` after `pop()`'
+why_it_matters: Throwing away a live allocation and immediately allocating a replacement doubles malloc/free
+  work in hot loops.
+how_they_fixed_it: Extend the existing buffer in place, or move it into the next stage. Rayon's reviewer
+  pointed at `self.to_explore` which was already empty after the pop.
+evidence:
+- project: rayon-rs/rayon
+  pr: 836
+  url: https://github.com/rayon-rs/rayon/pull/836
+  path: src/iter/walk_tree.rs
+  reviewer_comment: You have the existing allocation in `self.to_explore`, now empty since the last item
+    was just popped. Why throw that away for a newly collected `Vec`, instead of using the buffer you
+    have?
+  outcome: Reused the existing Vec via `extend`.
+  line: 25
+- project: rayon-rs/rayon
+  pr: 836
+  url: https://github.com/rayon-rs/rayon/pull/836
+  path: src/iter/walk_tree.rs
+  reviewer_comment: Why not `self.to_explore.extend(...)` to reuse the allocation?
+  outcome: ''
+  line: 25
+fix_pattern:
+  before: 'let next: Vec<_> = children.collect();
+
+    self.to_explore = next;'
+  after: self.to_explore.extend(children);
+tags:
+- vec
+- hot-loop
+- allocator
+applies_to:
+- rust

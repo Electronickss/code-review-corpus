@@ -1,0 +1,29 @@
+key: rust.io.deduplicate_retry_logic
+language: rust
+category: io
+title: Extract duplicated interrupted-error retry loops into one helper
+severity: low
+what_to_look_for:
+- The same retry-on-`Interrupted` loop is copy-pasted twice.
+signals:
+- two loops around `Op::read`
+- duplicated io retry code
+why_it_matters: Duplicated retry logic drifts; one path will eventually miss a retry or a bound.
+how_they_fixed_it: Extract a helper that wraps the op and retries on `Interrupted`, then call it from
+  both sites.
+evidence:
+- project: tokio-rs/tokio
+  pr: 7696
+  url: https://github.com/tokio-rs/tokio/pull/7696
+  path: tokio/src/fs/read_uring.rs
+  reviewer_comment: This file has two different loops around `Op::read` to handle the interrupted error.
+    Perhaps we should instead extract that logic to a separate function call, which behaves just like
+    `Op::read` except that it retries in case of interrupted, then use that function from both places?
+  outcome: ''
+  line: 92
+tags:
+- dup
+- retry
+- errno
+applies_to:
+- rust

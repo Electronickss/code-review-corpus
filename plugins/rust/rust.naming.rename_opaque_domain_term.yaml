@@ -1,0 +1,29 @@
+key: rust.naming.rename_opaque_domain_term
+language: rust
+category: naming
+title: Rename identifiers whose domain term is unexplained
+severity: low
+what_to_look_for:
+- A field/type uses jargon that a reviewer must ask about.
+signals:
+- '''grain'' in a list implementation'
+- abbreviations in public structs
+why_it_matters: Opaque names force every reader to reconstruct the design; a precise name encodes it.
+how_they_fixed_it: Either document the term or rename it to what it actually represents. Tokio renamed
+  `grain` to `segment_size`.
+evidence:
+- project: tokio-rs/tokio
+  pr: 6001
+  url: https://github.com/tokio-rs/tokio/pull/6001
+  path: tokio/src/runtime/task/list.rs
+  reviewer_comment: I don't really understand what the word "grain" means in this context. Can we add
+    a doc comment explaining this, rename the field to something that better describes what it is, or
+    both?
+  outcome: Renamed to `segment_size`.
+  line: 44
+tags:
+- naming
+- clarity
+- docs
+applies_to:
+- rust

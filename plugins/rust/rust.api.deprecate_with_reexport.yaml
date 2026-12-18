@@ -1,0 +1,27 @@
+key: rust.api.deprecate_with_reexport
+language: rust
+category: api_design
+title: Deprecate with a re-export instead of deleting a public path
+severity: medium
+what_to_look_for:
+- A public item is removed or renamed in a PR that is otherwise additive.
+signals:
+- deleted `pub use`
+- renamed public module without alias
+why_it_matters: Removing a public path is a breaking change even when the new path is better.
+how_they_fixed_it: Keep the old path with `#[deprecated(since, note)] pub use new_path;`.
+evidence:
+- project: diesel-rs/diesel
+  pr: 1884
+  url: https://github.com/diesel-rs/diesel/pull/1884
+  path: diesel/src/pg/mod.rs
+  reviewer_comment: 'This should not be removed, but be replaced by a reexport. Something like: `#[deprecated(since
+    = "1.4.0", note = "Use diesel::upsert instead")] pub use upsert;`'
+  outcome: ''
+  line: 9
+tags:
+- semver
+- deprecation
+- reexport
+applies_to:
+- rust

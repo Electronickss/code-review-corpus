@@ -1,0 +1,27 @@
+key: rust.deps.implicit_optional_feature
+language: rust
+category: dependencies
+title: Use `dep:` to avoid an implicit same-name feature
+severity: low
+what_to_look_for:
+- An optional dependency is enabled by a feature with the same name.
+signals:
+- '`web_spin_lock = ["wasm_sync", ...]`'
+- accidental public feature `serde`
+why_it_matters: Implicit features widen the public feature space and make it hard to control dependencies.
+how_they_fixed_it: Write `web_spin_lock = ["dep:wasm_sync", "rayon-core/web_spin_lock"]`.
+evidence:
+- project: rayon-rs/rayon
+  pr: 1110
+  url: https://github.com/rayon-rs/rayon/pull/1110
+  path: Cargo.toml
+  reviewer_comment: 'This should avoid the automatic feature for the optional dependency: `web_spin_lock
+    = ["dep:wasm_sync", "rayon-core/web_spin_lock"]`'
+  outcome: ''
+  line: 35
+tags:
+- cargo
+- features
+- dep-syntax
+applies_to:
+- rust

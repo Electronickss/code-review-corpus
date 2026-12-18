@@ -1,0 +1,28 @@
+key: rust.io.splitn_for_delimited_values
+language: rust
+category: io
+title: Parsing delimited headers should use `splitn(2)`
+severity: medium
+what_to_look_for:
+- '`split()` is used where only the first delimiter matters.'
+- Malformed extra delimiters are silently accepted.
+signals:
+- '`s.split(''-'')` in a range parser'
+- '''200-300-foobar'' accepted'
+why_it_matters: Unbounded splitting accepts malformed input or changes behavior when extra separators
+  appear.
+how_they_fixed_it: Use `splitn(2, ...)` and validate both parts.
+evidence:
+- project: hyperium/hyper
+  pr: 560
+  url: https://github.com/hyperium/hyper/pull/560
+  path: src/header/common/range.rs
+  reviewer_comment: You should probably use `splitn(2)` here. Imagine a malformed `RangeSpec` like `200-300-foobar`.
+    It would pass as valid.
+  outcome: ''
+tags:
+- parsing
+- split
+- validation
+applies_to:
+- rust

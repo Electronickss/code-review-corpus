@@ -1,0 +1,27 @@
+key: rust.async.spawn_blocking_for_blocking_io
+language: rust
+category: async
+title: Move blocking work off the async executor explicitly
+severity: medium
+what_to_look_for:
+- '`std::net`, blocking file I/O, or CPU-heavy loops inside `async fn`.'
+signals:
+- blocking connect in an async client
+- executor field used only to spawn blocking tasks
+why_it_matters: Blocking a runtime worker starves unrelated tasks.
+how_they_fixed_it: Use `spawn_blocking` (or keep blocking work inside a connector that owns its executor).
+evidence:
+- project: hyperium/hyper
+  pr: 1470
+  url: https://github.com/hyperium/hyper/pull/1470
+  path: src/client/mod.rs
+  reviewer_comment: '`HttpConnector` should still own its own executor, but that''s because it needs to
+    spawn blocking tasks.'
+  outcome: ''
+  line: 89
+tags:
+- spawn-blocking
+- executor
+- io
+applies_to:
+- rust
