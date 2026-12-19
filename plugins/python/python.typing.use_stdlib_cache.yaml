@@ -1,0 +1,32 @@
+key: python.typing.use_stdlib_cache
+language: python
+category: typing
+title: Use `functools.cache` instead of hand-rolled instance caching
+severity: medium
+what_to_look_for:
+- A method monkeypatches an attribute on an instance to memoize a value.
+- The codebase already targets a Python version with a standard cache decorator.
+signals:
+- functools.cache
+- reinventing the wheel
+- monkeypatch an attribute on the instance
+why_it_matters: Hand-rolled caches add mutable state and bypass well-tested standard-library behavior.
+how_they_fixed_it: Replace the custom cache attribute with `@functools.cache` where the signature and
+  lifetime permit it.
+evidence:
+- project: pytest-dev/pytest
+  pr: 14758
+  url: https://github.com/pytest-dev/pytest/pull/14758
+  path: src/_pytest/nodeid.py
+  line: 87
+  reviewer_comment: Can we use `@functools.cache` here instead of reinventing the wheel (and having to
+    monkeypatch an attribute on the instance)? If not (e.g. for the pre-caching in `OpaqueNodeId`, is
+    there an argument why this is not a dataclass that has a proper `_str` field? All the dynamic patching
+    and `getattr()` seems a bit hacky.
+  outcome: Reviewer asked for the standard decorator instead of instance patching.
+tags:
+- cache
+- functools
+- pytest
+applies_to:
+- python

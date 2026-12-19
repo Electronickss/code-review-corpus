@@ -1,0 +1,29 @@
+key: python.typing.parametrize_protocol_callables
+language: python
+category: typing
+title: Parametrize callable types instead of leaving them bare
+severity: medium
+what_to_look_for:
+- A protocol field is annotated as `Callable` without argument or return types.
+- The missing parameters silently widen to `Any`.
+signals:
+- parametrized type without any explicit parameters
+- Callable[..., Any]
+why_it_matters: Bare callable annotations disable most of the checking that a stub is meant to provide.
+how_they_fixed_it: Write `Callable[..., Any]` or a more precise signature for every callable field.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/unuran/unuran_wrapper.pyi
+  line: 21
+  reviewer_comment: '```suggestion pdf: Callable[..., Any], dpdf: Callable[..., Any], ``` Style nit: when
+    using a parametrized type without any explicit parameters it''s considered best practice to parametrize
+    them with `Any`.'
+  outcome: "Author updated the stub after the reviewer\u2019s suggestion."
+tags:
+- protocol
+- mypy
+- scipy
+applies_to:
+- python

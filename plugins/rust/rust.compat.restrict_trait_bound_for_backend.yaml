@@ -1,0 +1,30 @@
+key: rust.compat.restrict_trait_bound_for_backend
+language: rust
+category: compatibility
+title: Restrict new impl bounds so backend-specific support is not broken
+severity: high
+what_to_look_for:
+- A generic impl is broadened or changed without accounting for backend-specific syntax support.
+- A backend lacks the feature the new bound assumes.
+signals:
+- This breaks support
+- restrict `T`
+- only implemented for
+why_it_matters: An over-broad bound can silently drop support for a backend or query shape that previously
+  compiled.
+how_they_fixed_it: Constrain the impl with a backend-specific trait or separate impls per backend capability.
+evidence:
+- project: diesel-rs/diesel
+  pr: 3177
+  url: https://github.com/diesel-rs/diesel/pull/3177
+  path: diesel/src/query_builder/upsert/on_conflict_actions.rs
+  line: 21
+  reviewer_comment: This breaks support for `DO NOTHING` clauses on sqlite. We should likely restrict
+    `T` there to some new trait that's only implemented for `PgLikeOnConflictClause` and `SqliteOnConflictClause`.
+  outcome: Reviewer identified SQLite breakage and proposed backend-specific trait bounds.
+tags:
+- traits
+- sqlite
+- diesel
+applies_to:
+- rust

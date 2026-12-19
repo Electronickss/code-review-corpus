@@ -1,0 +1,29 @@
+key: python.testing.statistical_threshold_realistic
+language: python
+category: testing
+title: Choose statistical thresholds that are not flaky by construction
+severity: medium
+what_to_look_for:
+- A statistical test requires a p-value that occurs only 1% of the time under the null hypothesis.
+- The threshold is stricter than the behavior the test is trying to validate.
+signals:
+- p-value > 0.99
+- only occurs in 1% of the cases
+why_it_matters: An overly tight threshold creates flaky tests even when the implementation is correct.
+how_they_fixed_it: Relax the threshold to a realistic value such as `p > 0.1` and keep the sample size
+  explicit.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/tests/test_sampling.py
+  line: 252
+  reviewer_comment: why do we expect a p-value > 0.99? even if the null hypothesis is true, such a p-value
+    only occurs in 1% of the cases. we can use p-value > 0.1, sample size TBD
+  outcome: Author changed the p-value threshold to 0.1.
+tags:
+- statistics
+- flaky-test
+- scipy
+applies_to:
+- python

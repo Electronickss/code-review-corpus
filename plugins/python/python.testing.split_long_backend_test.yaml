@@ -1,0 +1,31 @@
+key: python.testing.split_long_backend_test
+language: python
+category: testing
+title: Split long multi-backend tests into focused cases
+severity: low
+what_to_look_for:
+- One test exercises multiple backends or scenarios with a long shared setup.
+- Failures are hard to attribute to the specific backend or branch.
+signals:
+- break this up into two tests
+- one for each backend
+- test is pretty long
+why_it_matters: Large combined tests obscure which backend regressed and make fixtures harder to maintain.
+how_they_fixed_it: Extract a helper/context manager for common setup and split the scenarios into focused
+  tests.
+evidence:
+- project: pypa/pip
+  pr: 5952
+  url: https://github.com/pypa/pip/pull/5952
+  path: tests/unit/test_download.py
+  line: 426
+  reviewer_comment: It looks like it could help to break this up into two tests, one for each backend
+    (probably with a helper function and/or context manager for the common setup). The test is pretty
+    long.
+  outcome: Reviewer suggested splitting by backend with shared setup.
+tags:
+- pytest
+- fixtures
+- pip
+applies_to:
+- python

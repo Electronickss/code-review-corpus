@@ -1,0 +1,29 @@
+key: rust.process.run_semver_checks_for_public_crates
+language: rust
+category: testing
+title: Run semver checks before merging public API changes
+severity: medium
+what_to_look_for:
+- A change affects public types or trait impls in a published crate.
+- The diff looks compatible but may break downstream type inference or trait resolution.
+signals:
+- cargo semver-check
+- make sure we don't break anything
+why_it_matters: Rust API breakage can be subtle and missed by crate-local tests.
+how_they_fixed_it: Run `cargo semver-checks` (and targeted downstream checks when needed) before merging
+  public-surface changes.
+evidence:
+- project: diesel-rs/diesel
+  pr: 5139
+  url: https://github.com/diesel-rs/diesel/pull/5139
+  path: diesel/src/mysql/mod.rs
+  line: 34
+  reviewer_comment: Should be fine now, but I want to do a `cargo semver-check` run in the next days to
+    really make sure we don't break anything. (At least as far as that tool can detect such issues)
+  outcome: Reviewer planned a semver-check run before merging.
+tags:
+- semver
+- ci
+- diesel
+applies_to:
+- rust

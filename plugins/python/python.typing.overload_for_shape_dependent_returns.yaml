@@ -1,0 +1,33 @@
+key: python.typing.overload_for_shape_dependent_returns
+language: python
+category: typing
+title: Use overloads when return type depends on input shape
+severity: medium
+what_to_look_for:
+- A function returns a scalar for scalar input and an array for array input.
+- The stub declares a union return type instead of separate overloads.
+signals:
+- '`typing.overload` for scalar vs array returns'
+- union must be compatible with _all_ of its members
+why_it_matters: A union return forces callers to narrow results even when the input shape makes the result
+  deterministic.
+how_they_fixed_it: Declare overloads for scalar and array-like inputs, accepting a local type-ignore if
+  the checker cannot prove disjointness.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/unuran/unuran_wrapper.pyi
+  line: 47
+  reviewer_comment: 'I''d instead suggest to use `typing.overload` here to distinguish between 0D and
+    >=1D array-likes: ``` python from typing import Union, overload import numpy as np _ArrayLike0D =
+    Union[bool, int, float, complex, str, bytes, np.generic] class TransformedDensityRejection(Method):
+    @overload def ppf_hat(self, u: _ArrayLike0D) -> float: ... @overload def ppf_hat(self, u: npt.ArrayLike)
+    -> np.ndarray: ... ```'
+  outcome: 'Author added overloads with targeted `# type: ignore[misc]` comments.'
+tags:
+- overload
+- stub
+- scipy
+applies_to:
+- python

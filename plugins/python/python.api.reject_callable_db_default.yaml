@@ -1,0 +1,35 @@
+key: python.api.reject_callable_db_default
+language: python
+category: api
+title: Reject callable defaults when adding a DB-wide NOT NULL column
+severity: high
+what_to_look_for:
+- Schema code evaluates or stores a Python callable as the default for a new non-null column.
+- The callable is nondeterministic or per-row by design (e.g. `uuid.uuid4`, `random.randint`).
+signals:
+- callable default
+- add a not-null column
+- default()
+why_it_matters: Evaluating a callable once bakes a single value into every existing row; storing it as
+  a DB default is also wrong for per-row values.
+how_they_fixed_it: Reject callable defaults in the schema layer and force the migration framework to prompt
+  for an explicit frozen value or a safe strategy.
+evidence:
+- project: django/django
+  pr: 376
+  url: https://github.com/django/django/pull/376
+  path: django/db/backends/schema.py
+  line: 162
+  reviewer_comment: Yes, but if it's callable I'd say it might be sensible to never even use it for table
+    creation in the first place - examples of callables people have used are random.randint and uuid.uuid4,
+    both of which you really shouldn't make rows with. I'd vote for the core schema system raising an
+    error if you try to add a not-null column with a callable default, and to then make migration frameworks
+    detect this error and prompt the user if they want to add the column with a frozen callable result
+    instead,
+  outcome: Reviewer argued callable defaults should be rejected for not-null column creation.
+tags:
+- migrations
+- defaults
+- django
+applies_to:
+- python

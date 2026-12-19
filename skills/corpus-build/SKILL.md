@@ -16,7 +16,7 @@ One goal: produce unique-keyed review-practice entries grounded in real PR revie
 3. **Cluster** — group comments by failure mode, not by project. A pattern seen in 2-3 different projects is stronger than one maintainer's preference. Reuse existing category names; add a new category only when none fits.
 4. **Author** — one YAML file per pattern at `plugins/<language>/<key>.yaml`. Key = `<language>.<category>.<slug>`, filename = key + `.yaml`. Follow the field order and quote rules in PROCESS.md. Prefer 2-3 evidence items per entry.
 5. **Validate** — `python3 scripts/build_index.py && python3 scripts/validate_corpus.py`. Fix every error; do not weaken the validator.
-6. **Ship** — update README stats and CONTRIBUTORS, commit plugin YAML + indexes + docs only, push.
+6. **Ship** — update README stats and CONTRIBUTING, commit plugin YAML + indexes + docs only, push.
 
 ## Hard rules
 

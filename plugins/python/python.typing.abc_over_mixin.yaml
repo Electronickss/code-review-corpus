@@ -1,0 +1,28 @@
+key: python.typing.abc_over_mixin
+language: python
+category: typing
+title: Use an ABC instead of a mixin for a base interface
+severity: medium
+what_to_look_for:
+- A mixin class is used mainly to define an interface that subclasses must satisfy.
+- The class has no meaningful reusable implementation to mix in.
+signals:
+- BaseNodeId ABC
+- mixin classes are the devil's handiwork
+why_it_matters: Mixins imply reusable behavior; an ABC communicates the contract more clearly.
+how_they_fixed_it: Replace the interface-like mixin with an explicit abstract base class.
+evidence:
+- project: pytest-dev/pytest
+  pr: 14758
+  url: https://github.com/pytest-dev/pytest/pull/14758
+  path: src/_pytest/nodeid.py
+  line: 76
+  reviewer_comment: Why not make it a `BaseNodeId` ABC? I think it would be nicer/clearer than a mixin
+    class, because mixin classes are the devil's handiwork.
+  outcome: Reviewer recommended an ABC for clarity.
+tags:
+- abc
+- mixin
+- pytest
+applies_to:
+- python

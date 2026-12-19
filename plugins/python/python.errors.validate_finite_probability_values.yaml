@@ -1,0 +1,32 @@
+key: python.errors.validate_finite_probability_values
+language: python
+category: errors
+title: Name the invalid value class in distribution validation errors
+severity: medium
+what_to_look_for:
+- A numeric sequence accepts values such as `inf`, `nan`, or negative probabilities before failing obscurely.
+- The validation predicate checks finiteness but the message only mentions one bad value.
+signals:
+- np.isfinite
+- finite / non-nan values
+- inf, nan and 0
+why_it_matters: Scientific APIs need error text that identifies the whole invalid domain, not one observed
+  value.
+how_they_fixed_it: Extend the message to say the values must be finite and non-NaN, and validate that
+  domain explicitly.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/unuran/unuran_wrapper.pyx.templ
+  line: 307
+  reviewer_comment: 'I think we can simplify the checks slightly to cover NaN that are also detected by
+    `np.isfinite` if we extend the error message to: pv must contain only finite / non-nan values'
+  outcome: Author agreed the broader error message was better and applied it.
+tags:
+- validation
+- numpy
+- scipy
+- error-message
+applies_to:
+- python

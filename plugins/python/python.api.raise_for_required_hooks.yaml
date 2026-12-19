@@ -1,0 +1,29 @@
+key: python.api.raise_for_required_hooks
+language: python
+category: api
+title: Raise `NotImplementedError` for hooks that subclasses must implement
+severity: medium
+what_to_look_for:
+- A base method is documented as required but silently returns or falls through.
+- "A method says it \u201Cshould\u201D be implemented when the contract actually says \u201Cmust\u201D\
+  ."
+signals:
+- raise NotImplementedError
+- Has to or should?
+why_it_matters: A silent fallback hides incomplete implementations and makes backend bugs hard to localize.
+how_they_fixed_it: Either raise `NotImplementedError` for mandatory hooks or soften the docs if the hook
+  is optional.
+evidence:
+- project: matplotlib/matplotlib
+  pr: 3652
+  url: https://github.com/matplotlib/matplotlib/pull/3652
+  path: lib/matplotlib/backend_tools.py
+  line: 301
+  reviewer_comment: If it _must_, then it should raise NotImplementedError.
+  outcome: Reviewer asked for the contract wording and failure behavior to match.
+tags:
+- abc
+- backend
+- matplotlib
+applies_to:
+- python

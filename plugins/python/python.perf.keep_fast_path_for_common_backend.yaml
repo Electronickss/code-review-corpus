@@ -1,0 +1,30 @@
+key: python.perf.keep_fast_path_for_common_backend
+language: python
+category: perf
+title: Keep the cheap fast path for the common backend
+severity: medium
+what_to_look_for:
+- A refactor routes all cases through a slower generic path.
+- A common backend already has a cheaper native attribute or API.
+signals:
+- keep using
+- avoid any regressions
+- slowdown
+why_it_matters: Removing a backend-specific fast path can add avoidable overhead in hot or widely used
+  code.
+how_they_fixed_it: Retain the cheap path for the common backend while using the generic fallback for others.
+evidence:
+- project: django/django
+  pr: 15687
+  url: https://github.com/django/django/pull/15687
+  path: django/db/backends/postgresql/operations.py
+  line: 271
+  reviewer_comment: This might also the origin of some of the slowdown but it should only affect testing.
+    It'd be great to keep using `cursor.query.decode()` on pyscopg2 though to avoid any regressions.
+  outcome: Reviewer asked to preserve the faster psycopg2 path to avoid regressions.
+tags:
+- performance
+- postgres
+- django
+applies_to:
+- python

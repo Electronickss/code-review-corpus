@@ -1,0 +1,33 @@
+key: rust.api.keep_deprecated_newtype_for_safety
+language: rust
+category: api_design
+title: Keep a deprecated newtype when removing it risks real breakage
+severity: medium
+what_to_look_for:
+- A deprecated wrapper type is considered for removal in favor of a plain alias or primitive.
+- The ecosystem has a history of “should never break” changes causing breakage.
+signals:
+- leave it a newtype
+- deprecated
+- excessive caution
+why_it_matters: Even deprecated API shape changes can break downstream inference or trait impls in surprising
+  ways.
+how_they_fixed_it: Keep the newtype until a deliberate breaking release, and document the deprecation
+  path.
+evidence:
+- project: tokio-rs/tracing
+  pr: 1431
+  url: https://github.com/tokio-rs/tracing/pull/1431
+  path: tracing-subscriber/src/layer.rs
+  line: 590
+  reviewer_comment: i'd still prefer to leave it a newtype, although I agree that because it's deprecated,
+    it's very unlikely that we'll ever change the implementation details of this. but, `tracing` is used
+    widely enough that i've seen other theoretically-breaking changes that should never break anything
+    in practice result in problems, so i'd still rather err on the side of excessive caution here.
+  outcome: Reviewer chose to keep the deprecated newtype out of caution.
+tags:
+- deprecation
+- api
+- tracing
+applies_to:
+- rust

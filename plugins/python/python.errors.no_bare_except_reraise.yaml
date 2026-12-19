@@ -1,0 +1,39 @@
+key: python.errors.no_bare_except_reraise
+language: python
+category: errors
+title: Catch `Exception`, not bare `except`, when reraising
+severity: high
+what_to_look_for:
+- A handler uses bare `except:` around code that only needs to catch normal exceptions.
+- The block reraises after cleanup or logging.
+signals:
+- bare `except:`
+- 'except BaseException:'
+- reraise
+why_it_matters: Bare `except` catches `BaseException` cases like `SystemExit` and `KeyboardInterrupt`,
+  which can interfere with process control and shutdown.
+how_they_fixed_it: Catch `Exception` unless there is a specific reason to intercept `BaseException`; if
+  you must catch it, name `BaseException` explicitly.
+evidence:
+- project: python/cpython
+  pr: 122542
+  url: https://github.com/python/cpython/pull/122542
+  path: Lib/imaplib.py
+  line: 1428
+  reviewer_comment: It's important that we avoid leaving the connection in an inconsistent state, even
+    when something like `KeyboardInterrupt` happens, so catching only `Exception` is insufficient. > I
+    guess it's not terrible here because we're just going to reraise it, Exactly so. I chose a bare `except`
+    here so that people reading or modifying this code wouldn't have to think about (or more likely, interrupt
+    their thought process to consult the documentation for) all the possible exception types in order
+    to understand what happens in any given situation. The code is simple and clear, and the intent obvious.
+    However, I can live with `BaseException`. It should mollify people who are allergic to bare `except`,
+    without breaking anything. (We're not in python 2 any more, so we can rest assured that programs using
+    this module won't be raising exceptions with some other base type.)
+  outcome: Reviewer explained why BaseException needed handling here and asked for explicit `except BaseException`
+    instead of bare except.
+tags:
+- exceptions
+- bare-except
+- cpython
+applies_to:
+- python

@@ -1,0 +1,32 @@
+key: python.compat.preserve_old_pickle
+language: python
+category: compat
+title: Keep old pickles loadable when adding module state
+severity: high
+what_to_look_for:
+- A class gains a new attribute that is written by `__getstate__` or assumed by methods.
+- Serialized objects produced by older releases may not contain that attribute.
+signals:
+- old pickles to keep unpickling
+- field will still exist after unpickling an old pickle
+- __setstate__
+why_it_matters: Pickles are a compatibility boundary; a new field can make previously valid data fail
+  at runtime.
+how_they_fixed_it: Add a `__setstate__` fallback that recreates missing fields from old serialized state.
+evidence:
+- project: pytorch/pytorch
+  pr: 3016
+  url: https://github.com/pytorch/pytorch/pull/3016
+  path: torch/nn/modules/module.py
+  line: 59
+  reviewer_comment: I don't have very much experience with Python's pickler, so I can't say for certain,
+    but it is definitely better for people's old pickles to keep unpickling after this change. I don't
+    know what is necessary to actually make this happen.
+  outcome: Author added a condition in `__setstate__` so the field still exists after unpickling an old
+    pickle.
+tags:
+- pickle
+- backward-compatibility
+- pytorch
+applies_to:
+- python

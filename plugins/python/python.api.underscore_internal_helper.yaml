@@ -1,0 +1,29 @@
+key: python.api.underscore_internal_helper
+language: python
+category: api
+title: Prefix newly internal helpers with an underscore
+severity: low
+what_to_look_for:
+- A helper is introduced for internal use only but has a public-looking name.
+- The surrounding project treats leading underscores as the signal for private API.
+signals:
+- Prefix this with `_`
+- people otherwise would start relying on it
+why_it_matters: A public-looking name invites reliance from downstream users and freezes implementation
+  detail.
+how_they_fixed_it: Rename the helper with a leading underscore before it escapes into the public API.
+evidence:
+- project: pallets/flask
+  pr: 1291
+  url: https://github.com/pallets/flask/pull/1291
+  path: flask/app.py
+  line: null
+  reviewer_comment: 'Just style: Prefix this with `_`, because people otherwise would start relying on
+    it.'
+  outcome: Reviewer asked for the private-name prefix.
+tags:
+- public-api
+- naming
+- flask
+applies_to:
+- python

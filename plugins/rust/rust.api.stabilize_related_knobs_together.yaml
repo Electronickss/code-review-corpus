@@ -1,0 +1,32 @@
+key: rust.api.stabilize_related_knobs_together
+language: rust
+category: api_design
+title: Stabilize related configuration knobs as one coherent surface
+severity: medium
+what_to_look_for:
+- A config pair is split so one side can be configured but the other cannot.
+- The knobs are conceptually coupled (host/target, read/write, etc.).
+signals:
+- stabilized separately
+- configure the host
+- stabilized at the same time
+why_it_matters: Partial stabilization creates awkward, asymmetric APIs that users immediately work around.
+how_they_fixed_it: Design and stabilize related knobs together unless there is a concrete compatibility
+  reason to split them.
+evidence:
+- project: rust-lang/cargo
+  pr: 9322
+  url: https://github.com/rust-lang/cargo/pull/9322
+  path: src/cargo/util/config/target.rs
+  line: 69
+  reviewer_comment: Can you detail more why these should be stabilized separately? I would imagine that
+    there's no need for them to be separate and they should be stabilized at the same time. It seems like
+    it would be odd if we provide a way to configure host/target separately but then we don't provide
+    a way to configure the host.
+  outcome: Reviewer asked for a rationale and favored stabilizing the related knobs together.
+tags:
+- config
+- stability
+- cargo
+applies_to:
+- rust

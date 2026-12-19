@@ -1,0 +1,33 @@
+key: python.api.dict_semantics_for_get
+language: python
+category: api
+title: Implement `get` through `__getitem__` to preserve `KeyError` semantics
+severity: medium
+what_to_look_for:
+- A mapping-like class implements `__getitem__` by returning `None` for missing keys.
+- Its `get` implementation duplicates lookup logic instead of delegating to `__getitem__`.
+signals:
+- implement `get` in terms of `__getitem__`
+- key not present in dictionary
+- key present with a value of `None`
+why_it_matters: Returning `None` for absence makes it impossible to distinguish a missing key from a stored
+  `None`.
+how_they_fixed_it: Keep `__getitem__` dict-like by raising `KeyError`, and build `get` on top of it.
+evidence:
+- project: psf/requests
+  pr: 3885
+  url: https://github.com/psf/requests/pull/3885
+  path: requests/structures.py
+  line: null
+  reviewer_comment: So, generally speaking it is better to implement `get` in terms of `__getitem__` than
+    the other way around. `__getitem__` should almost always maintain dict-like behaviour of raising `KeyError`
+    if the entry is not present, rather than returning `None`. The core concern here is that it needs
+    to be possible to distinguish between "key not present in dictionary" and "key present with a value
+    of `None`".
+  outcome: "Author updated the mapping implementation following the reviewer\u2019s guidance."
+tags:
+- mapping
+- api
+- requests
+applies_to:
+- python

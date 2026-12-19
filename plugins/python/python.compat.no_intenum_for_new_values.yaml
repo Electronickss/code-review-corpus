@@ -1,0 +1,30 @@
+key: python.compat.no_intenum_for_new_values
+language: python
+category: compat
+title: Use `Enum`, not `IntEnum`, for new non-compatibility APIs
+severity: medium
+what_to_look_for:
+- A new enum models names/values but inherits from `IntEnum` without needing integer backward compatibility.
+- The values are only compared as enum members, not as legacy ints.
+signals:
+- class CopyMode(IntEnum)
+- integer values
+why_it_matters: Using `IntEnum` exposes integer behavior that becomes part of the API and makes later
+  type tightening harder.
+how_they_fixed_it: Prefer `enum.Enum` for new APIs unless existing code requires integer compatibility.
+evidence:
+- project: numpy/numpy
+  pr: 19173
+  url: https://github.com/numpy/numpy/pull/19173
+  path: numpy/_globals.py
+  line: 96
+  reviewer_comment: Is there a reason why the new `CopyMode` needs to be an integer? Generally `IntEnum`
+    exists to make it easier to preserve backwards compatibility with existing enum values represented
+    as Python `int` objects. I don't think we have such concerns here, so I would just use `enum.Enum`.
+  outcome: Reviewer recommended plain `Enum` because there was no backward-compat need.
+tags:
+- enum
+- api
+- numpy
+applies_to:
+- python

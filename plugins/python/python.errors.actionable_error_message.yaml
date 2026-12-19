@@ -1,0 +1,32 @@
+key: python.errors.actionable_error_message
+language: python
+category: errors
+title: Make validation errors tell callers what input is accepted
+severity: medium
+what_to_look_for:
+- An error is technically true but refers to an internal lookup or implementation detail.
+- The message does not name the accepted Python types or values.
+signals:
+- error message mentions an internal lookup
+- difficult to action
+- must be a tuple or list
+why_it_matters: An opaque error leaves the caller guessing how to fix the call even when the check itself
+  is correct.
+how_they_fixed_it: Rewrite the message around the caller-facing contract, e.g. `CompositePrimaryKey 'pk'
+  must be a tuple or list`.
+evidence:
+- project: django/django
+  pr: 18056
+  url: https://github.com/django/django/pull/18056
+  path: tests/composite_pk/test_get.py
+  line: 90
+  reviewer_comment: 'While technically correct because we use an `exact` lookup internally, I think this
+    error message is difficult to action. I''d rather see something like: > CompositePrimaryKey ''pk''
+    must be a tuple or list'
+  outcome: Reviewer proposed a concrete, caller-facing replacement message.
+tags:
+- validation
+- error-message
+- django
+applies_to:
+- python

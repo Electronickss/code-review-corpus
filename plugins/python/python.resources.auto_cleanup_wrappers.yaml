@@ -1,0 +1,30 @@
+key: python.resources.auto_cleanup_wrappers
+language: python
+category: resources
+title: Wrap raw handles so cleanup is automatic
+severity: high
+what_to_look_for:
+- Native or C objects are stored directly and require explicit teardown.
+- A container is cleared without releasing the resources it owns.
+signals:
+- C++ wrappers that do the cleanup automatically
+- resource leaks
+why_it_matters: Manual cleanup is easy to miss on error paths and during container teardown.
+how_they_fixed_it: Wrap raw handles in an owning object whose destructor or `clear()` releases them.
+evidence:
+- project: pytorch/pytorch
+  pr: 3435
+  url: https://github.com/pytorch/pytorch/pull/3435
+  path: torch/lib/THD/base/data_channels/DataChannelNccl.cpp
+  line: 176
+  reviewer_comment: It would be nicer if instead of storing the raw C objects, you stored some kind of
+    C++ wrappers that do the cleanup automatically. It helps avoid resource leaks and here you would be
+    able to just call `.clear()`
+  outcome: Reviewer recommended RAII-style wrappers to avoid leaks.
+tags:
+- resource-leak
+- ffi
+- pytorch
+applies_to:
+- python
+- c-extension

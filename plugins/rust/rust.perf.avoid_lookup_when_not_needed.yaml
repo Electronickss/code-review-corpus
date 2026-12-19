@@ -1,0 +1,32 @@
+key: rust.perf.avoid_lookup_when_not_needed
+language: rust
+category: performance
+title: Skip span lookup and lock acquisition when formatting is disabled
+severity: medium
+what_to_look_for:
+- Code unconditionally looks up a span and locks its extensions.
+- The data is only needed when a formatting/close path is enabled.
+signals:
+- span.extensions()
+- expect("Span not found
+- if self.fmt_span
+why_it_matters: Unneeded lookups and locks add contention on hot tracing paths.
+how_they_fixed_it: Check the enabling condition first, then fetch the span and take the lock only on the
+  active path.
+evidence:
+- project: tokio-rs/tracing
+  pr: 761
+  url: https://github.com/tokio-rs/tracing/pull/761
+  path: tracing-subscriber/src/fmt/fmt_layer.rs
+  line: 553
+  reviewer_comment: 'Nit/TIOLI: I think we only need to look up the span and access its extensions if
+    we are going to format it — it might be good to avoid looking up the span and acquiring the lock if
+    we don''t need it: ```suggestion if self.fmt_span.trace_close() { let span = ctx.span(&id).expect("Span
+    not found, this is a bug"); let extensions = span.extensions(); ```'
+  outcome: Reviewer suggested moving lookup/lock inside the enabled branch.
+tags:
+- tracing
+- lock
+- perf
+applies_to:
+- rust

@@ -1,0 +1,15 @@
+# Major Python projects used as review sources
+python/cpython
+pydantic/pydantic
+fastapi/fastapi
+django/django
+pandas-dev/pandas
+numpy/numpy
+pytorch/pytorch
+pytest-dev/pytest
+pypa/pip
+sqlalchemy/sqlalchemy
+pallets/flask
+psf/requests
+scipy/scipy
+matplotlib/matplotlib

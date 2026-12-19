@@ -18,7 +18,7 @@ Create `repos/<language>.txt`: one `owner/repo` per line, comments allowed. Choo
 - the code is widely read (reference implementations teach better patterns),
 - the project has a real maintainer review culture.
 
-For Rust the list is in `repos/rust.txt` (Tokio, serde, rustc, rust-analyzer, clap, hyper, actix-web, diesel, rayon, tracing, Zed, Cargo).
+For Rust the list is in `repos/rust.txt` (Tokio, serde, rustc, rust-analyzer, clap, hyper, actix-web, diesel, rayon, tracing, Zed, Cargo). For Python it is in `repos/python.txt` (CPython, Pydantic, FastAPI, Django, pandas, NumPy, PyTorch, pytest, pip, SQLAlchemy, Flask, Requests, SciPy, Matplotlib).
 
 ## Phase 2 — Fetch raw review comments
 
@@ -58,7 +58,7 @@ Group comments that make the **same check** even if they came from different pro
 
 ## Phase 4 — Write entries
 
-For each cluster, create `plugins/<language>/<key>.yaml`. Use the schema in `schema/plugin.schema.json` and copy the field order from an existing Rust entry.
+For each cluster, create `plugins/<language>/<key>.yaml`. Use the schema in `schema/plugin.schema.json` and copy the field order from an existing Rust or Python entry.
 
 Key rules:
 
@@ -101,7 +101,7 @@ Quality gate before committing:
 ## Phase 6 — Document and ship
 
 1. Update `README.md` stats table with the new language's counts.
-2. Add contributors to `CONTRIBUTORS.md` if new people/projects were involved.
+2. Add contributors to `CONTRIBUTING.md` if new people/projects were involved.
 3. Commit only: plugin YAML, index files, `repos/<language>.txt`, docs, and any scripts. Raw dumps stay out unless explicitly wanted.
 4. Push; the corpus is public.
 

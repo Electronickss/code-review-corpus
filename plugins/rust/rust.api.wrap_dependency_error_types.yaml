@@ -1,0 +1,34 @@
+key: rust.api.wrap_dependency_error_types
+language: rust
+category: api_design
+title: Wrap dependency error types to keep the dependency private
+severity: medium
+what_to_look_for:
+- A public error enum or return type exposes another crate’s error type directly.
+- Downstream users must depend on or downcast the transitive dependency.
+signals:
+- keep dependencies truly private
+- wrapper of
+- downcast
+why_it_matters: Leaking dependency error types couples your semver and public API to that dependency’s
+  releases.
+how_they_fixed_it: Wrap the foreign error in your own type while preserving needed downcasting or context.
+evidence:
+- project: hyperium/hyper
+  pr: 2806
+  url: https://github.com/hyperium/hyper/pull/2806
+  path: docs/ROADMAP.md
+  line: 221
+  reviewer_comment: I disagree that we should care about whether we could break things through `Display`
+    and `Debug`, but I do think we should rewrap errors in Hyper so that we keep dependencies truly private.
+    I don't want `Opaque`, I want a wrapper of `h2::Error`, so that we can still downcast *and* not suffer
+    from h2 bumps *and* not even need to depend on h2 at all. The only reason some arbitrary crates depend
+    on h2 at work is to be able to do `err.downcast::<h2::Error>()`, if that error was wrapped in Hyper,
+    then I would do `err.downcast::<hyper::H2Error>()` and I wouldn't ever depend on h2 directly.
+  outcome: Reviewer argued for a Hyper-owned wrapper instead of exposing h2 errors directly.
+tags:
+- errors
+- semver
+- hyper
+applies_to:
+- rust

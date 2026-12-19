@@ -1,0 +1,28 @@
+key: python.platform.guard_platform_specific_extension
+language: python
+category: platform
+title: Do not build platform-specific extension modules on unsupported platforms
+severity: high
+what_to_look_for:
+- A C extension is listed unconditionally even though it depends on OS-only APIs.
+- The module is only meaningful on POSIX or another specific platform.
+signals:
+- shouldn't get built on Windows
+- setup.py extension
+- sys.platform
+why_it_matters: Building unsupported extensions fails installs or produces unusable wheels on that platform.
+how_they_fixed_it: Guard the extension in build configuration so it is only compiled on supported platforms.
+evidence:
+- project: python/cpython
+  pr: 102256
+  url: https://github.com/python/cpython/pull/102256
+  path: Modules/_posixsubprocess.c
+  line: 67
+  reviewer_comment: The `_posixsubprocess` extension module shouldn't get built on Windows.
+  outcome: Reviewer stated the extension should not be built on Windows.
+tags:
+- build
+- windows
+- cpython
+applies_to:
+- python

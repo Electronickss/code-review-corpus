@@ -1,0 +1,34 @@
+key: python.api.no_global_namespace_mutation
+language: python
+category: api
+title: Avoid mutating `globals()` to inject a command namespace
+severity: high
+what_to_look_for:
+- A command builds an execution namespace by writing keys into module `globals()`.
+- Custom namespace hooks or nested calls could observe the mutation.
+signals:
+- updating `globals()` here
+- create a fresh dictionary for globals
+- '{**globals(), **self.get_namespace()}'
+why_it_matters: Mutating module globals leaks command-local names into unrelated code and can break custom
+  namespace implementations.
+how_they_fixed_it: Build a fresh globals dictionary for `exec` and merge the module globals with the injected
+  namespace.
+evidence:
+- project: django/django
+  pr: 18158
+  url: https://github.com/django/django/pull/18158
+  path: django/core/management/commands/shell.py
+  line: 140
+  reviewer_comment: "I don\u2019t think we should be updating `globals()` here. That can break the rest\
+    \ of the `handle` method and more, for example, if a user\u2019s custom `get_namespace()` includes\
+    \ something `exec` that isn\u2019t Python\u2019s built-in one. Instead, create a fresh dictionary\
+    \ for globals, merging in the special namsepace: ```python exec(options[\"command\"], {**globals(),\
+    \ **self.get_namespace()}) ``` ...and the same for the `stdin` case."
+  outcome: Reviewer recommended a fresh merged dictionary for both `exec` and `stdin` paths.
+tags:
+- globals
+- exec
+- django
+applies_to:
+- python

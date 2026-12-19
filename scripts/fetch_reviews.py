@@ -33,41 +33,57 @@ def gh(path):
         return None
 
 
-def fetch_repo(repo, per_repo, min_comments):
-    query = f"repo%3A{repo.replace('/', '%2F')}+is%3Apr+is%3Amerged"
-    found = gh(f"search/issues?q={query}&sort=comments&order=desc&per_page=25")
-    if not found or "items" not in found:
-        return []
+def fetch_repo(repo, per_repo, min_comments, created_after=None, seen=None, max_pages=None):
+    query = f"repo:{repo} is:pr is:merged"
+    if created_after:
+        query += f" created:>={created_after}"
     results = []
-    for item in found["items"]:
-        if len(results) >= per_repo:
+    seen_local = set(seen) if seen else set()
+    page = 1
+    if max_pages is None:
+        max_pages = max(10, (per_repo // 25) + 2)
+    while len(results) < per_repo and page <= max_pages:
+        found = gh(f"search/issues?q={query.replace(' ', '+').replace(':', '%3A').replace('>', '%3E').replace('=', '%3D')}&sort=comments&order=desc&per_page=25&page={page}")
+        if not found or "items" not in found:
             break
-        number = item["number"]
-        comments = gh(f"repos/{repo}/pulls/{number}/comments?per_page=100")
-        if not comments:
-            continue
-        substantive = [c for c in comments if (c.get("body") or "").strip()]
-        if len(substantive) < min_comments:
-            continue
-        results.append({
-            "repo": repo,
-            "pr": number,
-            "title": item.get("title", ""),
-            "html_url": item.get("html_url", ""),
-            "pr_body": (item.get("body") or "")[:1500],
-            "review_comments": [
-                {
-                    "path": c.get("path", ""),
-                    "line": c.get("line"),
-                    "original_line": c.get("original_line"),
-                    "diff_hunk": (c.get("diff_hunk") or "")[:600],
-                    "body": (c.get("body") or "")[:2000],
-                    "user": (c.get("user") or {}).get("login", ""),
-                }
-                for c in substantive
-            ],
-        })
-        time.sleep(0.2)
+        items = found["items"]
+        if not items:
+            break
+        for item in items:
+            if len(results) >= per_repo:
+                break
+            number = item["number"]
+            if (repo, number) in seen_local:
+                continue
+            comments = gh(f"repos/{repo}/pulls/{number}/comments?per_page=100")
+            if not comments:
+                continue
+            substantive = [c for c in comments if (c.get("body") or "").strip()]
+            if len(substantive) < min_comments:
+                continue
+            results.append({
+                "repo": repo,
+                "pr": number,
+                "title": item.get("title", ""),
+                "html_url": item.get("html_url", ""),
+                "pr_body": (item.get("body") or "")[:1500],
+                "review_comments": [
+                    {
+                        "path": c.get("path", ""),
+                        "line": c.get("line"),
+                        "original_line": c.get("original_line"),
+                        "diff_hunk": (c.get("diff_hunk") or "")[:600],
+                        "body": (c.get("body") or "")[:2000],
+                        "user": (c.get("user") or {}).get("login", ""),
+                    }
+                    for c in substantive
+                ],
+            })
+            seen_local.add((repo, number))
+            time.sleep(0.2)
+        page += 1
+        if len(items) < 25:
+            break
     return results
 
 
@@ -77,6 +93,8 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--per-repo", type=int, default=10)
     parser.add_argument("--min-comments", type=int, default=2)
+    parser.add_argument("--created-after", default=None, help="Optional lower bound like 2024-01-01")
+    parser.add_argument("--max-pages", type=int, default=None)
     args = parser.parse_args()
 
     repos = [
@@ -86,16 +104,25 @@ def main():
     ]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     state = json.loads(args.out.read_text()) if args.out.exists() else []
-    done = {p["repo"] for p in state}
+    done = {(p["repo"], p["pr"]) for p in state}
+    counts = {}
+    for p in state:
+        counts[p["repo"]] = counts.get(p["repo"], 0) + 1
 
     for repo in repos:
-        if repo in done:
-            print(f"skip {repo} (already fetched)", file=sys.stderr)
+        if counts.get(repo, 0) >= args.per_repo:
+            print(f"skip {repo} (already have {counts[repo]} PRs)", file=sys.stderr)
             continue
-        fetched = fetch_repo(repo, args.per_repo, args.min_comments)
-        state.extend(fetched)
+        fetched = fetch_repo(repo, args.per_repo, args.min_comments, args.created_after, done, args.max_pages)
+        added = 0
+        for item in fetched:
+            if (item["repo"], item["pr"]) not in done:
+                state.append(item)
+                done.add((item["repo"], item["pr"]))
+                added += 1
+        counts[repo] = counts.get(repo, 0) + added
         args.out.write_text(json.dumps(state, indent=2) + "\n")
-        print(f"{repo}: {len(fetched)} PRs", file=sys.stderr)
+        print(f"{repo}: +{added} PRs (total {counts[repo]})", file=sys.stderr)
 
     print(f"wrote {len(state)} PRs to {args.out}", file=sys.stderr)
 

@@ -1,27 +1,197 @@
 {
-  "count": 66,
+  "count": 131,
   "languages": {
+    "python": {
+      "count": 55,
+      "categories": {
+        "api": 8,
+        "async": 1,
+        "compat": 4,
+        "deps": 1,
+        "docs": 3,
+        "errors": 6,
+        "imports": 1,
+        "naming": 2,
+        "perf": 4,
+        "platform": 1,
+        "resources": 3,
+        "security": 3,
+        "signal": 1,
+        "testing": 10,
+        "typing": 7
+      }
+    },
     "rust": {
-      "count": 66,
+      "count": 76,
       "categories": {
         "allocation": 6,
-        "api_design": 6,
+        "api_design": 11,
         "async": 5,
+        "compatibility": 2,
         "concurrency": 6,
         "dependencies": 4,
         "documentation": 5,
-        "error_handling": 5,
+        "error_handling": 6,
         "io": 4,
         "naming": 5,
-        "performance": 3,
+        "performance": 4,
         "platform": 2,
-        "testing": 6,
+        "testing": 7,
         "traits": 4,
         "unsafe": 5
       }
     }
   },
   "categories": {
+    "api": {
+      "count": 8,
+      "keys": [
+        "python.api.consistent_credential_checks",
+        "python.api.copy_when_aliasing_would_surprise",
+        "python.api.default_new_internal_fields",
+        "python.api.dict_semantics_for_get",
+        "python.api.no_global_namespace_mutation",
+        "python.api.raise_for_required_hooks",
+        "python.api.reject_callable_db_default",
+        "python.api.underscore_internal_helper"
+      ]
+    },
+    "async": {
+      "count": 6,
+      "keys": [
+        "python.async.reuse_executor_and_loop",
+        "rust.async.ensure_tokio_context",
+        "rust.async.no_executor_leak_in_api",
+        "rust.async.no_sync_fs_on_ui_thread",
+        "rust.async.poll_before_returning_ready",
+        "rust.async.spawn_blocking_for_blocking_io"
+      ]
+    },
+    "compat": {
+      "count": 4,
+      "keys": [
+        "python.compat.no_intenum_for_new_values",
+        "python.compat.note_api_break_in_release_notes",
+        "python.compat.preserve_old_pickle",
+        "python.compat.typing_union_restriction"
+      ]
+    },
+    "deps": {
+      "count": 1,
+      "keys": [
+        "python.deps.defer_optional_import"
+      ]
+    },
+    "docs": {
+      "count": 3,
+      "keys": [
+        "python.docs.autouse_fixture_nuances",
+        "python.docs.no_examples_for_deprecated_api",
+        "python.docs.simple_language_for_translators"
+      ]
+    },
+    "errors": {
+      "count": 6,
+      "keys": [
+        "python.errors.actionable_error_message",
+        "python.errors.example_in_usage_error",
+        "python.errors.no_bare_except_reraise",
+        "python.errors.no_swallow_user_exceptions",
+        "python.errors.preserve_original_exception",
+        "python.errors.validate_finite_probability_values"
+      ]
+    },
+    "imports": {
+      "count": 1,
+      "keys": [
+        "python.imports.runtime_config_not_import_time"
+      ]
+    },
+    "naming": {
+      "count": 7,
+      "keys": [
+        "python.naming.event_name_matches_scope",
+        "python.naming.record_dynamic_jump_name",
+        "rust.naming.internal_env_prefix",
+        "rust.naming.leading_underscore_means_unused",
+        "rust.naming.name_indicates_ownership",
+        "rust.naming.rename_opaque_domain_term",
+        "rust.naming.specific_symbol_name"
+      ]
+    },
+    "perf": {
+      "count": 4,
+      "keys": [
+        "python.perf.generator_over_map_lambda",
+        "python.perf.inherit_mapping_mixin",
+        "python.perf.keep_fast_path_for_common_backend",
+        "python.perf.monotonic_clock_for_timeouts"
+      ]
+    },
+    "platform": {
+      "count": 3,
+      "keys": [
+        "python.platform.guard_platform_specific_extension",
+        "rust.platform.cfg_target_not_runtime",
+        "rust.platform.test_on_actual_target"
+      ]
+    },
+    "resources": {
+      "count": 3,
+      "keys": [
+        "python.resources.auto_cleanup_wrappers",
+        "python.resources.finally_for_scope_stack",
+        "python.resources.timeout_all_waits"
+      ]
+    },
+    "security": {
+      "count": 3,
+      "keys": [
+        "python.security.no_deserialize_untrusted_exceptions",
+        "python.security.pick_explicit_encoding",
+        "python.security.reject_cross_app_name_collision"
+      ]
+    },
+    "signal": {
+      "count": 1,
+      "keys": [
+        "python.signal.async_signal_safe_calls"
+      ]
+    },
+    "testing": {
+      "count": 17,
+      "keys": [
+        "python.testing.centralize_invalid_domain_tests",
+        "python.testing.comment_unexpected_warning",
+        "python.testing.docstrings_in_low_level_tests",
+        "python.testing.explain_skip_reason",
+        "python.testing.parametrize_over_loop",
+        "python.testing.parametrize_related_edge_cases",
+        "python.testing.split_long_backend_test",
+        "python.testing.statistical_threshold_realistic",
+        "python.testing.test_correct_behavior_not_bug",
+        "python.testing.use_spawn_python_helper",
+        "rust.process.run_semver_checks_for_public_crates",
+        "rust.testing.do_not_assert_fix_order",
+        "rust.testing.isolate_host_git_config",
+        "rust.testing.loom_model_for_races",
+        "rust.testing.pin_compiletest_toolchain",
+        "rust.testing.regression_test_from_issue",
+        "rust.testing.test_panic_handler_path"
+      ]
+    },
+    "typing": {
+      "count": 7,
+      "keys": [
+        "python.typing.abc_over_mixin",
+        "python.typing.avoid_overload_explosion_in_plugins",
+        "python.typing.dataclass_over_namedtuple",
+        "python.typing.overload_for_shape_dependent_returns",
+        "python.typing.parametrize_protocol_callables",
+        "python.typing.redundant_typechecking_in_stub",
+        "python.typing.use_stdlib_cache"
+      ]
+    },
     "allocation": {
       "count": 6,
       "keys": [
@@ -34,24 +204,26 @@
       ]
     },
     "api_design": {
-      "count": 6,
+      "count": 11,
       "keys": [
         "rust.api.borrowed_return_hides_internal_type",
+        "rust.api.default_new_builder_field_for_churn",
         "rust.api.deprecate_with_reexport",
         "rust.api.do_not_couple_error_types",
+        "rust.api.keep_deprecated_newtype_for_safety",
         "rust.api.non_exhaustive_for_public_enum",
         "rust.api.remove_unnecessary_public_generic",
-        "rust.api.wait_returns_value_directly"
+        "rust.api.stabilize_related_knobs_together",
+        "rust.api.use_dedicated_type_for_restricted_input",
+        "rust.api.wait_returns_value_directly",
+        "rust.api.wrap_dependency_error_types"
       ]
     },
-    "async": {
-      "count": 5,
+    "compatibility": {
+      "count": 2,
       "keys": [
-        "rust.async.ensure_tokio_context",
-        "rust.async.no_executor_leak_in_api",
-        "rust.async.no_sync_fs_on_ui_thread",
-        "rust.async.poll_before_returning_ready",
-        "rust.async.spawn_blocking_for_blocking_io"
+        "rust.compat.no_new_cargo_key_without_transition",
+        "rust.compat.restrict_trait_bound_for_backend"
       ]
     },
     "concurrency": {
@@ -85,12 +257,13 @@
       ]
     },
     "error_handling": {
-      "count": 5,
+      "count": 6,
       "keys": [
         "rust.errors.match_over_is_none_unwrap",
         "rust.errors.must_use_on_fallible_result",
         "rust.errors.no_panicking_conversion_on_valid_data",
         "rust.errors.return_error_for_unexpected_input",
+        "rust.errors.return_result_not_panic_for_build",
         "rust.errors.unreachable_for_impossible_state"
       ]
     },
@@ -103,40 +276,13 @@
         "rust.io.transfer_buffer_ownership_to_op"
       ]
     },
-    "naming": {
-      "count": 5,
-      "keys": [
-        "rust.naming.internal_env_prefix",
-        "rust.naming.leading_underscore_means_unused",
-        "rust.naming.name_indicates_ownership",
-        "rust.naming.rename_opaque_domain_term",
-        "rust.naming.specific_symbol_name"
-      ]
-    },
     "performance": {
-      "count": 3,
+      "count": 4,
       "keys": [
+        "rust.perf.avoid_lookup_when_not_needed",
         "rust.perf.benchmark_before_claiming_speedup",
         "rust.perf.bound_memory_by_backpressure",
         "rust.perf.no_hardcoded_cpu_count"
-      ]
-    },
-    "platform": {
-      "count": 2,
-      "keys": [
-        "rust.platform.cfg_target_not_runtime",
-        "rust.platform.test_on_actual_target"
-      ]
-    },
-    "testing": {
-      "count": 6,
-      "keys": [
-        "rust.testing.do_not_assert_fix_order",
-        "rust.testing.isolate_host_git_config",
-        "rust.testing.loom_model_for_races",
-        "rust.testing.pin_compiletest_toolchain",
-        "rust.testing.regression_test_from_issue",
-        "rust.testing.test_panic_handler_path"
       ]
     },
     "traits": {
@@ -160,6 +306,446 @@
     }
   },
   "plugins": [
+    {
+      "key": "python.api.consistent_credential_checks",
+      "language": "python",
+      "category": "api",
+      "severity": "high",
+      "title": "Use the same truthiness rule when storing and reading credentials",
+      "file": "plugins/python/python.api.consistent_credential_checks.yaml"
+    },
+    {
+      "key": "python.api.copy_when_aliasing_would_surprise",
+      "language": "python",
+      "category": "api",
+      "severity": "medium",
+      "title": "Return a copy when callers must not see aliased internal state",
+      "file": "plugins/python/python.api.copy_when_aliasing_would_surprise.yaml"
+    },
+    {
+      "key": "python.api.default_new_internal_fields",
+      "language": "python",
+      "category": "api",
+      "severity": "medium",
+      "title": "Give new internal dataclass fields safe defaults",
+      "file": "plugins/python/python.api.default_new_internal_fields.yaml"
+    },
+    {
+      "key": "python.api.dict_semantics_for_get",
+      "language": "python",
+      "category": "api",
+      "severity": "medium",
+      "title": "Implement `get` through `__getitem__` to preserve `KeyError` semantics",
+      "file": "plugins/python/python.api.dict_semantics_for_get.yaml"
+    },
+    {
+      "key": "python.api.no_global_namespace_mutation",
+      "language": "python",
+      "category": "api",
+      "severity": "high",
+      "title": "Avoid mutating `globals()` to inject a command namespace",
+      "file": "plugins/python/python.api.no_global_namespace_mutation.yaml"
+    },
+    {
+      "key": "python.api.raise_for_required_hooks",
+      "language": "python",
+      "category": "api",
+      "severity": "medium",
+      "title": "Raise `NotImplementedError` for hooks that subclasses must implement",
+      "file": "plugins/python/python.api.raise_for_required_hooks.yaml"
+    },
+    {
+      "key": "python.api.reject_callable_db_default",
+      "language": "python",
+      "category": "api",
+      "severity": "high",
+      "title": "Reject callable defaults when adding a DB-wide NOT NULL column",
+      "file": "plugins/python/python.api.reject_callable_db_default.yaml"
+    },
+    {
+      "key": "python.api.underscore_internal_helper",
+      "language": "python",
+      "category": "api",
+      "severity": "low",
+      "title": "Prefix newly internal helpers with an underscore",
+      "file": "plugins/python/python.api.underscore_internal_helper.yaml"
+    },
+    {
+      "key": "python.async.reuse_executor_and_loop",
+      "language": "python",
+      "category": "async",
+      "severity": "high",
+      "title": "Do not create a new async executor and loop per request",
+      "file": "plugins/python/python.async.reuse_executor_and_loop.yaml"
+    },
+    {
+      "key": "python.compat.no_intenum_for_new_values",
+      "language": "python",
+      "category": "compat",
+      "severity": "medium",
+      "title": "Use `Enum`, not `IntEnum`, for new non-compatibility APIs",
+      "file": "plugins/python/python.compat.no_intenum_for_new_values.yaml"
+    },
+    {
+      "key": "python.compat.note_api_break_in_release_notes",
+      "language": "python",
+      "category": "compat",
+      "severity": "medium",
+      "title": "Call out intentional API breaks in release notes",
+      "file": "plugins/python/python.compat.note_api_break_in_release_notes.yaml"
+    },
+    {
+      "key": "python.compat.preserve_old_pickle",
+      "language": "python",
+      "category": "compat",
+      "severity": "high",
+      "title": "Keep old pickles loadable when adding module state",
+      "file": "plugins/python/python.compat.preserve_old_pickle.yaml"
+    },
+    {
+      "key": "python.compat.typing_union_restriction",
+      "language": "python",
+      "category": "compat",
+      "severity": "medium",
+      "title": "Comment typing restrictions that can break existing annotations",
+      "file": "plugins/python/python.compat.typing_union_restriction.yaml"
+    },
+    {
+      "key": "python.deps.defer_optional_import",
+      "language": "python",
+      "category": "deps",
+      "severity": "medium",
+      "title": "Import optional dependencies at the point of use",
+      "file": "plugins/python/python.deps.defer_optional_import.yaml"
+    },
+    {
+      "key": "python.docs.autouse_fixture_nuances",
+      "language": "python",
+      "category": "docs",
+      "severity": "medium",
+      "title": "Document non-obvious implications of autouse fixtures",
+      "file": "plugins/python/python.docs.autouse_fixture_nuances.yaml"
+    },
+    {
+      "key": "python.docs.no_examples_for_deprecated_api",
+      "language": "python",
+      "category": "docs",
+      "severity": "low",
+      "title": "Do not add promotional examples for APIs you are deprecating",
+      "file": "plugins/python/python.docs.no_examples_for_deprecated_api.yaml"
+    },
+    {
+      "key": "python.docs.simple_language_for_translators",
+      "language": "python",
+      "category": "docs",
+      "severity": "low",
+      "title": "Avoid idioms that are hard to translate in contributor docs",
+      "file": "plugins/python/python.docs.simple_language_for_translators.yaml"
+    },
+    {
+      "key": "python.errors.actionable_error_message",
+      "language": "python",
+      "category": "errors",
+      "severity": "medium",
+      "title": "Make validation errors tell callers what input is accepted",
+      "file": "plugins/python/python.errors.actionable_error_message.yaml"
+    },
+    {
+      "key": "python.errors.example_in_usage_error",
+      "language": "python",
+      "category": "errors",
+      "severity": "low",
+      "title": "Put a concrete invocation in argument-count errors",
+      "file": "plugins/python/python.errors.example_in_usage_error.yaml"
+    },
+    {
+      "key": "python.errors.no_bare_except_reraise",
+      "language": "python",
+      "category": "errors",
+      "severity": "high",
+      "title": "Catch `Exception`, not bare `except`, when reraising",
+      "file": "plugins/python/python.errors.no_bare_except_reraise.yaml"
+    },
+    {
+      "key": "python.errors.no_swallow_user_exceptions",
+      "language": "python",
+      "category": "errors",
+      "severity": "high",
+      "title": "Do not swallow exceptions that user code may intentionally raise",
+      "file": "plugins/python/python.errors.no_swallow_user_exceptions.yaml"
+    },
+    {
+      "key": "python.errors.preserve_original_exception",
+      "language": "python",
+      "category": "errors",
+      "severity": "medium",
+      "title": "Preserve and expose the original wrapped exception",
+      "file": "plugins/python/python.errors.preserve_original_exception.yaml"
+    },
+    {
+      "key": "python.errors.validate_finite_probability_values",
+      "language": "python",
+      "category": "errors",
+      "severity": "medium",
+      "title": "Name the invalid value class in distribution validation errors",
+      "file": "plugins/python/python.errors.validate_finite_probability_values.yaml"
+    },
+    {
+      "key": "python.imports.runtime_config_not_import_time",
+      "language": "python",
+      "category": "imports",
+      "severity": "medium",
+      "title": "Keep configurable keymaps mutable after import",
+      "file": "plugins/python/python.imports.runtime_config_not_import_time.yaml"
+    },
+    {
+      "key": "python.naming.event_name_matches_scope",
+      "language": "python",
+      "category": "naming",
+      "severity": "low",
+      "title": "Give events names that match the scope they describe",
+      "file": "plugins/python/python.naming.event_name_matches_scope.yaml"
+    },
+    {
+      "key": "python.naming.record_dynamic_jump_name",
+      "language": "python",
+      "category": "naming",
+      "severity": "medium",
+      "title": "Name instrumentation after the event it actually records",
+      "file": "plugins/python/python.naming.record_dynamic_jump_name.yaml"
+    },
+    {
+      "key": "python.perf.generator_over_map_lambda",
+      "language": "python",
+      "category": "perf",
+      "severity": "low",
+      "title": "Prefer a generator expression over `map()` with `lambda`",
+      "file": "plugins/python/python.perf.generator_over_map_lambda.yaml"
+    },
+    {
+      "key": "python.perf.inherit_mapping_mixin",
+      "language": "python",
+      "category": "perf",
+      "severity": "medium",
+      "title": "Inherit `MutableMapping` instead of reimplementing mapping methods",
+      "file": "plugins/python/python.perf.inherit_mapping_mixin.yaml"
+    },
+    {
+      "key": "python.perf.keep_fast_path_for_common_backend",
+      "language": "python",
+      "category": "perf",
+      "severity": "medium",
+      "title": "Keep the cheap fast path for the common backend",
+      "file": "plugins/python/python.perf.keep_fast_path_for_common_backend.yaml"
+    },
+    {
+      "key": "python.perf.monotonic_clock_for_timeouts",
+      "language": "python",
+      "category": "perf",
+      "severity": "medium",
+      "title": "Prefer `time.monotonic` for cache and timeout logic",
+      "file": "plugins/python/python.perf.monotonic_clock_for_timeouts.yaml"
+    },
+    {
+      "key": "python.platform.guard_platform_specific_extension",
+      "language": "python",
+      "category": "platform",
+      "severity": "high",
+      "title": "Do not build platform-specific extension modules on unsupported platforms",
+      "file": "plugins/python/python.platform.guard_platform_specific_extension.yaml"
+    },
+    {
+      "key": "python.resources.auto_cleanup_wrappers",
+      "language": "python",
+      "category": "resources",
+      "severity": "high",
+      "title": "Wrap raw handles so cleanup is automatic",
+      "file": "plugins/python/python.resources.auto_cleanup_wrappers.yaml"
+    },
+    {
+      "key": "python.resources.finally_for_scope_stack",
+      "language": "python",
+      "category": "resources",
+      "severity": "medium",
+      "title": "Unwind tracing scope in `finally`",
+      "file": "plugins/python/python.resources.finally_for_scope_stack.yaml"
+    },
+    {
+      "key": "python.resources.timeout_all_waits",
+      "language": "python",
+      "category": "resources",
+      "severity": "high",
+      "title": "Give every test-server wait a finite timeout",
+      "file": "plugins/python/python.resources.timeout_all_waits.yaml"
+    },
+    {
+      "key": "python.security.no_deserialize_untrusted_exceptions",
+      "language": "python",
+      "category": "security",
+      "severity": "critical",
+      "title": "Do not deserialize exception objects from task/result storage",
+      "file": "plugins/python/python.security.no_deserialize_untrusted_exceptions.yaml"
+    },
+    {
+      "key": "python.security.pick_explicit_encoding",
+      "language": "python",
+      "category": "security",
+      "severity": "medium",
+      "title": "Never leave a decode or encode without an explicit encoding",
+      "file": "plugins/python/python.security.pick_explicit_encoding.yaml"
+    },
+    {
+      "key": "python.security.reject_cross_app_name_collision",
+      "language": "python",
+      "category": "security",
+      "severity": "critical",
+      "title": "Reject names that can resolve to an unregistered object in another app",
+      "file": "plugins/python/python.security.reject_cross_app_name_collision.yaml"
+    },
+    {
+      "key": "python.signal.async_signal_safe_calls",
+      "language": "python",
+      "category": "signal",
+      "severity": "critical",
+      "title": "Only call async-signal-safe functions from signal handlers",
+      "file": "plugins/python/python.signal.async_signal_safe_calls.yaml"
+    },
+    {
+      "key": "python.testing.centralize_invalid_domain_tests",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Centralize validation tests shared by an API family",
+      "file": "plugins/python/python.testing.centralize_invalid_domain_tests.yaml"
+    },
+    {
+      "key": "python.testing.comment_unexpected_warning",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Explain why a test expects a warning",
+      "file": "plugins/python/python.testing.comment_unexpected_warning.yaml"
+    },
+    {
+      "key": "python.testing.docstrings_in_low_level_tests",
+      "language": "python",
+      "category": "testing",
+      "severity": "low",
+      "title": "Document what each low-level test covers",
+      "file": "plugins/python/python.testing.docstrings_in_low_level_tests.yaml"
+    },
+    {
+      "key": "python.testing.explain_skip_reason",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Explain why a test is skipped and how to unskip it",
+      "file": "plugins/python/python.testing.explain_skip_reason.yaml"
+    },
+    {
+      "key": "python.testing.parametrize_over_loop",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Prefer parametrize over loops in tests",
+      "file": "plugins/python/python.testing.parametrize_over_loop.yaml"
+    },
+    {
+      "key": "python.testing.parametrize_related_edge_cases",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Parametrize related edge-case inputs instead of one-off cases",
+      "file": "plugins/python/python.testing.parametrize_related_edge_cases.yaml"
+    },
+    {
+      "key": "python.testing.split_long_backend_test",
+      "language": "python",
+      "category": "testing",
+      "severity": "low",
+      "title": "Split long multi-backend tests into focused cases",
+      "file": "plugins/python/python.testing.split_long_backend_test.yaml"
+    },
+    {
+      "key": "python.testing.statistical_threshold_realistic",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Choose statistical thresholds that are not flaky by construction",
+      "file": "plugins/python/python.testing.statistical_threshold_realistic.yaml"
+    },
+    {
+      "key": "python.testing.test_correct_behavior_not_bug",
+      "language": "python",
+      "category": "testing",
+      "severity": "high",
+      "title": "Do not encode a known bug as expected behavior",
+      "file": "plugins/python/python.testing.test_correct_behavior_not_bug.yaml"
+    },
+    {
+      "key": "python.testing.use_spawn_python_helper",
+      "language": "python",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Use the stdlib test spawn helper instead of reinventing subprocess flags",
+      "file": "plugins/python/python.testing.use_spawn_python_helper.yaml"
+    },
+    {
+      "key": "python.typing.abc_over_mixin",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Use an ABC instead of a mixin for a base interface",
+      "file": "plugins/python/python.typing.abc_over_mixin.yaml"
+    },
+    {
+      "key": "python.typing.avoid_overload_explosion_in_plugins",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Avoid type-checker overloads that explode combinatorially",
+      "file": "plugins/python/python.typing.avoid_overload_explosion_in_plugins.yaml"
+    },
+    {
+      "key": "python.typing.dataclass_over_namedtuple",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Prefer a dataclass when tuple unpacking could become a compatibility trap",
+      "file": "plugins/python/python.typing.dataclass_over_namedtuple.yaml"
+    },
+    {
+      "key": "python.typing.overload_for_shape_dependent_returns",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Use overloads when return type depends on input shape",
+      "file": "plugins/python/python.typing.overload_for_shape_dependent_returns.yaml"
+    },
+    {
+      "key": "python.typing.parametrize_protocol_callables",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Parametrize callable types instead of leaving them bare",
+      "file": "plugins/python/python.typing.parametrize_protocol_callables.yaml"
+    },
+    {
+      "key": "python.typing.redundant_typechecking_in_stub",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Do not guard `.pyi` content with `TYPE_CHECKING`",
+      "file": "plugins/python/python.typing.redundant_typechecking_in_stub.yaml"
+    },
+    {
+      "key": "python.typing.use_stdlib_cache",
+      "language": "python",
+      "category": "typing",
+      "severity": "medium",
+      "title": "Use `functools.cache` instead of hand-rolled instance caching",
+      "file": "plugins/python/python.typing.use_stdlib_cache.yaml"
+    },
     {
       "key": "rust.allocation.borrow_instead_of_clone",
       "language": "rust",
@@ -217,6 +803,14 @@
       "file": "plugins/rust/rust.api.borrowed_return_hides_internal_type.yaml"
     },
     {
+      "key": "rust.api.default_new_builder_field_for_churn",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Default new builder/config fields to reduce churn",
+      "file": "plugins/rust/rust.api.default_new_builder_field_for_churn.yaml"
+    },
+    {
       "key": "rust.api.deprecate_with_reexport",
       "language": "rust",
       "category": "api_design",
@@ -231,6 +825,14 @@
       "severity": "high",
       "title": "Do not reuse another crate's error type for a new public API",
       "file": "plugins/rust/rust.api.do_not_couple_error_types.yaml"
+    },
+    {
+      "key": "rust.api.keep_deprecated_newtype_for_safety",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Keep a deprecated newtype when removing it risks real breakage",
+      "file": "plugins/rust/rust.api.keep_deprecated_newtype_for_safety.yaml"
     },
     {
       "key": "rust.api.non_exhaustive_for_public_enum",
@@ -249,12 +851,36 @@
       "file": "plugins/rust/rust.api.remove_unnecessary_public_generic.yaml"
     },
     {
+      "key": "rust.api.stabilize_related_knobs_together",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Stabilize related configuration knobs as one coherent surface",
+      "file": "plugins/rust/rust.api.stabilize_related_knobs_together.yaml"
+    },
+    {
+      "key": "rust.api.use_dedicated_type_for_restricted_input",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Use a dedicated type for inputs with restricted validity",
+      "file": "plugins/rust/rust.api.use_dedicated_type_for_restricted_input.yaml"
+    },
+    {
       "key": "rust.api.wait_returns_value_directly",
       "language": "rust",
       "category": "api_design",
       "severity": "medium",
       "title": "An await-then-get API should return the value from the await",
       "file": "plugins/rust/rust.api.wait_returns_value_directly.yaml"
+    },
+    {
+      "key": "rust.api.wrap_dependency_error_types",
+      "language": "rust",
+      "category": "api_design",
+      "severity": "medium",
+      "title": "Wrap dependency error types to keep the dependency private",
+      "file": "plugins/rust/rust.api.wrap_dependency_error_types.yaml"
     },
     {
       "key": "rust.async.ensure_tokio_context",
@@ -295,6 +921,22 @@
       "severity": "medium",
       "title": "Move blocking work off the async executor explicitly",
       "file": "plugins/rust/rust.async.spawn_blocking_for_blocking_io.yaml"
+    },
+    {
+      "key": "rust.compat.no_new_cargo_key_without_transition",
+      "language": "rust",
+      "category": "compatibility",
+      "severity": "high",
+      "title": "Do not add new `cargo:` build-script keys without a compatibility transition",
+      "file": "plugins/rust/rust.compat.no_new_cargo_key_without_transition.yaml"
+    },
+    {
+      "key": "rust.compat.restrict_trait_bound_for_backend",
+      "language": "rust",
+      "category": "compatibility",
+      "severity": "high",
+      "title": "Restrict new impl bounds so backend-specific support is not broken",
+      "file": "plugins/rust/rust.compat.restrict_trait_bound_for_backend.yaml"
     },
     {
       "key": "rust.concurrency.loom_model_for_shared_state",
@@ -449,6 +1091,14 @@
       "file": "plugins/rust/rust.errors.return_error_for_unexpected_input.yaml"
     },
     {
+      "key": "rust.errors.return_result_not_panic_for_build",
+      "language": "rust",
+      "category": "error_handling",
+      "severity": "high",
+      "title": "Return `Err` when a builder already reports failure via `Result`",
+      "file": "plugins/rust/rust.errors.return_result_not_panic_for_build.yaml"
+    },
+    {
       "key": "rust.errors.unreachable_for_impossible_state",
       "language": "rust",
       "category": "error_handling",
@@ -529,6 +1179,14 @@
       "file": "plugins/rust/rust.naming.specific_symbol_name.yaml"
     },
     {
+      "key": "rust.perf.avoid_lookup_when_not_needed",
+      "language": "rust",
+      "category": "performance",
+      "severity": "medium",
+      "title": "Skip span lookup and lock acquisition when formatting is disabled",
+      "file": "plugins/rust/rust.perf.avoid_lookup_when_not_needed.yaml"
+    },
+    {
       "key": "rust.perf.benchmark_before_claiming_speedup",
       "language": "rust",
       "category": "performance",
@@ -567,6 +1225,14 @@
       "severity": "medium",
       "title": "Do not ignore a test on WASM/WASI without investigating",
       "file": "plugins/rust/rust.platform.test_on_actual_target.yaml"
+    },
+    {
+      "key": "rust.process.run_semver_checks_for_public_crates",
+      "language": "rust",
+      "category": "testing",
+      "severity": "medium",
+      "title": "Run semver checks before merging public API changes",
+      "file": "plugins/rust/rust.process.run_semver_checks_for_public_crates.yaml"
     },
     {
       "key": "rust.testing.do_not_assert_fix_order",

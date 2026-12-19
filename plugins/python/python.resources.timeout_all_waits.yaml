@@ -1,0 +1,31 @@
+key: python.resources.timeout_all_waits
+language: python
+category: resources
+title: Give every test-server wait a finite timeout
+severity: high
+what_to_look_for:
+- A test helper waits on an event, socket, or condition with no timeout.
+- A slow or failed test can leave the whole suite blocked indefinitely.
+signals:
+- waits without timeouts
+- grinding the entire test suite to a halt
+- finite timeout
+why_it_matters: An unbounded wait converts one broken test into a hung CI job.
+how_they_fixed_it: Set a bounded timeout on each wait, with a short value such as five seconds for test
+  servers.
+evidence:
+- project: psf/requests
+  pr: 2897
+  url: https://github.com/psf/requests/pull/2897
+  path: testserver/server.py
+  line: null
+  reviewer_comment: Having waits without timeouts is really problematic, because it runs the risk of grinding
+    the entire test suite to a halt. Better to have all the waits have a finite timeout (5 seconds is
+    nice).
+  outcome: Reviewer asked for finite timeouts on all waits.
+tags:
+- testing
+- timeout
+- requests
+applies_to:
+- python

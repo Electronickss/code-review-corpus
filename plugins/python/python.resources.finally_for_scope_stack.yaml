@@ -1,0 +1,28 @@
+key: python.resources.finally_for_scope_stack
+language: python
+category: resources
+title: Unwind tracing scope in `finally`
+severity: medium
+what_to_look_for:
+- A scope is pushed before an operation that may raise.
+- The matching `pop_scope()` sits on the normal path only.
+signals:
+- tracing_state.pop_scope()
+- try-finally sounds good
+why_it_matters: An exception leaves the tracing state unbalanced and corrupts subsequent traces.
+how_they_fixed_it: Wrap the guarded region in `try/finally` and pop the scope in the `finally` block.
+evidence:
+- project: pytorch/pytorch
+  pr: 3016
+  url: https://github.com/pytorch/pytorch/pull/3016
+  path: torch/nn/modules/module.py
+  line: 297
+  reviewer_comment: 'BTW there is a mistake on my side here (I fixed it on my end but ended up not pushing
+    the fix). It should read ``` if tracing_state: tracing_state.pop_scope() ``` Plus try-finally sounds
+    good.'
+  outcome: Author corrected the pop condition and agreed to `try/finally`.
+tags:
+- exception-safety
+- pytorch
+applies_to:
+- python

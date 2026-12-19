@@ -1,0 +1,29 @@
+key: python.testing.comment_unexpected_warning
+language: python
+category: testing
+title: Explain why a test expects a warning
+severity: medium
+what_to_look_for:
+- A test asserts that a warning is emitted but gives no reason for the warning.
+- The case was chosen intuitively and is hard for later reviewers to interpret.
+signals:
+- add a comment why a warning is raised
+- comments for each test case
+why_it_matters: Unexplained warning assertions make it unclear whether the warning is intended behavior
+  or an accident.
+how_they_fixed_it: Add a short comment per case explaining the input condition that triggers the warning.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/tests/test_sampling.py
+  line: 136
+  reviewer_comment: how did you come up with this test case? could you add a comment why a warning is
+    raised?
+  outcome: Author removed a confusing case and added comments for each remaining test case.
+tags:
+- warnings
+- pytest
+- scipy
+applies_to:
+- python

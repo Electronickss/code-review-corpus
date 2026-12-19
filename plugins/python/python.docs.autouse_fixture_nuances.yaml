@@ -1,0 +1,32 @@
+key: python.docs.autouse_fixture_nuances
+language: python
+category: docs
+title: Document non-obvious implications of autouse fixtures
+severity: medium
+what_to_look_for:
+- A fixture reference explains autouse behavior only in a short aside.
+- Nuances around ordering and teardown are scattered across other sections.
+signals:
+- autouse fixtures has a few nuances
+- implications (both positive and potentially negative)
+why_it_matters: Autouse fixtures change setup order for tests that never requested them, which surprises
+  users.
+how_they_fixed_it: Add an explicit explanation and cross-links to ordering and teardown sections.
+evidence:
+- project: pytest-dev/pytest
+  pr: 7381
+  url: https://github.com/pytest-dev/pytest/pull/7381
+  path: doc/en/fixture.rst
+  line: 1137
+  reviewer_comment: The concept of autouse fixtures has a few nuances, and the implications (both positive
+    and potentially negative) of it may not be immediately apparent. I wanted to explicitly mention this
+    here and provide a link to the order section for them, as it touches on this topic in more details
+    I don't think it not being mentioned yet is a problem necessarily, but perhaps the autouse fixture
+    section should be moved above this section?
+  outcome: Reviewer proposed explicit documentation and better section placement.
+tags:
+- pytest
+- fixtures
+- docs
+applies_to:
+- python

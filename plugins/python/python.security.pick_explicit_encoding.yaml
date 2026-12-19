@@ -1,0 +1,28 @@
+key: python.security.pick_explicit_encoding
+language: python
+category: security
+title: Never leave a decode or encode without an explicit encoding
+severity: medium
+what_to_look_for:
+- A test helper calls `encode()` or `decode()` with no encoding argument.
+- The code assumes the platform default will be correct.
+signals:
+- blank encode statement
+- You should pick an encoding
+why_it_matters: Platform-default encodings make tests non-deterministic and can hide Unicode bugs.
+how_they_fixed_it: Pass an explicit encoding such as UTF-8 at every encode/decode boundary.
+evidence:
+- project: psf/requests
+  pr: 2897
+  url: https://github.com/psf/requests/pull/2897
+  path: testserver/server.py
+  line: null
+  reviewer_comment: A blank encode statement is almost never going to be what you want. You should pick
+    an encoding. =)
+  outcome: Reviewer required an explicit encoding choice.
+tags:
+- unicode
+- encoding
+- requests
+applies_to:
+- python

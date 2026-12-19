@@ -1,0 +1,30 @@
+key: rust.api.default_new_builder_field_for_churn
+language: rust
+category: api_design
+title: Default new builder/config fields to reduce churn
+severity: medium
+what_to_look_for:
+- A builder/config struct gains a new field that most callers do not need to set explicitly.
+- Leaving it unset would force widespread mechanical updates.
+signals:
+- default it anyway
+- Less churn
+- Default
+why_it_matters: Required new fields create avoidable breakage and noisy migration diffs.
+how_they_fixed_it: Provide a sensible `Default`/builder default unless the field must be explicit for
+  correctness.
+evidence:
+- project: diesel-rs/diesel
+  pr: 1554
+  url: https://github.com/diesel-rs/diesel/pull/1554
+  path: diesel/src/query_builder/for_update_clause.rs
+  line: 15
+  reviewer_comment: It doesn't need to for backwards compatibility, but I think we should default it anyway.
+    Less churn.
+  outcome: Reviewer preferred a default to reduce churn.
+tags:
+- builder
+- default
+- diesel
+applies_to:
+- rust

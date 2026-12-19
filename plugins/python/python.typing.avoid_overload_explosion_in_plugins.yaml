@@ -1,0 +1,33 @@
+key: python.typing.avoid_overload_explosion_in_plugins
+language: python
+category: typing
+title: Avoid type-checker overloads that explode combinatorially
+severity: medium
+what_to_look_for:
+- A plugin or stub models alternative argument names by generating overloads for every combination.
+- The number of overloads grows as 2^n with alias/optional combinations.
+signals:
+- overloads
+- 2^n overloads
+- error messages would get completely out of control
+why_it_matters: Combinatorial overloads make type-checker output unusable and are often impossible to
+  express in plugin APIs.
+how_they_fixed_it: Prefer a narrower supported form, document the limitation, or model only the common
+  cases instead of every combination.
+evidence:
+- project: pydantic/pydantic
+  pr: 722
+  url: https://github.com/pydantic/pydantic/pull/722
+  path: docs/mypy_plugin.md
+  line: 33
+  reviewer_comment: Theoretically, I guess we could create overloaded signatures with both versions of
+    the argument where possible (though I don't know how to add overloads in a mypy plugin, and this may
+    not be plugin-exposed anyway), but that would lead to 2^n overloads where n is the number of aliases,
+    so the error messages would get completely out of control.
+  outcome: Reviewer rejected combinatorial overloads because they would make error messages unmanageable.
+tags:
+- mypy
+- overloads
+- pydantic
+applies_to:
+- python

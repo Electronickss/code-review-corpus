@@ -1,0 +1,32 @@
+key: python.naming.event_name_matches_scope
+language: python
+category: naming
+title: Give events names that match the scope they describe
+severity: low
+what_to_look_for:
+- An event class is named after the tool type rather than the operation that triggered it.
+- The comment and constructor show the event only fires when a tool is added to a toolbar.
+signals:
+- ToolAddedToToolbarEvent
+- only get called for when tools get added
+why_it_matters: A vague event name forces readers to inspect the constructor to learn when it fires.
+how_they_fixed_it: Rename the event to describe the actual transition, and document that scope in the
+  class comment.
+evidence:
+- project: matplotlib/matplotlib
+  pr: 3652
+  url: https://github.com/matplotlib/matplotlib/pull/3652
+  path: lib/matplotlib/backend_bases.py
+  line: null
+  reviewer_comment: Back again and time to start commenting... Judging by the constructor, it looks like
+    this event will only get called for when tools get added to the _toolbar_, so this should probably
+    get made clear here in the comment, and perhaps also the class name, such as ToolAddedToToolbarEvent,
+    or perhaps even ToolbarToolChangeEvent adding in a type of change to the constructor, thus we can
+    have Add, Remove, Modified etc served by one class.
+  outcome: Reviewer suggested a more specific event name and clearer comment.
+tags:
+- events
+- naming
+- matplotlib
+applies_to:
+- python

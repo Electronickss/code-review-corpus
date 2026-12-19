@@ -1,0 +1,33 @@
+key: python.testing.parametrize_over_loop
+language: python
+category: testing
+title: Prefer parametrize over loops in tests
+severity: medium
+what_to_look_for:
+- A single test loops over many cases and asserts inside the loop.
+- A failure requires debugging in order and hides which later cases would pass.
+signals:
+- 'for case in cases:'
+- assert ...
+- parametrize
+why_it_matters: Looped assertions collapse many cases into one test, making failures harder to localize
+  and debug.
+how_they_fixed_it: Split cases into parametrized tests so each case reports pass/fail independently.
+evidence:
+- project: pandas-dev/pandas
+  pr: 16386
+  url: https://github.com/pandas-dev/pandas/pull/16386
+  path: pandas/tests/indexes/test_interval.py
+  line: 526
+  reviewer_comment: just a little tidbit on why. by putting everything in a loop, you MUST debug in order
+    and you have no idea what currently works and what does not. parametrize basically makes little tests
+    out of everything, so it is very easy to see where things work and where they don't. furthermore you
+    can then debug with a very very narrow test and get to exactly what you need w/o going thru lots of
+    steps.
+  outcome: Reviewer explained why parametrized cases are easier to debug than a loop.
+tags:
+- pytest
+- parametrize
+- pandas
+applies_to:
+- python
