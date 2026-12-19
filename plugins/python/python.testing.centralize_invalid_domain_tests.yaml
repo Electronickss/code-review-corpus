@@ -1,0 +1,29 @@
+key: python.testing.centralize_invalid_domain_tests
+language: python
+category: testing
+title: Centralize validation tests shared by an API family
+severity: medium
+what_to_look_for:
+- Each implementation in a family repeats checks for the same invalid domains or seed behavior.
+- New implementations can omit the shared checks.
+signals:
+- common problems like invalid domains centrally
+- parametrize
+why_it_matters: Duplicated validation tests drift and leave new backends under-tested.
+how_they_fixed_it: Parametrize one shared test over the implementations and keep implementation-specific
+  tests separate.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/tests/test_sampling.py
+  line: 324
+  reviewer_comment: we can discuss if there is a way to test some common problems like invalid domains
+    centrally for all methods like parametrize(['TransformedDensityRejection', '...'])
+  outcome: Author centralized domain and seed tests across methods.
+tags:
+- parametrize
+- validation
+- scipy
+applies_to:
+- python

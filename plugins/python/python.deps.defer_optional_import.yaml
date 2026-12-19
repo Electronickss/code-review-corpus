@@ -1,0 +1,31 @@
+key: python.deps.defer_optional_import
+language: python
+category: deps
+title: Import optional dependencies at the point of use
+severity: medium
+what_to_look_for:
+- An optional extra such as `asgiref` is imported unconditionally at module import time.
+- Users without the extra get an import failure even if they never use the feature.
+signals:
+- To make asgiref optional
+- first time `run_async` is used
+- Install asgiref in order to run async views
+why_it_matters: Unconditional optional imports turn opt-in features into hard import-time requirements.
+how_they_fixed_it: Move the import into the feature path, catch `ImportError`, and raise an actionable
+  `RuntimeError` naming the extra to install.
+evidence:
+- project: pallets/flask
+  pr: 3412
+  url: https://github.com/pallets/flask/pull/3412
+  path: src/flask/helpers.py
+  line: 744
+  reviewer_comment: 'To make asgiref optional, try to import it here, so the first time `run_async` is
+    used it can fail if it''s not installed. ```python try: import asgiref except ImportError: raise RuntimeError("Install
+    asgiref in order to run async views.") ```'
+  outcome: Maintainer proposed an "async" extra and a lazy import with a clear runtime error.
+tags:
+- optional-dependency
+- imports
+- flask
+applies_to:
+- python

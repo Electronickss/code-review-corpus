@@ -1,0 +1,33 @@
+key: rust.api.use_dedicated_type_for_restricted_input
+language: rust
+category: api_design
+title: Use a dedicated type for inputs with restricted validity
+severity: medium
+what_to_look_for:
+- An API accepts a primitive or overly general type for a value with protocol-specific constraints.
+- Misuse is easy because invalid values are representable.
+signals:
+- dedicated type to avoid potential misuse
+- wrapper type
+- expose this API
+why_it_matters: Overly general inputs push protocol invariants into runtime checks and docs that callers
+  can miss.
+how_they_fixed_it: Introduce a small wrapper/newtype that encodes the valid domain and keeps the raw method
+  internal if needed.
+evidence:
+- project: actix/actix-web
+  pr: 402
+  url: https://github.com/actix/actix-web/pull/402
+  path: src/ws/context.rs
+  line: 141
+  reviewer_comment: I think if we want to expose this API, it should be dedicated type to avoid potential
+    misuse, as you imagine not all people would be careful enough when reading documentation :) You could
+    leave this `write` method for internal use and instead create new method `send_frame` or just `frame`
+    that would accept wrapper type and pass it's Binary data into `write`
+  outcome: Reviewer suggested a wrapper type and a narrower public method.
+tags:
+- newtype
+- api
+- actix
+applies_to:
+- rust

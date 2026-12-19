@@ -1,0 +1,31 @@
+key: python.docs.simple_language_for_translators
+language: python
+category: docs
+title: Avoid idioms that are hard to translate in contributor docs
+severity: low
+what_to_look_for:
+- "A guide uses colloquial phrasing that depends on a specific language\u2019s grammar."
+- The same sentence is meant to be translated into many languages.
+signals:
+- problematic for translators
+- use simple language
+why_it_matters: Idiomatic prose raises translation cost and can give readers inconsistent explanations.
+how_they_fixed_it: Rewrite the sentence in simple, direct language before asking translators to localize
+  it.
+evidence:
+- project: python/cpython
+  pr: 137215
+  url: https://github.com/python/cpython/pull/137215
+  path: Doc/howto/a-conceptual-overview-of-asyncio.rst
+  line: 15
+  reviewer_comment: "I was not talking about the \u201Eyou\u201D, I was instead referring to this: > During\
+    \ my own asyncio learning process, a few aspects particually drove my curiosity (read: drove me nuts).\
+    \ Even if for some odd reason we do want to keep this, we should not have an idiom which will be problematic\
+    \ for translators and (as the devguide states, use simple language) readers."
+  outcome: "Reviewer objected to the idiom and cited the devguide\u2019s simple-language rule."
+tags:
+- translation
+- docs
+- cpython
+applies_to:
+- python

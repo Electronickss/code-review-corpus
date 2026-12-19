@@ -1,0 +1,31 @@
+key: python.perf.monotonic_clock_for_timeouts
+language: python
+category: perf
+title: Prefer `time.monotonic` for cache and timeout logic
+severity: medium
+what_to_look_for:
+- A cache or timeout uses `time.time()` to measure elapsed time.
+- The code must support older Python versions without `time.monotonic`.
+signals:
+- time.monotonic
+- time.time can go backwards
+- feature detect on import
+why_it_matters: Wall-clock time can move backwards, producing negative elapsed times and stale cache entries.
+how_they_fixed_it: Feature-detect `time.monotonic` on import and prefer it, falling back to `time.time`
+  only where necessary.
+evidence:
+- project: psf/requests
+  pr: 3885
+  url: https://github.com/psf/requests/pull/3885
+  path: requests/structures.py
+  line: null
+  reviewer_comment: So, this is a problem. *If possible* we'd like to use `time.monotonic` instead, as
+    `time.time` can go backwards. So I think in this module you'll need to feature detect on import to
+    see whether `time.monotonic` is present and to prefer it if it is.
+  outcome: Author confirmed the fallback approach and updated the implementation.
+tags:
+- clock
+- cache
+- requests
+applies_to:
+- python

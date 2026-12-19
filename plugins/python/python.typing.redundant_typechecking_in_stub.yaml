@@ -1,0 +1,28 @@
+key: python.typing.redundant_typechecking_in_stub
+language: python
+category: typing
+title: Do not guard `.pyi` content with `TYPE_CHECKING`
+severity: medium
+what_to_look_for:
+- A type stub wraps declarations in `if TYPE_CHECKING:`.
+- The stub file is only read by type checkers.
+signals:
+- '`if TYPE_CHECKING:` in a `.pyi` file'
+- TYPE_CHECKING checks are redundant
+why_it_matters: The guard adds noise and suggests runtime behavior where none exists.
+how_they_fixed_it: Remove `TYPE_CHECKING` wrappers from stub files and keep the declarations unconditional.
+evidence:
+- project: scipy/scipy
+  pr: 14215
+  url: https://github.com/scipy/scipy/pull/14215
+  path: scipy/stats/unuran/unuran_wrapper.pyi
+  line: 5
+  reviewer_comment: '`TYPE_CHECKING` checks are redundant inside `.pyi` stub files, as its value will
+    always be `True` in there (no exceptions).'
+  outcome: Author confirmed the guards were unnecessary and removed them.
+tags:
+- stub
+- mypy
+- scipy
+applies_to:
+- python

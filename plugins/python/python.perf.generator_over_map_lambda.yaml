@@ -1,0 +1,30 @@
+key: python.perf.generator_over_map_lambda
+language: python
+category: perf
+title: Prefer a generator expression over `map()` with `lambda`
+severity: low
+what_to_look_for:
+- Iteration uses `map()` with a small lambda to transform values.
+- A direct generator expression would be shorter and clearer.
+signals:
+- '`map()` is slow'
+- generator here
+why_it_matters: The `map`/`lambda` combination adds call overhead and obscures the transformation.
+how_they_fixed_it: Replace it with a generator expression over the underlying mapping items.
+evidence:
+- project: psf/requests
+  pr: 3885
+  url: https://github.com/psf/requests/pull/3885
+  path: requests/structures.py
+  line: 151
+  reviewer_comment: I'm curious why we don't just build a generator here. 1. `map()` is slow and `lambda`
+    s are slow. This intentional on Guido's part. 2. Calling `__iter__` is really poor form. 3. This would
+    be far simpler and easier to read as ```py return ((key, value[1]) for key, value in self._dict.items())
+    ```
+  outcome: Reviewer proposed a generator expression as simpler and faster.
+tags:
+- iteration
+- generator
+- requests
+applies_to:
+- python

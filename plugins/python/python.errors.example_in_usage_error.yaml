@@ -1,0 +1,30 @@
+key: python.errors.example_in_usage_error
+language: python
+category: errors
+title: Put a concrete invocation in argument-count errors
+severity: low
+what_to_look_for:
+- A CLI or helper reports the expected number of arguments but no example command.
+- The error text uses internal helper names instead of the user-facing invocation.
+signals:
+- unexpected number of arguments
+- 'example: "pip config set timeout 20"'
+- _get_n_args
+why_it_matters: A count alone does not teach the user the correct command shape.
+how_they_fixed_it: Thread an example string through the argument helper and include it in the error message.
+evidence:
+- project: pypa/pip
+  pr: 4240
+  url: https://github.com/pypa/pip/pull/4240
+  path: pip/commands/configuration.py
+  line: 191
+  reviewer_comment: 'Maybe add an help/example text, which would allow `key, value = self._get_n_args(args,
+    n=2, example="config set timeout 20")` in `def set_name_value` and a nicer error message like: Got
+    unexpected number of arguments, expected 2 (example: "pip config set timeout 20") (using pip.utils.get_prog)'
+  outcome: Reviewer suggested a help/example argument and a nicer error message.
+tags:
+- cli
+- error-message
+- pip
+applies_to:
+- python

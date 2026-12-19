@@ -1,0 +1,29 @@
+key: python.signal.async_signal_safe_calls
+language: python
+category: signal
+title: Only call async-signal-safe functions from signal handlers
+severity: critical
+what_to_look_for:
+- A signal handler calls `fileno`, `strlen`, or other helpers not guaranteed async-signal-safe.
+- The handler formats a literal error message from runtime objects.
+signals:
+- '`fileno` in a signal handler'
+- '`strlen` in a signal handler'
+- signal-safety.7.html
+why_it_matters: Unsafe calls in a signal handler can deadlock or corrupt state in interrupts.
+how_they_fixed_it: Avoid those calls in the handler; for literals, define a char array and use `sizeof`.
+evidence:
+- project: pytorch/pytorch
+  pr: 3474
+  url: https://github.com/pytorch/pytorch/pull/3474
+  path: torch/csrc/Module.cpp
+  line: 589
+  reviewer_comment: 'I don''t think `fileno` is async-signal-safe: http://man7.org/linux/man-pages/man7/signal-safety.7.html'
+  outcome: Reviewer cited signal-safety rules and proposed literal-safe length handling.
+tags:
+- signal-safety
+- ffi
+- pytorch
+applies_to:
+- python
+- c-extension

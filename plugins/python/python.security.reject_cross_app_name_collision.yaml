@@ -1,0 +1,30 @@
+key: python.security.reject_cross_app_name_collision
+language: python
+category: security
+title: Reject names that can resolve to an unregistered object in another app
+severity: critical
+what_to_look_for:
+- A lookup resolves objects by name without checking the owning app or registry.
+- A different app can register the same name and be selected unexpectedly.
+signals:
+- security whole as well
+- unregistered objects
+- same name in a different app
+why_it_matters: Name-only resolution can expose or act on the wrong object across app boundaries.
+how_they_fixed_it: Use the registry and app identity when resolving the object, and reject cross-app name
+  collisions.
+evidence:
+- project: django/django
+  pr: 6385
+  url: https://github.com/django/django/pull/6385
+  path: django/contrib/admin/sites.py
+  line: null
+  reviewer_comment: yes, that isn't the cleanest way. There is a security whole as well. You could access
+    an unregistered objects in with the same name in a different app. I fixed it.
+  outcome: Reviewer reported a security hole and said it had been fixed.
+tags:
+- authorization
+- registry
+- django
+applies_to:
+- python

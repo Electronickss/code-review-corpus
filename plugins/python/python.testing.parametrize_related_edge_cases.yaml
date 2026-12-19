@@ -1,0 +1,33 @@
+key: python.testing.parametrize_related_edge_cases
+language: python
+category: testing
+title: Parametrize related edge-case inputs instead of one-off cases
+severity: medium
+what_to_look_for:
+- A test covers one representative invalid/edge input but misses nearby cases with the same risk.
+- Reviewers suggest adding variants like int/float/np scalar/naive datetime for the same rule.
+signals:
+- parametrize over
+- cover other cases
+- add at least one example of each type
+why_it_matters: A single example can pass while adjacent representations still violate the contract.
+how_they_fixed_it: Parametrize the same assertion over the relevant input representations and boundary
+  values.
+evidence:
+- project: pandas-dev/pandas
+  pr: 31563
+  url: https://github.com/pandas-dev/pandas/pull/31563
+  path: pandas/tests/indexes/datetimes/test_constructors.py
+  line: 978
+  reviewer_comment: 'You should probably parametrize over `dt`, to cover other cases. I think all of these
+    should also raise if `fold` is specified *at all* (even if it matches): ``` "2020-01-01T00:00:00+00:00",
+    0, 1577836800.0, 1577836800, datetime(2020, 1, 1, tzinfo=datetime.timezone.utc, ``` None of those
+    are special cases that are integers before or after the fold, probably would be worth it to calculate
+    some of those as well.'
+  outcome: Reviewer asked to parametrize and include multiple input representations that could raise.
+tags:
+- pytest
+- edge-cases
+- pandas
+applies_to:
+- python

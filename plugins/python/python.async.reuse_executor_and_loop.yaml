@@ -1,0 +1,32 @@
+key: python.async.reuse_executor_and_loop
+language: python
+category: async
+title: Do not create a new async executor and loop per request
+severity: high
+what_to_look_for:
+- An async view adapter constructs an executor, thread, and event loop for every call.
+- A reviewer asks whether the executor is effectively acting as a global.
+signals:
+- brand new executor each time
+- new executor per call
+- created each time
+why_it_matters: Per-call executor creation adds high fixed overhead and may behave surprisingly under
+  threaded servers.
+how_they_fixed_it: Reuse a shared executor/event-loop setup instead of rebuilding the async runtime for
+  each view call.
+evidence:
+- project: pallets/flask
+  pr: 3412
+  url: https://github.com/pallets/flask/pull/3412
+  path: src/flask/helpers.py
+  line: 1177
+  reviewer_comment: Oh, right! Sorry, I understand now. Yes, you are making a brand new executor each
+    time. So yes, concurrency works, but the expense of running an async view function is fairly high,
+    the executor, the thread and the loop need to be created each time.
+  outcome: Review confirmed that per-call creation was real and the cost was too high.
+tags:
+- asyncio
+- executor
+- flask
+applies_to:
+- python

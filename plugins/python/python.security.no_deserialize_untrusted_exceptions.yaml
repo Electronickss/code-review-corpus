@@ -1,0 +1,37 @@
+key: python.security.no_deserialize_untrusted_exceptions
+language: python
+category: security
+title: Do not deserialize exception objects from task/result storage
+severity: critical
+what_to_look_for:
+- A worker stores serialized exception objects and reconstructs them with `import_string` or pickle-like
+  mechanisms.
+- The deserialized object is treated as trusted for reporting.
+signals:
+- import_string
+- deserializing the exception
+- exception class path from database
+why_it_matters: Deserializing arbitrary exception types from storage expands attack surface and creates
+  unsafe object construction paths.
+how_they_fixed_it: Store structured error data (type name, message, traceback text) and render it without
+  importing or instantiating attacker-controlled classes.
+evidence:
+- project: django/django
+  pr: 18627
+  url: https://github.com/django/django/pull/18627
+  path: django/tasks/utils.py
+  line: 71
+  reviewer_comment: deserializing the exception feels like a mistake to me. I don't think we need to be
+    building up Python objects for error reporting (especially in a world where most people will have
+    some bug hunting tool already set up so they would have captured the exception elsewhere!) Obviously
+    there's massive security problems if someone gets access to your task result storage anyways, but
+    if we can remove an `import_string` from data that we are pulling out of a database, it'll reduce
+    attack surface.
+  outcome: Reviewer argued against deserializing exceptions and favored removing import_string from stored
+    data.
+tags:
+- deserialization
+- security
+- django
+applies_to:
+- python

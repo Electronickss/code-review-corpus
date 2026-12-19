@@ -1,0 +1,30 @@
+key: python.docs.no_examples_for_deprecated_api
+language: python
+category: docs
+title: Do not add promotional examples for APIs you are deprecating
+severity: low
+what_to_look_for:
+- Documentation adds a new “why use this” example for an API being deprecated or replaced.
+- The example makes the deprecated path look recommended.
+signals:
+- deprecating it
+- expand on why you should be using
+- weird to expand
+why_it_matters: Deprecation docs should steer users away; new examples pull them toward the old API.
+how_they_fixed_it: Keep deprecation guidance brief and point users to the replacement instead of adding
+  new examples.
+evidence:
+- project: python/cpython
+  pr: 104642
+  url: https://github.com/python/cpython/pull/104642
+  path: Doc/library/typing.rst
+  line: 156
+  reviewer_comment: It feels weird to expand on why you should be using `TypeAlias` at the same time as
+    we're deprecating it. I'll add a bit here but I don't think we should be adding an extended example.
+  outcome: Reviewer pushed back on adding an extended example for a deprecated API.
+tags:
+- deprecation
+- docs
+- cpython
+applies_to:
+- python

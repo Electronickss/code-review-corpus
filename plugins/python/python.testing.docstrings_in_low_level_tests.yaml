@@ -1,0 +1,28 @@
+key: python.testing.docstrings_in_low_level_tests
+language: python
+category: testing
+title: Document what each low-level test covers
+severity: low
+what_to_look_for:
+- A test file contains short socket-level tests with no docstrings.
+- The test name alone does not say which helper or behavior is under test.
+signals:
+- add doc strings to these tests
+- What's this test doing?
+why_it_matters: Low-level tests are hard to maintain when their intent is not written down.
+how_they_fixed_it: Add a one-line docstring to each test naming the function or behavior it exercises.
+evidence:
+- project: psf/requests
+  pr: 2897
+  url: https://github.com/psf/requests/pull/2897
+  path: tests/test_testserver.py
+  line: 37
+  reviewer_comment: Oh, wait, I see. Ok, it might be useful to add doc strings to these tests that say
+    what specific function they're testing.
+  outcome: Reviewer asked for docstrings once the test intent became clear.
+tags:
+- pytest
+- docstring
+- requests
+applies_to:
+- python

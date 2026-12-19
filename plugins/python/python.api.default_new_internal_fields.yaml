@@ -1,0 +1,36 @@
+key: python.api.default_new_internal_fields
+language: python
+category: api
+title: Give new internal dataclass fields safe defaults
+severity: medium
+what_to_look_for:
+- A new field is added to a dataclass or internal model that may still be constructed by older call sites
+  or downstream code.
+- The field has an obvious default like `None` or `False`.
+signals:
+- give these fields defaults
+- technically public API
+- Field(...)
+why_it_matters: Adding a required field is a silent breaking change for any constructor call that omits
+  it.
+how_they_fixed_it: Provide an explicit default unless the field is truly mandatory, or make the type non-public
+  in a separate step.
+evidence:
+- project: pydantic/pydantic
+  pr: 8237
+  url: https://github.com/pydantic/pydantic/pull/8237
+  path: pydantic/fields.py
+  line: 982
+  reviewer_comment: I don't love that this is technically public API, but on the other hand it seems to
+    me obviously intended for internal usage. I think it may be a good idea to give these fields defaults
+    to prevent theoretically breaking changes (and since there are obvious defaults — `deprecated=None`
+    and `from_deprecated_decorator=False`). Or to make this class private (e.g. by adding a `__all__`
+    and not including it). Probably making it explicitly non-public should be done in a separate PR if
+    at all.
+  outcome: Reviewer suggested defaults to avoid a theoretically breaking change.
+tags:
+- dataclass
+- compatibility
+- pydantic
+applies_to:
+- python

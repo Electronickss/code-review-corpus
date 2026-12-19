@@ -1,6 +1,6 @@
 # Code Review Corpus
 
-A structured corpus of code-review practices mined from real pull-request reviews in major open-source projects. Rust is the first language; the format is language-agnostic and [PROCESS.md](PROCESS.md) explains how to add another.
+A structured corpus of code-review practices mined from real pull-request reviews in major open-source projects. Rust and Python are included; the format is language-agnostic and [PROCESS.md](PROCESS.md) explains how to add another.
 
 Each entry has a **unique plugin key** followed by structured data describing what to look for, why it matters, and how maintainers actually fixed it — with links back to the PR review where the exchange happened.
 
@@ -8,7 +8,8 @@ Each entry has a **unique plugin key** followed by structured data describing wh
 
 | language | plugins | source PRs reviewed | projects |
 | --- | --- | --- | --- |
-| rust | 66 | 120 | 12 |
+| rust | 76 | 300 | 12 |
+| python | 55 | 293 | 14 |
 
 See [index.md](index.md) for the full key list, or [index.json](index.json) for machine-readable output.
 
@@ -67,6 +68,7 @@ applies_to: [rust]
 
 ```bash
 python3 scripts/fetch_reviews.py --repos-file repos/rust.txt --out data/raw/rust.json
+python3 scripts/fetch_reviews.py --repos-file repos/python.txt --out data/raw/python.json
 python3 scripts/build_index.py
 python3 scripts/validate_corpus.py
 ```
@@ -79,6 +81,6 @@ To add a language, follow [PROCESS.md](PROCESS.md). The reusable workflows are i
 - `skills/review-to-entry` — turn one PR thread into one or more entries
 - `skills/corpus-validate` — pre-commit checks
 
-## Contributors
+## Contributing
 
-See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,30 @@
+key: python.perf.inherit_mapping_mixin
+language: python
+category: perf
+title: Inherit `MutableMapping` instead of reimplementing mapping methods
+severity: medium
+what_to_look_for:
+- A custom cache class manually implements mapping convenience methods.
+- The class already satisfies the mapping protocol semantically.
+signals:
+- make it *actually* be one
+- MutableMapping
+- get it for free
+why_it_matters: Reimplemented convenience methods are a source of subtle semantic drift.
+how_they_fixed_it: Subclass `collections.MutableMapping` and keep only the primitive methods plus justified
+  performance overrides.
+evidence:
+- project: psf/requests
+  pr: 3885
+  url: https://github.com/psf/requests/pull/3885
+  path: requests/structures.py
+  line: null
+  reviewer_comment: So, this is basically a `collections.MutableMapping`! We should make it *actually*
+    be one, because that gives us a number of handy-dandy convenience methods.
+  outcome: Author updated `TimedCache` to inherit `collections.MutableMapping`.
+tags:
+- mapping
+- api
+- requests
+applies_to:
+- python

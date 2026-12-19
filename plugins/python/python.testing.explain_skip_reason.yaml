@@ -1,0 +1,30 @@
+key: python.testing.explain_skip_reason
+language: python
+category: testing
+title: Explain why a test is skipped and how to unskip it
+severity: medium
+what_to_look_for:
+- A test is skipped when an optional dependency or platform feature is missing.
+- The skip output only shows an internal value such as `keyring is None`.
+signals:
+- what to do to avoid it being skipped
+- skipped because you don't have the keyring package installed
+why_it_matters: A bare skip reason tells contributors nothing about the missing dependency or next action.
+how_they_fixed_it: Give pytest a reason that names the missing capability and how to make the test run.
+evidence:
+- project: pypa/pip
+  pr: 5952
+  url: https://github.com/pypa/pip/pull/5952
+  path: tests/unit/test_download.py
+  line: 29
+  reviewer_comment: Apologies, "without comment" - what I was intending to say was "without clearly explaining
+    why the test was skipped, or what to do to avoid it being skipped". I'm not quite sure what pytest
+    says for a skip, but at best it'll say "keyring is None". Better if it said "skipped because you don't
+    have the keyring package installed" or something.
+  outcome: Reviewer clarified that skip messages should name the missing package.
+tags:
+- pytest
+- skip
+- pip
+applies_to:
+- python

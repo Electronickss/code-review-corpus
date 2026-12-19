@@ -1,0 +1,30 @@
+key: python.naming.record_dynamic_jump_name
+language: python
+category: naming
+title: Name instrumentation after the event it actually records
+severity: medium
+what_to_look_for:
+- A tracing flag or bytecode uses a generic name that implies all jumps are equal.
+- The code intentionally ignores fixed jumps and records only dynamic ones.
+signals:
+- RECORD_DYNAMIC_JUMP_TAKEN
+- falsely think that JUMP_BACKWARD is a jump-taken
+why_it_matters: Misleading names cause maintainers and profilers to make wrong assumptions about control
+  flow.
+how_they_fixed_it: Rename the flag to describe the narrow event, e.g. `RECORD_DYNAMIC_JUMP_TAKEN`.
+evidence:
+- project: python/cpython
+  pr: 140310
+  url: https://github.com/python/cpython/pull/140310
+  path: Python/bytecodes.c
+  line: 3244
+  reviewer_comment: No because then we falsely think that JUMP_BACKWARD is a jump-taken but while it is,
+    it's a fixed jump that we want to trace through and not end the trace on. I think a better name would
+    be `RECORD_DYNAMIC_JUMP_TAKEN`
+  outcome: Reviewer proposed a name that excludes fixed jumps.
+tags:
+- bytecode
+- tracing
+- cpython
+applies_to:
+- python

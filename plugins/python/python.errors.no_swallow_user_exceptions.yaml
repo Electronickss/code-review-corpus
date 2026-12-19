@@ -1,0 +1,32 @@
+key: python.errors.no_swallow_user_exceptions
+language: python
+category: errors
+title: Do not swallow exceptions that user code may intentionally raise
+severity: high
+what_to_look_for:
+- A wrapper catches broad exception types to detect a missing function or bad return shape.
+- The same catch also hides unrelated `NameError`/`TypeError` bugs from user callbacks.
+signals:
+- 'try: obj = func(x)'
+- 'except (NameError, TypeError):'
+- return np.nan
+why_it_matters: Catching broad exceptions turns real callback bugs into misleading fallback behavior.
+how_they_fixed_it: Check the specific condition you care about, or direct users to return a sentinel like
+  `np.nan`; let unrelated exceptions propagate.
+evidence:
+- project: scipy/scipy
+  pr: 14300
+  url: https://github.com/scipy/scipy/pull/14300
+  path: scipy/optimize/_direct.py
+  line: 148
+  reviewer_comment: If the function is not defined then the user should be directed to return `np.nan`.
+    I don't think that this try/except block should be used for this purpose. What happens if the user
+    actually wants to raise a `NameError` or `TypeError`, and it's for a reason other than whether the
+    function is defined or not?
+  outcome: Reviewer rejected the try/except and asked for explicit signaling instead.
+tags:
+- exceptions
+- callbacks
+- scipy
+applies_to:
+- python

@@ -1,0 +1,30 @@
+key: python.compat.note_api_break_in_release_notes
+language: python
+category: compat
+title: Call out intentional API breaks in release notes
+severity: medium
+what_to_look_for:
+- A behavior/signature change is accepted but is technically backward incompatible.
+- The code review notes the break but the migration note is missing or unclear.
+signals:
+- backwards incompatible
+- API changes
+- should be noted
+why_it_matters: Even small intentional breaks surprise downstream users when they are not documented.
+how_they_fixed_it: Add an explicit API/release note describing the old behavior, new behavior, and migration
+  path.
+evidence:
+- project: matplotlib/matplotlib
+  pr: 9082
+  url: https://github.com/matplotlib/matplotlib/pull/9082
+  path: lib/matplotlib/gridspec.py
+  line: 175
+  reviewer_comment: This technically is backwards incompatible (although I'm totally fine with the change),
+    so should be noted specifically in the API changes (perhaps it already is, haven't checked).
+  outcome: Reviewer accepted the change but required an explicit API-change note.
+tags:
+- release-notes
+- api
+- matplotlib
+applies_to:
+- python

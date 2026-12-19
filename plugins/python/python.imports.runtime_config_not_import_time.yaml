@@ -1,0 +1,32 @@
+key: python.imports.runtime_config_not_import_time
+language: python
+category: imports
+title: Keep configurable keymaps mutable after import
+severity: medium
+what_to_look_for:
+- Defaults are copied into a module-level structure during import.
+- Changing `rcParams` or style configuration later does not affect the copied values.
+signals:
+- keymaps are set upon import
+- no way for a user to modify this keymap
+- rcParams
+why_it_matters: Import-time snapshots turn documented runtime configuration into a no-op.
+how_they_fixed_it: Treat module defaults as initial values and expose a runtime setter or lookup that
+  reads current configuration.
+evidence:
+- project: matplotlib/matplotlib
+  pr: 3652
+  url: https://github.com/matplotlib/matplotlib/pull/3652
+  path: lib/matplotlib/backend_tools.py
+  line: null
+  reviewer_comment: One problem I have with this approach is that it these keymaps are set upon import
+    of matplotlib. As far as I can tell, there is no way for a user to modify this keymap after importing
+    matplotlib. So, updating the rcParams with a user-specified "style", for example wouldn't update any
+    of this.
+  outcome: Author clarified that `rcParams` supplies defaults and `set_tool_keymap` handles runtime changes.
+tags:
+- rcparams
+- configuration
+- matplotlib
+applies_to:
+- python

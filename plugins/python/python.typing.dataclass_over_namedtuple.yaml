@@ -1,0 +1,29 @@
+key: python.typing.dataclass_over_namedtuple
+language: python
+category: typing
+title: Prefer a dataclass when tuple unpacking could become a compatibility trap
+severity: medium
+what_to_look_for:
+- A small record is represented as `namedtuple` even though callers may unpack it.
+- Future fields would silently change unpacking behavior.
+signals:
+- Why not a dataclass?
+- break when unpacked as tuple
+why_it_matters: Adding a field to a `namedtuple` changes how existing tuple-unpacking code behaves.
+how_they_fixed_it: Use a dataclass for records that may grow fields, unless tuple behavior is part of
+  the public contract.
+evidence:
+- project: python/cpython
+  pr: 124640
+  url: https://github.com/python/cpython/pull/124640
+  path: Lib/asyncio/stack.py
+  line: 26
+  reviewer_comment: Why not a dataclass? namedtuple can break when unpacked as tuple if in future a new
+    attribute is added
+  outcome: Reviewer recommended a dataclass to avoid unpacking breakage.
+tags:
+- dataclass
+- namedtuple
+- cpython
+applies_to:
+- python

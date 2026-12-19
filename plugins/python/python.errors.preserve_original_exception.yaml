@@ -1,0 +1,31 @@
+key: python.errors.preserve_original_exception
+language: python
+category: errors
+title: Preserve and expose the original wrapped exception
+severity: medium
+what_to_look_for:
+- A wrapper translates an exception from `json`/`simplejson` but drops the original instance.
+- Callers can no longer inspect attributes that existed on the underlying exception.
+signals:
+- preserve the original exception instance
+- proxy attributes down to it
+why_it_matters: Losing the original exception removes diagnostic detail and breaks callers that depend
+  on its attributes.
+how_they_fixed_it: Store the caught exception and proxy its attributes, while acknowledging that different
+  JSON libraries may not share attribute names.
+evidence:
+- project: psf/requests
+  pr: 5856
+  url: https://github.com/psf/requests/pull/5856
+  path: requests/models.py
+  line: 920
+  reviewer_comment: We should probably preserve the original exception instance in this as well and proxy
+    attributes down to it. That way folks can find the original exception. I'm not certain `simplejson`
+    and `json` have the same exception attributes with the same meaning
+  outcome: Reviewer asked to keep the original exception discoverable.
+tags:
+- exceptions
+- json
+- requests
+applies_to:
+- python

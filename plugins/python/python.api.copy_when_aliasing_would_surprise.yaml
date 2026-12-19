@@ -1,0 +1,33 @@
+key: python.api.copy_when_aliasing_would_surprise
+language: python
+category: api
+title: Return a copy when callers must not see aliased internal state
+severity: medium
+what_to_look_for:
+- A method returns `self` or an internal mutable object in a branch that callers treat as independent.
+- The intent is to preserve value but not identity.
+signals:
+- return self
+- copy()
+- alias
+why_it_matters: Returning an alias leaks internal mutability and makes later in-place changes surprising
+  or unsafe.
+how_they_fixed_it: Return an explicit copy when independence is required, and test that the result is
+  not the original object.
+evidence:
+- project: pandas-dev/pandas
+  pr: 30929
+  url: https://github.com/pandas-dev/pandas/pull/30929
+  path: pandas/core/series.py
+  line: 4393
+  reviewer_comment: Why is this case needed, rather than just passing? It's just to ensure we don't return
+    `self`? In that case, I think `.copy()` more clearly expresses the intent. The fact that the result
+    is a copy should be asserted in the tests (and perhaps an option should be given for `copy=False`,
+    but that's another matter).
+  outcome: Reviewer preferred an explicit copy and a test asserting copy semantics.
+tags:
+- copy
+- aliasing
+- pandas
+applies_to:
+- python

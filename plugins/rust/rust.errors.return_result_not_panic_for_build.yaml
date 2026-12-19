@@ -1,0 +1,30 @@
+key: rust.errors.return_result_not_panic_for_build
+language: rust
+category: error_handling
+title: Return `Err` when a builder already reports failure via `Result`
+severity: high
+what_to_look_for:
+- A build/configuration API returns `Result` but an internal path panics instead.
+- The panic is used for invalid input or setup failure rather than an invariant violation.
+signals:
+- build methods return a `Result`
+- panic!(
+- unwrap() in builder
+why_it_matters: Panicking in a fallible API forces callers to abort instead of handling configuration
+  errors.
+how_they_fixed_it: Propagate the failure as `Err` and reserve panics for true internal invariants.
+evidence:
+- project: rayon-rs/rayon
+  pr: 1063
+  url: https://github.com/rayon-rs/rayon/pull/1063
+  path: rayon-core/src/lib.rs
+  line: 545
+  reviewer_comment: Actually, the build methods return a `Result`, so why should this panic instead of
+    just an `Err`?
+  outcome: Reviewer asked why the code panicked instead of returning `Err`.
+tags:
+- result
+- panic
+- rayon
+applies_to:
+- rust

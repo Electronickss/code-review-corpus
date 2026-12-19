@@ -1,0 +1,31 @@
+key: python.compat.typing_union_restriction
+language: python
+category: compat
+title: Comment typing restrictions that can break existing annotations
+severity: medium
+what_to_look_for:
+- A helper accepts strings in one type system path but a dedicated union type rejects them.
+- Existing annotations use syntax such as `T | "forwardref"` and would fail if rewritten.
+signals:
+- does not accept strings
+- T | "forwardref"
+- backward compatibility break
+why_it_matters: Type-level refactors can silently narrow what user annotations were allowed to express.
+how_they_fixed_it: Keep the restriction on the new path and add a comment explaining why a broader conversion
+  would be a breaking change.
+evidence:
+- project: python/cpython
+  pr: 103764
+  url: https://github.com/python/cpython/pull/103764
+  path: Lib/typing.py
+  line: 706
+  reviewer_comment: '`UnionType` is more restrictive in what it accepts. For example, it does not accept
+    strings, so when I did that I got a test failure on a case that did `T | "forwardref"`. Changing that
+    would be a backward compatibility break. I should add a comment here.'
+  outcome: Reviewer noted the restriction and said a comment should be added.
+tags:
+- typing
+- backward-compatibility
+- cpython
+applies_to:
+- python

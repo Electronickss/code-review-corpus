@@ -1,0 +1,34 @@
+key: rust.compat.no_new_cargo_key_without_transition
+language: rust
+category: compatibility
+title: Do not add new `cargo:` build-script keys without a compatibility transition
+severity: high
+what_to_look_for:
+- A feature proposes a new `cargo:KEY=VALUE` name or parsing rule.
+- Existing scripts and tools already depend on the old key format.
+signals:
+- cargo:KEY=VALUE
+- breaking compatibility
+- old syntax
+why_it_matters: Build-script output is a public protocol; adding keys carelessly can break existing producers
+  or consumers.
+how_they_fixed_it: Keep old syntax working, introduce a namespaced transition path, and test both forms.
+evidence:
+- project: rust-lang/cargo
+  pr: 12201
+  url: https://github.com/rust-lang/cargo/pull/12201
+  path: src/doc/src/reference/build-scripts.md
+  line: 131
+  reviewer_comment: I think something we lost track of in our discussions is changing away from `cargo:KEY=VALUE`
+    because that is what got us into this mess in the first place (we can't add new keys without possibly
+    breaking compatibility). From [my comment](https://github.com/rust-lang/cargo/issues/11461#issuecomment-1339822618)
+    > Ideally, cargo:KEY=VALUE would be changed to cargo:metadata=KEY=VALUE (name to be bikesheded) and
+    we can extend as needed. So `cargo:KEY=VALUE` needs to still be supported not with `::` syntax but
+    instead we support `cargo::metadata=KEY=VALUE`
+  outcome: Reviewer pushed for a compatibility-preserving metadata namespace and old-syntax support.
+tags:
+- build-script
+- cargo
+- compatibility
+applies_to:
+- rust

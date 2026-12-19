@@ -1,0 +1,31 @@
+key: python.testing.test_correct_behavior_not_bug
+language: python
+category: testing
+title: Do not encode a known bug as expected behavior
+severity: high
+what_to_look_for:
+- A test asserts the result of two implementations that are known to disagree.
+- The assertion passes only because the bug is still present.
+signals:
+- testing for the presence of a bug
+- two different offsets
+- test for the correct functionality
+why_it_matters: A bug-preserving test becomes a regression guard for the wrong behavior.
+how_they_fixed_it: Update the test to assert the intended result and remove dependence on the old bug.
+evidence:
+- project: pandas-dev/pandas
+  pr: 31563
+  url: https://github.com/pandas-dev/pandas/pull/31563
+  path: pandas/tests/scalar/timestamp/test_timezones.py
+  line: 143
+  reviewer_comment: As far as I can tell, no. The test is meaningless right now, because for the same
+    timezone in two packages with the same `tz_localize` call we end up with two different offsets. I
+    don't know why we are currently testing for the presence of a bug, but this change makes it so that
+    we test for the correct functionality.
+  outcome: Reviewer confirmed the change made the test assert correct functionality.
+tags:
+- regression
+- timezone
+- pandas
+applies_to:
+- python

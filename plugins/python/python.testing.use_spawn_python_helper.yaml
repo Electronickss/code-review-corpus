@@ -1,0 +1,31 @@
+key: python.testing.use_spawn_python_helper
+language: python
+category: testing
+title: Use the stdlib test spawn helper instead of reinventing subprocess flags
+severity: medium
+what_to_look_for:
+- A test launches a Python subprocess with manually assembled flags and environment.
+- The test duplicates logic already handled by CPython test support helpers.
+signals:
+- subprocess.run
+- sys.executable
+- spawn_python
+why_it_matters: Hand-rolled subprocess setup drifts from the supported test harness and misses platform-specific
+  flags.
+how_they_fixed_it: Use `test.support.script_helper.spawn_python()` (or the project’s standard helper)
+  for Python subprocess tests.
+evidence:
+- project: python/cpython
+  pr: 96123
+  url: https://github.com/python/cpython/pull/96123
+  path: Lib/test/test_perf_profiler.py
+  line: 57
+  reviewer_comment: I'd use `subprocess.run()`. But really this should use `test.support.script_helper.spawn_python()`
+    instead of reinventing the spawn flags logic.
+  outcome: Reviewer suggested the standard helper instead of custom spawn logic.
+tags:
+- subprocess
+- cpython
+- tests
+applies_to:
+- python
