@@ -114,5 +114,7 @@ The three skills in `skills/` encode this runbook for an agent:
 | `corpus-build` | starting a new language or a large expansion |
 | `review-to-entry` | you have one PR thread and want one or more entries |
 | `corpus-validate` | before committing anything |
+| `review-with-corpus` | review a diff/PR against relevant corpus entries |
+| `evaluate-code-review` | score an existing review for corpus coverage/misses |
 
 Install a skill by copying its folder into `.claude/skills/` or `~/.config/opencode/skills/`. They are plain SKILL.md files with no runtime dependencies.
