@@ -63,6 +63,7 @@ applies_to: [rust]
 - **As a review checklist:** read `what_to_look_for` and `signals` for the categories relevant to your diff.
 - **As agent context:** load all YAML under `plugins/<language>/` (or filter by `category`/`severity`) and hand the entries to your reviewer. The key is stable, so findings can reference it.
 - **As a training/eval set:** the `evidence[].reviewer_comment` and `outcome` fields give a human-authored critique plus the eventual fix.
+- **As review/eval skills:** use `skills/review-with-corpus` to review a diff against relevant corpus entries, and `skills/evaluate-code-review` to score an existing review for corpus coverage/misses.
 
 ## Working on the corpus
 
